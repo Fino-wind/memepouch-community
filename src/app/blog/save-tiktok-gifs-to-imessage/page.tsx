@@ -5,9 +5,9 @@ import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "How to Get & Save TikTok Stickers and GIFs on iMessage (2026)",
+  title: "How to Save TikTok Stickers & GIFs to iMessage",
   description:
-    "Get and use any TikTok comment sticker, GIF, or video clip on iMessage: screenshot or screen-record watermark-free, share into MemePouch, trim up to 10s (50 fps), and send in one tap. iPhone iOS 16+.",
+    "Save any TikTok comment sticker, GIF, or clip to iMessage in 10 seconds: screenshot or screen-record watermark-free, share to MemePouch, trim up to 50 fps.",
   alternates: { canonical: "/blog/save-tiktok-gifs-to-imessage" },
 };
 
@@ -19,7 +19,7 @@ export default function ArticlePage() {
     description:
       "Turn TikTok comment stickers, GIFs, and short video clips into reusable iMessage stickers with MemePouch — watermark-free, full frame, up to 50 fps.",
     datePublished: "2026-07-09",
-    dateModified: "2026-11-19",
+    dateModified: "2026-11-22",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -135,7 +135,7 @@ export default function ArticlePage() {
           How to Get &amp; Save TikTok Stickers and GIFs on iMessage (2026)
         </h1>
         <p className="text-sm text-slate-500 mb-8">
-          Last updated 2026-11-19 · iPhone (iOS 16 – iOS 26) · 2 min read
+          Last updated 2026-11-22 · iPhone (iOS 16 – iOS 26) · 2 min read
         </p>
 
         {/* Direct Answer Box */}

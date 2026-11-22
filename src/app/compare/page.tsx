@@ -3,9 +3,9 @@ import Link from "next/link";
 import { APP_STORE_URL } from "../site";
 
 export const metadata: Metadata = {
-  title: "Compare iMessage Sticker Apps (2026) — Honest Breakdown",
+  title: "Compare iMessage Sticker Apps (2026)",
   description:
-    "How MemePouch compares to Apple's built-in cutout, Sticker.ly, Sticker Maker Studio, and other iMessage sticker apps — covering auto-cutout, saving friends' stickers, 50fps video-to-GIF, WhatsApp export, and pricing.",
+    "Compare MemePouch vs Apple's built-in cutout, Sticker.ly, and Sticker Maker Studio — full-frame memes, saving friends' stickers, 50fps GIFs, and pricing.",
   alternates: { canonical: "/compare" },
 };
 

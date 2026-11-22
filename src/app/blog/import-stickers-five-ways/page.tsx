@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { APP_STORE_URL, SITE_URL, siteUrl } from "../../site";
+import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
+import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
+import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "5 Ways to Import iMessage Stickers on iPhone (Photos, Paste, Share, Drag)",
+  title: "5 Ways to Import iMessage Stickers on iPhone",
   description:
-    "Every way to get an image, GIF, or video into your MemePouch sticker library on iOS — from Photos multi-select, clipboard paste, the iOS Share Sheet from Safari or any app, drag-and-drop into the main app, and drag-import from iMessage chats.",
+    "Import photos, GIFs, and videos into MemePouch 5 ways: Photos multi-select (up to 30), clipboard paste, Share Sheet, main-app drag, or iMessage chat drag.",
   alternates: { canonical: "/blog/import-stickers-five-ways" },
 };
 
@@ -17,9 +19,10 @@ export default function ArticlePage() {
     description:
       "Photos multi-select, clipboard paste, Share Sheet from any app (including video handoff to the trim view), main-app drag-and-drop, and iMessage extension drag-import.",
     datePublished: "2026-05-20",
-    dateModified: "2026-05-20",
-    author: { "@type": "Organization", name: "MemePouch" },
-    publisher: { "@type": "Organization", name: "MemePouch", url: SITE_URL },
+    dateModified: "2026-11-22",
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/opengraph-image"),
     mainEntityOfPage: siteUrl("/blog/import-stickers-five-ways"),
   };
@@ -72,15 +75,40 @@ export default function ArticlePage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-32 pb-24 prose prose-slate prose-lg">
+    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24 prose prose-slate prose-lg">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+
+      <BlogBreadcrumbs
+        current="5 Ways to Import Stickers"
+        currentHref="/blog/import-stickers-five-ways"
+      />
+
       <article>
 
       <h1 className="text-4xl font-bold mb-3 text-slate-900 not-prose">
         5 ways to add a sticker to MemePouch
       </h1>
-      <p className="text-sm text-slate-500 mb-8 not-prose">Last updated 2026-05-20 · iOS 16+</p>
+      <p className="text-sm text-slate-500 mb-8 not-prose">Last updated 2026-11-22 · iOS 16 – iOS 26</p>
+
+      <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+        <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
+          Direct Answer / All 5 Input Paths
+        </p>
+        <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-4">
+          Import images, GIFs, or clips into MemePouch without leaving your workflow: <strong>Share Sheet</strong> (any app), <strong>iMessage chat drag</strong> (save friends&apos; stickers), <strong>Photos picker</strong> (up to 30), <strong>Clipboard paste</strong>, or <strong>Main-app drag &amp; drop</strong>.
+        </p>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          <a
+            href={APP_STORE_URL}
+            data-track-location="blog_direct_answer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition"
+          >
+            Download MemePouch — Free to Try
+          </a>
+          <span className="text-sm text-slate-500">Full frame · SHA-256 dedup · iOS 16+</span>
+        </div>
+      </aside>
 
       <p className="text-lg text-slate-700 leading-relaxed">
         Most sticker apps have one or two import paths. MemePouch ships <strong>five</strong>,
@@ -203,6 +231,7 @@ export default function ArticlePage() {
         </div>
         <a
           href={APP_STORE_URL}
+          data-track-location="blog_bottom_cta"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-md hover:bg-slate-100 transition self-start sm:self-auto whitespace-nowrap"

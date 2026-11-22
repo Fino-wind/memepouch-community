@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { APP_STORE_URL, SITE_URL, siteUrl } from "../../site";
+import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
+import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
+import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "How to organize your iMessage sticker library: filter by image / GIF, reorder, deduplicate",
+  title: "Organize Your iMessage Sticker Library (Categories & Pin)",
   description:
-    "Once you've imported 30+ stickers into MemePouch, you need a way to keep them organized. Here's how to filter image vs GIF, drag-reorder your library, and how MemePouch quietly prevents duplicate imports.",
+    "Keep 50+ iMessage stickers fast to find: auto usage sorting, custom categories, pin to top, Images vs GIF filter, drag-reorder, and SHA-256 dedup.",
   alternates: { canonical: "/blog/organize-imessage-sticker-library" },
 };
 
@@ -15,11 +17,12 @@ export default function ArticlePage() {
     "@type": "Article",
     headline: "How to organize your iMessage sticker library in MemePouch",
     description:
-      "Pin your go-to stickers to the top, filter image vs GIF, drag-to-reorder, preview animated stickers before sending, and how content-hash deduplication keeps duplicates out.",
+      "Pin your go-to stickers to the top, organize with custom categories, filter image vs GIF, drag-to-reorder, and keep duplicates out with SHA-256 hashing.",
     datePublished: "2026-05-20",
-    dateModified: "2026-05-20",
-    author: { "@type": "Organization", name: "MemePouch" },
-    publisher: { "@type": "Organization", name: "MemePouch", url: SITE_URL },
+    dateModified: "2026-11-22",
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/opengraph-image"),
     mainEntityOfPage: siteUrl("/blog/organize-imessage-sticker-library"),
   };
@@ -115,26 +118,51 @@ export default function ArticlePage() {
       },
       {
         "@type": "Question",
-        name: "Does MemePouch have folders or sticker packs?",
+        name: "Does MemePouch have categories or sticker packs?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "No — MemePouch is library-first by design. Every sticker you import lands in one shared grid. If you need pack-style organization, use a cross-platform sticker app like Sticker Maker Studio. MemePouch is built around the assumption that you mainly want fast access to your own reactions in iMessage.",
+          text: "MemePouch is library-first with optional custom categories. Every sticker lands in one shared grid with zero mandatory pack naming, and you can create up to 30 custom categories (chips) to filter both the main app and the iMessage extension drawer.",
         },
       },
     ],
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-32 pb-24 prose prose-slate prose-lg">
+    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24 prose prose-slate prose-lg">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+
+      <BlogBreadcrumbs
+        current="Organize Sticker Library"
+        currentHref="/blog/organize-imessage-sticker-library"
+      />
+
       <article>
 
       <h1 className="text-4xl font-bold mb-3 text-slate-900 not-prose">
         How to organize your iMessage sticker library in MemePouch
       </h1>
-      <p className="text-sm text-slate-500 mb-8 not-prose">Last updated 2026-05-20 · iOS 16+</p>
+      <p className="text-sm text-slate-500 mb-8 not-prose">Last updated 2026-11-22 · iOS 16 – iOS 26</p>
+
+      <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+        <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
+          Direct Answer / Fast Sticker Access
+        </p>
+        <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-4">
+          MemePouch sorts your stickers automatically by usage (keeping new imports pinned on top for 24 hours), lets you <strong>Pin to Top</strong>, filter by <strong>All / Images / GIF</strong> or up to 30 <strong>custom categories</strong>, and prevents duplicates with SHA-256 hashing.
+        </p>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          <a
+            href={APP_STORE_URL}
+            data-track-location="blog_direct_answer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition"
+          >
+            Download MemePouch — Free to Try
+          </a>
+          <span className="text-sm text-slate-500">Custom categories · Smart sort · Shared in iMessage drawer</span>
+        </div>
+      </aside>
 
       <p className="text-lg text-slate-700 leading-relaxed">
         The moment a sticker library crosses 20 or 30 items, &quot;just scroll until you find it&quot;
@@ -241,19 +269,18 @@ export default function ArticlePage() {
       </p>
 
       <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900 not-prose">
-        Why no folders or packs?
+        Custom categories without mandatory sticker packs
       </h2>
       <p className="text-slate-700 leading-relaxed">
-        MemePouch is deliberately library-first: one grid, no named packs, no folders. The
-        design assumption is that your stickers are your private reaction set for iMessage —
-        not curated collections you&apos;re publishing to friends or to a community feed. If
-        you need pack-style organization (name a pack, group stickers into it, share the pack
-        as a unit), use a cross-platform sticker app like Sticker Maker Studio — it&apos;s built
-        for that workflow. See the{" "}
+        MemePouch is library-first without forced pack ceremony — every sticker you import lands in
+        one shared grid immediately ready to send. When your collection grows, you can optionally
+        create up to 30 custom categories (filter chips) to group moods, reaction faces, or inside
+        jokes, and the iMessage extension remembers the last category chip you picked. If you want a
+        public community feed or pack storefront, see the{" "}
         <Link href="/compare" className="text-blue-600 hover:underline">
           honest comparison
         </Link>{" "}
-        for the trade-offs.
+        for cross-platform alternatives.
       </p>
 
       <div className="not-prose mt-16 rounded-3xl bg-slate-900 text-white p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
@@ -263,6 +290,7 @@ export default function ArticlePage() {
         </div>
         <a
           href={APP_STORE_URL}
+          data-track-location="blog_bottom_cta"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-md hover:bg-slate-100 transition self-start sm:self-auto whitespace-nowrap"

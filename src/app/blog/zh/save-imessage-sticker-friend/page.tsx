@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { APP_STORE_URL, SITE_URL, siteUrl } from "../../../site";
+import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
+import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
+import { APP_STORE_URL, siteUrl } from "../../../site";
 
 export const metadata: Metadata = {
   title: "朋友发的 iMessage 贴纸怎么保存？(2026 完整教程)",
@@ -26,9 +28,10 @@ export default function ArticlePage() {
     description:
       "iOS 显示「保存到贴纸」按钮但点了卡住——这是 Apple 系统贴纸守护进程的已知问题。真正可用的方法是先点开 MemePouch 抽屉，把贴纸直接拖入抽屉网格。本文说明背后原理与操作步骤。",
     datePublished: "2026-05-15",
-    dateModified: "2026-11-02",
-    author: { "@type": "Organization", name: "MemePouch" },
-    publisher: { "@type": "Organization", name: "MemePouch", url: SITE_URL },
+    dateModified: "2026-11-22",
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    about: { "@id": APP_ENTITY_ID },
     image: siteUrl("/opengraph-image"),
     mainEntityOfPage: siteUrl("/blog/zh/save-imessage-sticker-friend"),
   };
@@ -77,7 +80,7 @@ export default function ArticlePage() {
         name: "iMessage 里收到的贴纸,为什么「保存到贴纸」按钮点了没反应?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "iOS 17 和 18 在第三方贴纸的「Emoji 详情」视图里确实显示了「保存到贴纸」按钮,但点击之后会卡住——Apple 的 StickersUltraExtension 启动后,系统贴纸守护进程 stickersd 反复掉线,XPC 连接持续失效,保存动作永远不会完成。这是 iOS 系统级 Bug,第三方贴纸 App 无法修复(我们没有任何公开 API 能介入系统贴纸保存流程)。",
+          text: "iOS 17 到 iOS 26 在第三方贴纸的「Emoji 详情」视图里确实显示了「保存到贴纸」按钮,但点击之后会卡住——Apple 的 StickersUltraExtension 启动后,系统贴纸守护进程 stickersd 反复掉线,XPC 连接持续失效,保存动作永远不会完成。这是 iOS 系统级 Bug,第三方贴纸 App 无法修复(我们没有任何公开 API 能介入系统贴纸保存流程)。",
         },
       },
       {
@@ -122,11 +125,17 @@ export default function ArticlePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
 
       <article>
+        <BlogBreadcrumbs
+          current="保存朋友发的 iMessage 贴纸"
+          currentHref="/blog/zh/save-imessage-sticker-friend"
+          guidesLabel="教程"
+          homeLabel="首页"
+        />
         <h1 className="text-4xl font-bold mb-6 text-slate-900 leading-tight">
           朋友发的 iMessage 贴纸,怎么保存到自己的贴纸库?
         </h1>
         <p className="text-sm text-slate-500 mb-8">
-          更新于 2026-05-15 · iOS 16+ · 适用于 iPhone ·{" "}
+          更新于 2026-11-22 · iOS 16 – iOS 26 · 适用于 iPhone ·{" "}
           <Link
             href="/blog/save-sticker-someone-sent-imessage"
             hrefLang="en"
@@ -168,11 +177,12 @@ export default function ArticlePage() {
               href={APP_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-track-location="blog_direct_answer"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition"
             >
               在 App Store 下载 MemePouch
             </a>
-            <span className="text-sm text-slate-500">iPhone · iOS 16+ · 免费试用 · 支持买断或订阅</span>
+            <span className="text-sm text-slate-500">iPhone · iOS 16 – iOS 26 · 免费试用 · 支持买断或订阅</span>
           </div>
         </aside>
 
@@ -180,7 +190,7 @@ export default function ArticlePage() {
           为什么 Apple 的「保存到贴纸」会卡住?
         </h2>
         <p className="text-slate-700 leading-relaxed mb-4">
-          你点的那个「保存到贴纸」按钮,确实是 Apple 提供的——iOS 17 和 18 都有。
+          你点的那个「保存到贴纸」按钮,确实是 Apple 提供的——iOS 17 到 iOS 26 都有。
           但它背后调用的是 Apple 自己的内部扩展{" "}
           <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">StickersUltraExtension</code>,
           这个扩展会和 iOS 系统贴纸守护进程{" "}
@@ -195,7 +205,7 @@ export default function ArticlePage() {
         </p>
         <p className="text-slate-700 leading-relaxed mb-6">
           这是 iOS 系统级 Bug,第三方 App 完全无法介入——
-          整个「保存到贴纸」的处理流程都是 Apple 私有的。从 iOS 17 一直到 iOS 18,Apple 还没修。
+          整个「保存到贴纸」的处理流程都是 Apple 私有的。从 iOS 17 一直到 iOS 26,Apple 仍未彻底修复。
           所以你需要绕过它,而绕过的方法只有一种。
         </p>
 
@@ -331,16 +341,17 @@ export default function ArticlePage() {
           <div>
             <h3 className="text-lg font-semibold text-slate-900 mb-2">MemePouch 多少钱?</h3>
             <p className="text-slate-700 leading-relaxed">
-              可以免费试用。无限解锁是一次性买断,买一次永久使用——没有订阅、没有广告。
+              可以免费试用（保存上限 5 张）。如果需要无限贴纸库，支持按月或按年订阅，也可以一次性买断永久解锁——没有广告。
             </p>
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-slate-900 mb-2">这个 App 能用在微信 / Telegram / WhatsApp 吗?</h3>
+            <h3 className="text-lg font-semibold text-slate-900 mb-2">这个 App 能用在 WhatsApp / 微信 / Telegram 吗?</h3>
             <p className="text-slate-700 leading-relaxed">
-              不能,MemePouch 是专门为 iMessage 设计的——贴纸住在 iMessage 抽屉里,
-              发送流程也是 iMessage 原生的(静态贴纸贴消息、GIF 走附件路径)。
-              如果你主要在微信、Telegram、WhatsApp 聊天,需要的是另一类「跨平台贴纸制作」App,
-              我们不和那类 App 重叠。
+              iMessage 是主战场（贴纸住在 iMessage 抽屉里，支持静态贴消息泡泡、GIF 走附件路径），同时内置免费的{" "}
+              <Link href="/blog/zh/make-whatsapp-stickers-iphone" className="text-blue-600 hover:underline">
+                WhatsApp 贴纸包导出
+              </Link>
+              （一键将 3–30 张静态或动态贴纸打包导入 WhatsApp）。微信与 Telegram 则需要另行导出或搭配对应工具。
             </p>
           </div>
           <div>
@@ -355,12 +366,13 @@ export default function ArticlePage() {
         <div className="not-prose mt-12 rounded-3xl bg-slate-900 text-white p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div>
             <p className="text-xl font-bold mb-1">下次再收到好玩的贴纸,试试拖拽流程。</p>
-            <p className="text-slate-400 text-sm">免费试用 · 一次性解锁无限 · 无订阅无广告</p>
+            <p className="text-slate-400 text-sm">免费试用 · 支持买断或订阅 · 无广告</p>
           </div>
           <a
             href={APP_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
+            data-track-location="blog_bottom_cta"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-md hover:bg-slate-100 transition self-start sm:self-auto whitespace-nowrap"
           >
             下载 MemePouch

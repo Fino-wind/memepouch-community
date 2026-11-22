@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { APP_STORE_URL, SITE_URL, siteUrl } from "../../../site";
+import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
+import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
+import { APP_STORE_URL, siteUrl } from "../../../site";
 
 export const metadata: Metadata = {
   title: "iPhone 怎麼自製 WhatsApp 貼圖？用自己的迷因做貼圖包 (2026)",
@@ -25,9 +27,10 @@ export default function ArticlePage() {
     description:
       "用 MemePouch 把照片、迷因、GIF 做成 WhatsApp 貼圖包——選 3-30 張、按加入、在 WhatsApp 確認。GIF 會變成動態貼圖。",
     datePublished: "2026-07-11",
-    dateModified: "2026-07-11",
-    author: { "@type": "Organization", name: "MemePouch" },
-    publisher: { "@type": "Organization", name: "MemePouch", url: SITE_URL },
+    dateModified: "2026-11-22",
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    about: { "@id": APP_ENTITY_ID },
     image: siteUrl("/opengraph-image"),
     mainEntityOfPage: siteUrl("/blog/zh-Hant/make-whatsapp-stickers-iphone"),
     inLanguage: "zh-Hant",
@@ -58,7 +61,7 @@ export default function ArticlePage() {
         name: "匯出到 WhatsApp 要收費嗎?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "不用——WhatsApp 匯出在 MemePouch 完全免費,不需要解鎖。一次性解鎖只影響貼圖庫容量上限。",
+          text: "不用——WhatsApp 匯出在 MemePouch 完全免費,不需要解鎖。訂閱或買斷可解鎖無限貼圖庫容量。",
         },
       },
       {
@@ -78,10 +81,16 @@ export default function ArticlePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
 
       <article>
+        <BlogBreadcrumbs
+          current="iPhone 怎麼自製 WhatsApp 貼圖"
+          currentHref="/blog/zh-Hant/make-whatsapp-stickers-iphone"
+          guidesLabel="教學"
+          homeLabel="首頁"
+        />
         <h1 className="text-4xl font-bold mb-6 text-slate-900">
           iPhone 怎麼自製 WhatsApp 貼圖?用自己的迷因做貼圖包
         </h1>
-        <p className="text-sm text-slate-500 mb-8">最後更新 2026-07-11 · iOS 16+</p>
+        <p className="text-sm text-slate-500 mb-8">最後更新 2026-11-22 · iOS 16 – iOS 26</p>
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
           WhatsApp 在 iPhone 上沒有內建「把自己的照片做成貼圖」的功能——貼圖匣裡只有別人發佈的貼圖包。
@@ -96,9 +105,10 @@ export default function ArticlePage() {
         <div className="my-10 p-6 bg-cream border border-slate-200 rounded-2xl">
           <div className="text-sm uppercase tracking-wider text-slate-500 font-semibold mb-2">下載</div>
           <h2 className="text-2xl font-semibold text-slate-900 mb-2">App Store 上的 MemePouch</h2>
-          <p className="text-slate-600 mb-4">iPhone 專用 · iOS 16+ · WhatsApp 匯出免費</p>
+          <p className="text-slate-600 mb-4">iPhone 專用 · iOS 16 – iOS 26 · WhatsApp 匯出免費</p>
           <a
             href={APP_STORE_URL}
+            data-track-location="blog_direct_answer"
             className="inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-700 transition"
           >
             下載 MemePouch →
@@ -150,6 +160,7 @@ export default function ArticlePage() {
           <p className="text-slate-600 mb-4">你最好笑的迷因值得在每個聊天室都一鍵可發——WhatsApp 匯出免費。</p>
           <a
             href={APP_STORE_URL}
+            data-track-location="blog_bottom_cta"
             className="inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-700 transition"
           >
             下載 MemePouch →

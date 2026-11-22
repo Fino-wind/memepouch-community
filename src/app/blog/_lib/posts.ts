@@ -14,45 +14,45 @@ export type Post = {
 export const POSTS: Post[] = [
   {
     href: "/blog/best-video-to-gif-apps-iphone-no-watermark",
-    title: "Best Video to GIF Apps for iPhone Without a Watermark (2026 Comparison)",
+    title: "Best Video to GIF Apps for iPhone (No Watermark)",
     description:
       "Honest 2026 comparison of the best no-watermark video-to-GIF apps on iPhone: MemePouch (up to 50 fps + Smart Loop + iMessage drawer), GIFit, Apple Shortcuts, ImgPlay, and web converters.",
-    badge: "New · 2026-11-19",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/how-to-save-transparent-stickers-in-imessage",
-    title: "How to save transparent stickers in iMessage (without the white background box)",
+    title: "Save Transparent iMessage Stickers (No White Box)",
     description:
       "Keep transparent PNG stickers clean in iMessage without Apple's forced white background box or bad auto-cutout edges. Respects true RGBA alpha channels on iOS 16–26.",
-    badge: "Updated · 2026-11-19",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/turn-video-into-animated-gif-stickers-ios-18",
-    title: "How to turn videos into animated GIF stickers on iPhone (iOS 18 & iOS 26)",
+    title: "Turn a Video into a Moving Sticker on iPhone (iOS 26)",
     description:
-      "Convert any MP4 video or screen recording into a looping iMessage animated sticker on iOS 18 and iOS 26. Bypass the Live Photo restriction with built-in trimming via Messages' 10 MB pipeline.",
-    badge: "Updated · 2026-11-19",
+      "Convert any MP4 video or screen recording into a looping iMessage animated sticker on iOS 16–26. Bypass the Live Photo restriction with built-in trimming via Messages' 10 MB pipeline.",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/fix-stickers-missing-in-imessage-drawer-bug",
-    title: "All My Stickers Are Gone on iPhone? Fix Missing or Blank iMessage Stickers (iOS 18 & 26)",
+    title: "Fix Missing or Blank iMessage Stickers (iOS 18 & 26)",
     description:
-      "Troubleshoot iMessage stickers disappearing, all stickers gone after an update, or the blank sticker drawer on iOS 18 and iOS 26. Fix iCloud sync lockups and protect stickers permanently.",
-    badge: "Updated · 2026-11-19",
+      "Troubleshoot iMessage stickers disappearing, all stickers gone after an update, or the blank sticker drawer on iOS 17–26. Fix iCloud sync lockups and protect stickers permanently.",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/make-whatsapp-stickers-iphone",
-    title: "How to make WhatsApp stickers on iPhone from your own memes",
+    title: "Make WhatsApp Stickers on iPhone (Static & GIF)",
     description:
       "WhatsApp has no built-in way to turn your own photos and GIFs into stickers. Import your memes into MemePouch once, pick 3–30, tap Add — full frame, no watermark, GIFs become animated WhatsApp stickers, and the same library works in iMessage too.",
-    badge: "New · 2026-07-11",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/zh-Hant/make-whatsapp-stickers-iphone",
     title: "iPhone 怎麼自製 WhatsApp 貼圖?用自己的迷因做貼圖包",
     description:
       "WhatsApp 沒有內建自製貼圖功能。把迷因匯入 MemePouch 一次,選 3-30 張按加入——完整畫面、無浮水印、GIF 變動態貼圖,同一批貼圖 iMessage 也能用。",
-    badge: "繁體中文 · New",
+    badge: "繁體中文",
     lang: "zh-Hant",
     cta: "閱讀文章",
   },
@@ -61,7 +61,7 @@ export const POSTS: Post[] = [
     title: "iPhone 怎么自制 WhatsApp 贴纸?用自己的表情包做贴纸包",
     description:
       "WhatsApp 没有内置自制贴纸功能。把表情包导入 MemePouch 一次,选 3-30 张点添加——完整画面、无水印、GIF 变动态贴纸,同一批贴纸 iMessage 也能用。",
-    badge: "简体中文 · New",
+    badge: "简体中文",
     lang: "zh-Hans",
     cta: "阅读文章",
   },
@@ -103,10 +103,10 @@ export const POSTS: Post[] = [
   },
   {
     href: "/blog/save-tiktok-gifs-to-imessage",
-    title: "How to Get & Save TikTok Stickers and GIFs on iMessage (2026)",
+    title: "How to Save TikTok Stickers & GIFs to iMessage",
     description:
       "Use any TikTok comment sticker, GIF, or video clip in iMessage permanently: screenshot or screen-record watermark-free, share into MemePouch, trim up to 10 seconds, send in one tap.",
-    badge: "Updated · 2026-11-19",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/save-stickers-to-camera-roll",
@@ -117,80 +117,87 @@ export const POSTS: Post[] = [
   },
   {
     href: "/blog/import-stickers-five-ways",
-    title: "5 ways to add a sticker to MemePouch (Photos, paste, Share Sheet, drag, iMessage)",
+    title: "5 Ways to Import iMessage Stickers on iPhone",
     description:
       "Every input path: multi-select up to 30 from Photos, one-tap paste from clipboard, Share Sheet from any app (including the video handoff to the trim view), drag-drop into the main app, and drag-import from an iMessage chat to save stickers your friends sent you.",
-    badge: "New · 2026-05-20",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/auto-delete-photos-after-sticker-import",
-    title: "Auto-delete original photos after sticker import (keep your camera roll clean)",
+    title: "Auto-Delete Original Photos After Sticker Import",
     description:
       "MemePouch's optional Auto-delete setting removes the source meme from Photos the moment it's a sticker — so your camera roll stays photos of your life, not a junk drawer. Routes through iOS's Recently Deleted (30-day grace period), handles iCloud, skips read-only Shared Library items.",
-    badge: "New · 2026-05-20",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/live-photo-to-gif-sticker",
-    title: "Turn a Live Photo into a looping GIF sticker for iMessage",
+    title: "Live Photo to Looping GIF Sticker on iPhone",
     description:
-      "Live Photos are already 1.5–3 s of motion — ideal sticker material. How MemePouch converts them with one tap (or trim first), handles iCloud-only Live Photos automatically, runs Smart loop on the paired motion video, and how this compares to Apple's iOS 17 Live Stickers (cutout-forced vs full-frame).",
-    badge: "New · 2026-05-20",
+      "Live Photos are already 1.5–3 s of motion — ideal sticker material. How MemePouch converts them with one tap (or trim first), handles iCloud-only Live Photos automatically, runs Smart loop on the paired motion video, and how this compares to Apple's Live Stickers (cutout-forced vs full-frame).",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/trim-video-into-looping-gif-sticker",
-    title: "How to turn a video into a looping GIF on iPhone (no watermark, up to 50 fps)",
+    title: "Turn a Video into a Looping GIF on iPhone (50 fps)",
     description:
       'Turn any video or screen recording into a looping GIF on iPhone with no watermark — up to 50 fps. Smart loop finds the cleanest seam with dHash, with Boomerang fallback and instant iMessage keyboard access.',
-    badge: "Updated · 2026-11-02",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/organize-imessage-sticker-library",
-    title: "How to organize your iMessage sticker library: filter, reorder, deduplicate",
+    title: "Organize Your iMessage Sticker Library (Categories & Pin)",
     description:
-      "Once you've imported 30+ stickers into MemePouch, you need to organize them. How to pin your go-to stickers to the top, filter image vs GIF, drag-reorder the library, preview animated stickers before sending, and how SHA-256 content hashing prevents duplicate imports.",
-    badge: "New · 2026-05-20",
+      "Pin your go-to stickers to the top, organize with up to 30 custom categories, filter image vs GIF, drag-reorder, and avoid duplicate imports automatically with SHA-256 content hashing.",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/imessage-stickers-without-auto-cutout",
-    title: "iMessage stickers without auto-cutout: fix sticker cutoff & keep text",
+    title: "iMessage Stickers Without Auto-Cutout (Fix Cutoff)",
     description:
       "Apple's Add Sticker causes sticker cutoff, removing meme text, subtitles, and image borders with forced VisionKit cutout. Why iOS does it, why you can't disable it, and how to stop Apple from cutting off your stickers using MemePouch.",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/save-sticker-someone-sent-imessage",
-    title: "How to save an iMessage sticker someone sent you",
+    title: "Save a Friend's iMessage Sticker (Even When Save Hangs)",
     description:
       "iOS shows a Save to Stickers button on third-party iMessage stickers, but tapping it hangs. Here is the one supported gesture for keeping a sticker your friend sent you, animation and all, plus why every common workaround fails.",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/best-imessage-sticker-apps-compared",
-    title: "Best iMessage sticker apps in 2026 — honest comparison",
+    title: "Best iMessage Sticker Apps (2026 Honest Comparison)",
     description:
       "Three categories of iMessage sticker apps cover the actual landscape: Apple's built-in tool, generic cross-platform sticker makers, and iMessage-native sticker apps. What each does well, what each gets wrong — written by a developer who built one of them.",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/why-apple-stickers-cannot-be-saved",
-    title: "Why iMessage Save to Stickers hangs on third-party stickers",
+    title: "Why Save to Stickers Hangs in iMessage (2026 Fix)",
     description:
       "iOS shows a Save to Stickers button on third-party iMessage stickers but tapping it stalls. What's actually happening inside iOS (StickersUltraExtension, stickersd), why Apple can't easily fix it, and the drag-import workaround that bypasses the broken system flow.",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/turn-screenshots-into-imessage-stickers",
-    title: "A better way to turn screenshots into iMessage stickers (without Apple's auto-cutout)",
+    title: "Turn Screenshots into iMessage Stickers (No Auto-Cutout)",
     description:
       "Apple's long-press \"lift subject\" often clips away the punchline of a meme — the text overlay, the half-cropped hand, the background that IS the joke. Here's how to keep the whole image.",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/make-gif-stickers-for-imessage",
-    title: "How to make GIF stickers for iMessage from any video or Live Photo",
+    title: "Make GIF Stickers for iMessage (Video & Live Photo)",
     description:
       "iMessage doesn't ship a way to turn arbitrary videos into GIF stickers. This guide covers the 30-second flow with MemePouch — up to 10 seconds long, full quality, with or without a Live Photo source.",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/turn-photos-into-imessage-stickers",
-    title: "How to turn photos into iMessage stickers in 2026",
+    title: "Turn Photos into iMessage Stickers (2026 Guide)",
     description:
       "A walkthrough of making custom iMessage stickers from your photos, GIFs, and short videos with MemePouch — plus how to drag stickers others send you into your own library.",
+    badge: "Updated · 2026-11-22",
   },
 ];
 

@@ -5,9 +5,9 @@ import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, SITE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "Best Video to GIF Apps for iPhone (No Watermark, 2026 Comparison)",
+  title: "Best Video to GIF Apps for iPhone (No Watermark)",
   description:
-    "Honest 2026 comparison of the best no-watermark video-to-GIF apps for iPhone: MemePouch (up to 50 fps + Smart Loop + iMessage drawer), GIFit, Apple Shortcuts, ImgPlay, and web converters.",
+    "2026 comparison of no-watermark iPhone video-to-GIF apps: MemePouch (50 fps + Smart Loop), GIFit, Apple Shortcuts, ImgPlay Pro, and web tools.",
   alternates: {
     canonical: "/blog/best-video-to-gif-apps-iphone-no-watermark",
   },
@@ -25,7 +25,7 @@ export default function BestVideoToGifAppsPage() {
         description:
           "An honest developer comparison of iPhone video-to-GIF options without watermarks — covering frame rates, seamless looping, file-size handling for iMessage, privacy, and pricing.",
         datePublished: "2026-11-19",
-        dateModified: "2026-11-19",
+        dateModified: "2026-11-22",
         author: { "@id": ORG_ID },
         publisher: { "@id": ORG_ID },
         about: [{ "@id": APP_ENTITY_ID }],
@@ -133,7 +133,7 @@ export default function BestVideoToGifAppsPage() {
           Best Video to GIF Apps for iPhone Without a Watermark (2026 Comparison)
         </h1>
         <p className="text-sm text-slate-500 mb-8">
-          Last updated 2026-11-19 · iPhone (iOS 16 – iOS 26) · Written by the developer of MemePouch
+          Last updated 2026-11-22 · iPhone (iOS 16 – iOS 26) · Written by the developer of MemePouch
         </p>
 
         {/* Direct Answer / Verdict Box */}

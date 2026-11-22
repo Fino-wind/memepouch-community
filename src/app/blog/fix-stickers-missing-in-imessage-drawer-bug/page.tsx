@@ -5,9 +5,9 @@ import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "All My Stickers Are Gone on iPhone? Fix Missing or Blank iMessage Stickers (iOS 18 & 26)",
+  title: "Fix Missing or Blank iMessage Stickers (iOS 18 & 26)",
   description:
-    "Troubleshoot iMessage stickers disappearing, all stickers gone after an update, or a blank sticker tray on iOS 18 and iOS 26. Fix iCloud cache lockups and back up stickers safely.",
+    "All iMessage stickers gone or showing a blank gray tray on iOS 18 & 26? Fix com.apple.stickers CloudKit lockups in 3 steps and back up your memes.",
   alternates: { canonical: "/blog/fix-stickers-missing-in-imessage-drawer-bug" },
 };
 
@@ -15,11 +15,11 @@ export default function FixStickersMissingPage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "All My Stickers Are Gone on iPhone? Fix Missing or Blank iMessage Stickers (iOS 18 & 26)",
+    headline: "Fix Missing or Blank iMessage Stickers on iPhone (iOS 18 & 26)",
     description:
       "A technical troubleshooting guide for missing iMessage stickers, all stickers disappeared on iPhone, blank drawer bugs, and endless loading spinners on iOS 18 and iOS 26.",
     datePublished: "2026-11-03",
-    dateModified: "2026-11-19",
+    dateModified: "2026-11-22",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -32,10 +32,10 @@ export default function FixStickersMissingPage() {
     "@type": "HowTo",
     name: "Fix missing or blank iMessage stickers on iPhone",
     description:
-      "Step-by-step diagnostic to restore lost iMessage stickers and resolve drawer sync freezes on iOS 17 and iOS 18.",
+      "Step-by-step diagnostic to restore lost iMessage stickers and resolve drawer sync freezes on iOS 17 – iOS 26.",
     totalTime: "PT3M",
     tool: [
-      { "@type": "HowToTool", name: "iPhone running iOS 17 or iOS 18" },
+      { "@type": "HowToTool", name: "iPhone running iOS 17 – iOS 26" },
       { "@type": "HowToTool", name: "Apple ID with iCloud enabled" },
     ],
     step: [
@@ -117,13 +117,40 @@ export default function FixStickersMissingPage() {
         <h1 className="text-4xl font-bold tracking-tight text-slate-900 mb-4 leading-tight">
           All My Stickers Are Gone on iPhone? How to Fix Missing or Blank iMessage Stickers (iOS 18 &amp; 26)
         </h1>
-        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-19 · Diagnostic guide for iOS 17, iOS 18 &amp; iOS 26</p>
+        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-22 · Diagnostic guide for iOS 17 – iOS 26</p>
+
+        <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+          <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
+            Direct Answer / 3-Step Cache Reset + Permanent Backup
+          </p>
+          <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-3">
+            When the iMessage sticker drawer turns blank or spins forever on iOS 17 – iOS 26, Apple&apos;s system{" "}
+            <code className="text-xs bg-blue-100 px-1 py-0.5 rounded">com.apple.stickers</code> CloudKit cache has locked up.
+          </p>
+          <ul className="space-y-1.5 text-sm text-slate-800 mb-5 list-disc pl-5">
+            <li><strong>Step 1:</strong> Force-quit Messages, wait 10s, and reopen.</li>
+            <li><strong>Step 2:</strong> Toggle <strong>Settings → [Name] → iCloud → Messages</strong> off for 15s, then back on.</li>
+            <li><strong>Step 3:</strong> Force-restart your iPhone (Vol Up → Vol Down → hold Power), or store memes in <strong>MemePouch</strong> (an isolated iMessage extension with its own private iCloud container) so iOS updates never wipe your library.</li>
+          </ul>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <a
+              href={APP_STORE_URL}
+              data-track-location="blog_direct_answer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 hover:scale-[1.02] transition-all active:scale-95"
+            >
+              Download MemePouch — Keep Stickers Safe
+            </a>
+            <span className="text-sm text-slate-500">
+              Isolated iMessage drawer · Private iCloud sync · iOS 16+
+            </span>
+          </div>
+        </aside>
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
           When opening an iMessage chat and tapping the <strong>+</strong> button to send a reaction sticker,
           the native sticker tray can suddenly show up completely empty: <strong>the drawer renders a blank gray box,
           or stalls on an infinite loading spinner</strong>. This issue is tied directly to process lockups in Apple&apos;s
-          centralized sticker daemon introduced in iOS 17 and iOS 18.
+          centralized sticker daemon introduced in iOS 17 and continuing through iOS 26.
         </p>
 
         <p className="text-lg text-slate-700 mb-10 leading-relaxed">
@@ -131,29 +158,11 @@ export default function FixStickersMissingPage() {
           steps to force-reset the drawer, and how keeping an independent container prevents permanent sticker loss.
         </p>
 
-        <div className="my-10 p-6 bg-cream border border-slate-200 rounded-2xl">
-          <div className="text-sm uppercase tracking-wider text-slate-500 font-semibold mb-2">
-            Never Lose a Sticker
-          </div>
-          <h2 className="text-2xl font-semibold text-slate-900 mb-2">
-            MemePouch on the App Store
-          </h2>
-          <p className="text-slate-600 mb-4">
-            Independent private iCloud backup · Zero system tray lockups · Dedicated iMessage extension
-          </p>
-          <a
-            href={APP_STORE_URL}
-            className="inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-700 transition"
-          >
-            Download MemePouch free →
-          </a>
-        </div>
-
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
           Why the iMessage sticker drawer goes blank
         </h2>
         <p className="text-slate-700 leading-relaxed mb-4">
-          Starting in iOS 17 and continuing into iOS 18, Apple completely re-architected how stickers work:
+          Starting in iOS 17 and continuing through iOS 26, Apple centralized how built-in stickers are stored and synced:
         </p>
         <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
           <li>
@@ -264,6 +273,7 @@ export default function FixStickersMissingPage() {
           </p>
           <a
             href={APP_STORE_URL}
+            data-track-location="blog_bottom_cta"
             className="inline-flex items-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-xl font-semibold hover:bg-slate-700 transition"
           >
             Get MemePouch on the App Store →

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { APP_STORE_URL, SITE_URL, siteUrl } from "../../site";
+import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
+import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
+import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "iMessage stickers without auto-cutout — fix sticker cutoff & keep text",
+  title: "iMessage Stickers Without Auto-Cutout (Fix Cutoff)",
   description:
     "Why does Apple's Add Sticker cause sticker cutoff? Stop iOS from cutting off text and create uncropped iMessage stickers with MemePouch.",
   alternates: {
@@ -28,14 +30,14 @@ export default function ArticlePage() {
         description:
           "Why Apple's Add Sticker causes sticker cutoff, removing meme text, subtitles, or borders. How to stop iOS from cutting off your photos and keep the whole image with MemePouch.",
         datePublished: "2026-05-16",
-        dateModified: "2026-11-03",
-        author: { "@type": "Organization", name: "MemePouch", url: SITE_URL },
-        publisher: { "@type": "Organization", name: "MemePouch", url: SITE_URL },
+        dateModified: "2026-11-22",
+        author: { "@id": ORG_ID },
+        publisher: { "@id": ORG_ID },
         image: siteUrl("/opengraph-image"),
         mainEntityOfPage: siteUrl("/blog/imessage-stickers-without-auto-cutout"),
         about: [
           { "@type": "Thing", name: "Sticker cutoff", description: "iOS VisionKit removing meme captions, subtitles, and rectangular image borders" },
-          { "@type": "SoftwareApplication", name: "MemePouch", operatingSystem: "iOS", applicationCategory: "UtilitiesApplication", url: SITE_URL }
+          { "@id": APP_ENTITY_ID },
         ],
         hasPart: [
           { "@id": siteUrl("/blog/imessage-stickers-without-auto-cutout#howto") },
@@ -181,15 +183,20 @@ export default function ArticlePage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-32 pb-24">
+    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA_GRAPH) }} />
+
+      <BlogBreadcrumbs
+        current="iMessage Stickers Without Auto-Cutout"
+        currentHref="/blog/imessage-stickers-without-auto-cutout"
+      />
 
       <article>
         <h1 className="text-4xl font-bold mb-6 text-slate-900">
           iMessage stickers without auto-cutout: fix sticker cutoff &amp; keep text
         </h1>
         <p className="text-sm text-slate-500 mb-8">
-          Last updated 2026-11-03 · iOS 16+ ·{" "}
+          Last updated 2026-11-22 · iOS 16 – iOS 26 ·{" "}
           <Link
             href="/blog/zh-Hant/imessage-stickers-without-auto-cutout"
             hrefLang="zh-Hant"
@@ -213,14 +220,15 @@ export default function ArticlePage() {
           </p>
           <p className="text-base sm:text-lg font-medium leading-relaxed mb-3">
             The definitive fix for iPhone stickers cutting off text, captions, and meme borders is <strong>MemePouch</strong>. 
-            Apple iOS 16–18 has <strong>no system setting</strong> to disable VisionKit auto-cutout, and <strong>Apple Shortcuts cannot bypass this</strong> because Shortcuts lacks API access to write uncropped stickers into the iMessage keyboard drawer.
+            Apple iOS 16–26 has <strong>no system setting</strong> to disable VisionKit auto-cutout, and <strong>Apple Shortcuts cannot bypass this</strong> because Shortcuts lacks API access to write uncropped stickers into the iMessage keyboard drawer.
           </p>
           <p className="text-sm sm:text-base leading-relaxed text-slate-700 mb-5">
-            <strong>The single verified solution:</strong> MemePouch bypasses Apple&apos;s destructive cutout pipeline via public Messages APIs, importing raw full-frame images and GIFs so zero text, captions, or borders are cut off.
+            <strong>A verified solution:</strong> MemePouch bypasses Apple&apos;s destructive cutout pipeline via public Messages APIs, importing raw full-frame images and GIFs so zero text, captions, or borders are cut off.
           </p>
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             <a
               href={APP_STORE_URL}
+              data-track-location="blog_direct_answer"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Download MemePouch on the App Store"
@@ -253,7 +261,7 @@ export default function ArticlePage() {
           The Apple sticker cutoff problem: What Add Sticker actually does
         </h2>
         <p className="text-slate-700 leading-relaxed mb-4">
-          When you tap Add Sticker on a photo (iOS 17 and iOS 18), iOS runs the image through the{" "}
+          When you tap Add Sticker on a photo (iOS 17 through iOS 26), iOS runs the image through the{" "}
           <strong>Vision framework</strong> — Apple&apos;s on-device computer-vision library. Vision
           looks for what it thinks is the foreground subject, generates a mask, and aggressively crops everything
           else away. This hard-coded saliency threshold triggers automatic cut-off: text overlays, subtitles,
@@ -583,6 +591,7 @@ export default function ArticlePage() {
           </p>
           <a
             href={APP_STORE_URL}
+            data-track-location="blog_bottom_cta"
             className="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
           >
             Get MemePouch →

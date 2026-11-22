@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { APP_STORE_URL, SITE_URL, siteUrl } from "../../../site";
+import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
+import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
+import { APP_STORE_URL, siteUrl } from "../../../site";
 
 export const metadata: Metadata = {
   title: "不自動去背的 iMessage 貼圖怎麼做？保留整張原圖（2026 教學）",
@@ -26,9 +28,10 @@ export default function ArticlePage() {
     description:
       "Apple 的「加入貼圖」會用 Vision 框架自動摳掉背景，毀掉有文字、有手、有反應臉的迷因。本文解釋 iOS 為什麼一定要去背、為什麼沒有設定可以關掉，以及保留整張原圖的真正做法——透過第三方 MSSticker 流程把整張照片、GIF 或 Live Photo 變成完整的 iMessage 貼圖。",
     datePublished: "2026-05-16",
-    dateModified: "2026-05-16",
-    author: { "@type": "Organization", name: "MemePouch" },
-    publisher: { "@type": "Organization", name: "MemePouch", url: SITE_URL },
+    dateModified: "2026-11-22",
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    about: { "@id": APP_ENTITY_ID },
     image: siteUrl("/opengraph-image"),
     mainEntityOfPage: siteUrl("/blog/zh-Hant/imessage-stickers-without-auto-cutout"),
   };
@@ -94,7 +97,7 @@ export default function ArticlePage() {
         name: "MemePouch 在匯入照片時會跑 AI 處理嗎？",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "不會。MemePouch 直接讀取原始檔案。靜態貼圖會經過 Apple 的 MSSticker API，這個 API 有 500 KB 上限，所以 MemePouch 會在檔案太大時自動壓縮——但絕對不裁切、不跑主體偵測、不改變畫面構圖。所有處理都在裝置上完成，不上傳雲端、沒有分析追蹤。",
+          text: "不會。MemePouch 直接讀取原始檔案。靜態貼圖會經過 Apple 的 MSSticker API，這個 API 有 500 KB 上限，所以 MemePouch 會在檔案太大時自動壓縮——但絕對不裁切、不跑主體偵測、不改變畫面構圖。核心影像處理全部在裝置上完成，不把照片上傳到我們的伺服器，也沒有第三方廣告追蹤。",
         },
       },
       {
@@ -139,11 +142,17 @@ export default function ArticlePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
 
       <article>
+        <BlogBreadcrumbs
+          current="不自動去背的 iMessage 貼圖"
+          currentHref="/blog/zh-Hant/imessage-stickers-without-auto-cutout"
+          guidesLabel="教學"
+          homeLabel="首頁"
+        />
         <h1 className="text-4xl font-bold mb-6 text-slate-900 leading-tight">
           不自動去背的 iMessage 貼圖：保留整張原圖
         </h1>
         <p className="text-sm text-slate-500 mb-8">
-          更新於 2026-05-16 · iOS 16+ · iPhone 適用 ·{" "}
+          更新於 2026-11-22 · iOS 16 – iOS 26 · iPhone 適用 ·{" "}
           <Link
             href="/blog/imessage-stickers-without-auto-cutout"
             hrefLang="en"
@@ -185,11 +194,12 @@ export default function ArticlePage() {
               href={APP_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-track-location="blog_direct_answer"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition"
             >
               到 App Store 下載 MemePouch
             </a>
-            <span className="text-sm text-slate-500">iPhone · iOS 16+ · 一次性解鎖，沒有訂閱</span>
+            <span className="text-sm text-slate-500">iPhone · iOS 16 – iOS 26 · 免費試用 · 支援買斷或訂閱</span>
           </div>
         </aside>
 
@@ -403,7 +413,7 @@ export default function ArticlePage() {
             </h3>
             <p className="text-slate-700 leading-relaxed">
               不會。匯入路徑是：讀檔 → 如果超過 MSSticker 500 KB 上限就壓縮（保留比例和畫面構圖）→
-              寫到 App 的裝置上貼圖庫。沒有主體偵測、沒有放大處理、沒有雲端呼叫、沒有分析追蹤。
+              寫到 App 的裝置上貼圖庫。沒有主體偵測、沒有放大處理，不把照片上傳至第三方伺服器，也沒有第三方廣告追蹤（詳見隱私權政策）。
             </p>
           </div>
           <div>
@@ -457,6 +467,7 @@ export default function ArticlePage() {
           </p>
           <a
             href={APP_STORE_URL}
+            data-track-location="blog_bottom_cta"
             className="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
           >
             到 App Store 下載 →

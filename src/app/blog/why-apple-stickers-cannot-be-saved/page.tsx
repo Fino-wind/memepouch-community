@@ -5,9 +5,9 @@ import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "Why Can't I Save Stickers in iMessage? The 2026 Fix (iOS 18 & 26)",
+  title: "Why Save to Stickers Hangs in iMessage (2026 Fix)",
   description:
-    "Apple's Save to Stickers works on native cutout stickers, but hangs or jumps to the App Store on third-party stickers. Here's why stickersd stalls on iOS 17–26 and the 10-second drag fix.",
+    "Apple's Save to Stickers works on native cutouts but stalls on third-party stickers. Why stickersd drops XPC on iOS 17–26 and the 10-second drag fix.",
   alternates: { canonical: "/blog/why-apple-stickers-cannot-be-saved" },
 };
 
@@ -19,7 +19,7 @@ export default function ArticlePage() {
     description:
       "Explainer: iOS's Save to Stickers works on Apple native stickers, but stalls on third-party stickers because StickersUltraExtension and stickersd drop their XPC connection. Drag-importing into a sticker keyboard app like MemePouch is a reliable workaround.",
     datePublished: "2026-05-15",
-    dateModified: "2026-11-19",
+    dateModified: "2026-11-22",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -44,7 +44,7 @@ export default function ArticlePage() {
         name: "Is the Save to Stickers button missing on third-party stickers?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "No — the button is visible and tappable in the Emoji Details / Sticker Details view on iOS 17 and 18. It looks identical to the one Apple shows for native cutout stickers. The problem is the backend, not the UI: the button calls into Apple's system sticker pipeline which stalls for third-party payloads.",
+          text: "No — the button is visible and tappable in the Emoji Details / Sticker Details view on iOS 17 through iOS 26. It looks identical to the one Apple shows for native cutout stickers. The problem is the backend, not the UI: the button calls into Apple's system sticker pipeline which stalls for third-party payloads.",
         },
       },
       {
@@ -88,7 +88,7 @@ export default function ArticlePage() {
         <h1 className="text-4xl font-bold mb-6 text-slate-900">
           Why you can&apos;t save stickers in iMessage (and what works instead)
         </h1>
-        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-19 · iOS 16 – iOS 26</p>
+        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-22 · iOS 16 – iOS 26</p>
 
         <aside className="not-prose mb-8 rounded-2xl border border-blue-200 bg-blue-50/70 p-6 text-slate-800">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
@@ -108,6 +108,7 @@ export default function ArticlePage() {
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             <a
               href={APP_STORE_URL}
+              data-track-location="blog_direct_answer"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Download MemePouch on the App Store"
@@ -183,7 +184,7 @@ export default function ArticlePage() {
           Why third-party sticker apps can&apos;t fix this
         </h2>
         <p className="text-slate-700 leading-relaxed mb-4">
-          Sticker apps that ship through the App Store (LINE Stickers, Sticker Drop, MemePouch,
+          Sticker apps that ship through the App Store (LINE Stickers, Sticker Maker Studio, MemePouch,
           and so on) talk to iMessage through the public{" "}
           <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">Messages</code> framework.
           That framework gives third-party apps three things:
@@ -382,6 +383,7 @@ export default function ArticlePage() {
           </p>
           <a
             href={APP_STORE_URL}
+            data-track-location="blog_bottom_cta"
             className="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
           >
             Get MemePouch →

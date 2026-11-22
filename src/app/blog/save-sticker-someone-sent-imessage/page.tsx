@@ -5,9 +5,9 @@ import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "My Friend Sent Me a Sticker on iMessage — How Do I Save It? (2026)",
+  title: "Save a Friend's iMessage Sticker (Even When Save Hangs)",
   description:
-    "How to save a sticker someone sent you on iMessage: Apple native stickers work with Save to Stickers, while third-party or uncropped meme stickers hang. Here's the exact 2-way fix for iPhone (iOS 16–26).",
+    "iOS Save to Stickers hangs on third-party stickers. Learn why it stalls on iOS 16–26 and the 10-second drag fix to save any sticker or animated GIF.",
   alternates: {
     canonical: "/blog/save-sticker-someone-sent-imessage",
     languages: {
@@ -23,11 +23,11 @@ export default function ArticlePage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "My Friend Sent Me a Sticker on iMessage — How Do I Save It? (2026)",
+    headline: "Save a Friend's iMessage Sticker (Even When Save to Stickers Hangs)",
     description:
       "How to save a sticker a friend sent in iMessage: Apple cutout stickers save via Save to Stickers, while third-party and uncropped meme stickers hang and require dragging into an iMessage sticker app like MemePouch.",
     datePublished: "2026-05-07",
-    dateModified: "2026-11-19",
+    dateModified: "2026-11-22",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -142,7 +142,7 @@ export default function ArticlePage() {
           My Friend Sent Me a Sticker on iMessage — How Do I Save It? (2026)
         </h1>
         <p className="text-sm text-slate-500 mb-8">
-          Last updated 2026-11-19 · iPhone (iOS 16 – iOS 26) ·{" "}
+          Last updated 2026-11-22 · iPhone (iOS 16 – iOS 26) ·{" "}
           <Link
             href="/blog/zh/save-imessage-sticker-friend"
             hrefLang="zh-Hans"
@@ -260,7 +260,7 @@ export default function ArticlePage() {
           What happens when you tap Save to Stickers
         </h2>
         <p className="text-slate-700 leading-relaxed mb-6">
-          On iOS 17 and 18, long-pressing a third-party sticker opens the system context menu and,
+          On iOS 17 through iOS 26, long-pressing a third-party sticker opens the system context menu and,
           on the Emoji Details / Sticker Details view, you&apos;ll see a Save to Stickers button.
           The button looks like the same one Apple shows for native Photos cutout stickers. So
           you tap it.
@@ -361,7 +361,7 @@ export default function ArticlePage() {
             <strong>3. Restarting the Device &amp; Toggling &quot;Messages in iCloud&quot;:</strong> Typical troubleshooting advice suggests rebooting or cycling iCloud Messages on and off. While this clears temporary memory, it cannot alter the architectural deadlock: Apple&apos;s system daemon drops connections to third-party sticker payloads regardless of device uptime.
           </li>
           <li>
-            <strong>4. Tapping &quot;Save to Stickers&quot; in Emoji / Sticker Details:</strong> The button looks legitimate and tappable on iOS 17 and 18, but it stalls indefinitely. Tapping it invokes <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">StickersUltraExtension</code>, which permanently hangs when writing third-party payloads into the system database.
+            <strong>4. Tapping &quot;Save to Stickers&quot; in Emoji / Sticker Details:</strong> The button looks legitimate and tappable on iOS 17 through iOS 26, but it stalls indefinitely. Tapping it invokes <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">StickersUltraExtension</code>, which permanently hangs when writing third-party payloads into the system database.
           </li>
           <li>
             <strong>5. Screenshots, Long-Press &quot;Save Image&quot;, or Message Forwarding:</strong> Screenshots flatten animated GIFs into a single frozen frame and capture chat bubbles. &quot;Save Image&quot; only appears for standard photo files, never for sticker payloads. Forwarding the message to another conversation simply forwards the identical broken sticker payload.

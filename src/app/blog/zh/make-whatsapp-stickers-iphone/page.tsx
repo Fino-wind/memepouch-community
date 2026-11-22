@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { APP_STORE_URL, SITE_URL, siteUrl } from "../../../site";
+import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
+import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
+import { APP_STORE_URL, siteUrl } from "../../../site";
 
 export const metadata: Metadata = {
   title: "iPhone 怎么自制 WhatsApp 贴纸？用自己的表情包做贴纸包 (2026)",
@@ -25,9 +27,10 @@ export default function ArticlePage() {
     description:
       "用 MemePouch 把照片、表情包、GIF 做成 WhatsApp 贴纸包——选 3-30 张、点添加、在 WhatsApp 确认。GIF 会变成动态贴纸。",
     datePublished: "2026-07-11",
-    dateModified: "2026-07-11",
-    author: { "@type": "Organization", name: "MemePouch" },
-    publisher: { "@type": "Organization", name: "MemePouch", url: SITE_URL },
+    dateModified: "2026-11-22",
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    about: { "@id": APP_ENTITY_ID },
     image: siteUrl("/opengraph-image"),
     mainEntityOfPage: siteUrl("/blog/zh/make-whatsapp-stickers-iphone"),
     inLanguage: "zh-Hans",
@@ -58,7 +61,7 @@ export default function ArticlePage() {
         name: "导出到 WhatsApp 要收费吗?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "不用——WhatsApp 导出在 MemePouch 完全免费,不需要解锁。付费方案只影响贴纸库容量上限。",
+          text: "不用——WhatsApp 导出在 MemePouch 完全免费,不需要解锁。订阅或买断可解锁无限贴纸库容量。",
         },
       },
       {
@@ -78,10 +81,16 @@ export default function ArticlePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
 
       <article>
+        <BlogBreadcrumbs
+          current="iPhone 怎么自制 WhatsApp 贴纸"
+          currentHref="/blog/zh/make-whatsapp-stickers-iphone"
+          guidesLabel="教程"
+          homeLabel="首页"
+        />
         <h1 className="text-4xl font-bold mb-6 text-slate-900">
           iPhone 怎么自制 WhatsApp 贴纸?用自己的表情包做贴纸包
         </h1>
-        <p className="text-sm text-slate-500 mb-8">最后更新 2026-07-11 · iOS 16+</p>
+        <p className="text-sm text-slate-500 mb-8">最后更新 2026-11-22 · iOS 16 – iOS 26</p>
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
           WhatsApp 在 iPhone 上没有内置「把自己的照片做成贴纸」的功能——贴纸抽屉里只有别人发布的贴纸包。
@@ -96,9 +105,10 @@ export default function ArticlePage() {
         <div className="my-10 p-6 bg-cream border border-slate-200 rounded-2xl">
           <div className="text-sm uppercase tracking-wider text-slate-500 font-semibold mb-2">下载</div>
           <h2 className="text-2xl font-semibold text-slate-900 mb-2">App Store 上的 MemePouch</h2>
-          <p className="text-slate-600 mb-4">iPhone 专用 · iOS 16+ · WhatsApp 导出免费</p>
+          <p className="text-slate-600 mb-4">iPhone 专用 · iOS 16 – iOS 26 · WhatsApp 导出免费</p>
           <a
             href={APP_STORE_URL}
+            data-track-location="blog_direct_answer"
             className="inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-700 transition"
           >
             下载 MemePouch →
@@ -150,6 +160,7 @@ export default function ArticlePage() {
           <p className="text-slate-600 mb-4">你最好笑的表情包值得在每个聊天里都一键可发——WhatsApp 导出免费。</p>
           <a
             href={APP_STORE_URL}
+            data-track-location="blog_bottom_cta"
             className="inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-700 transition"
           >
             下载 MemePouch →

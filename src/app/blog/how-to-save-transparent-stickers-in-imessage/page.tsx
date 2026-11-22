@@ -5,9 +5,9 @@ import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "How to Save Transparent Stickers in iMessage (No White Background Box, 2026)",
+  title: "Save Transparent iMessage Stickers (No White Box)",
   description:
-    "Keep transparent PNG stickers clean in iMessage without Apple's forced white background box or bad auto-cutout edges. Preserves true RGBA alpha channels on iOS 16–26.",
+    "Keep transparent PNG stickers clean in iMessage without Apple's white background box or ragged cutouts. Preserves 32-bit RGBA alpha on iOS 16–26.",
   alternates: { canonical: "/blog/how-to-save-transparent-stickers-in-imessage" },
 };
 
@@ -19,7 +19,7 @@ export default function TransparentStickersPage() {
     description:
       "A complete guide to keeping transparent PNG stickers clean in iMessage on iPhone (iOS 16–26) without Apple's forced white canvas fill or bad auto-cutout borders.",
     datePublished: "2026-11-03",
-    dateModified: "2026-11-19",
+    dateModified: "2026-11-22",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -35,9 +35,9 @@ export default function TransparentStickersPage() {
       "Import transparent PNG memes or Discord emojis into MemePouch so they send with clean edges and zero background boxes in iMessage.",
     totalTime: "PT1M",
     tool: [
-      { "@type": "HowToTool", name: "iPhone running iOS 17 or iOS 18" },
+      { "@type": "HowToTool", name: "iPhone running iOS 16 – iOS 26" },
       { "@type": "HowToTool", name: "Transparent PNG or WebP image" },
-      { "@type": "HowToTool", name: "MemePouch (free)" },
+      { "@type": "HowToTool", name: "MemePouch (free to try)" },
     ],
     step: [
       {
@@ -126,7 +126,7 @@ export default function TransparentStickersPage() {
         <h1 className="text-4xl font-bold tracking-tight text-slate-900 mb-4 leading-tight">
           How to save transparent stickers in iMessage (without the white background box)
         </h1>
-        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-19 · Works on iOS 16 – iOS 26</p>
+        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-22 · Works on iOS 16 – iOS 26</p>
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
           You spent time clipping an image or downloaded a transparent PNG meme from Discord, but
@@ -154,6 +154,7 @@ export default function TransparentStickersPage() {
           </p>
           <a
             href={APP_STORE_URL}
+            data-track-location="blog_direct_answer"
             className="inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-700 transition"
           >
             Download MemePouch free →
@@ -266,6 +267,7 @@ export default function TransparentStickersPage() {
           </p>
           <a
             href={APP_STORE_URL}
+            data-track-location="blog_bottom_cta"
             className="inline-flex items-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-xl font-semibold hover:bg-slate-700 transition"
           >
             Get MemePouch on the App Store →

@@ -62,6 +62,10 @@ BANNED = {
     r"no\s+cloud\s+sync": "2.15 起有 CloudKit，且 defaultICloudSyncEnabled = true",
     # "no servers" 单独放行：加了 "of ours" 限定就成立（iCloud 是用户自己的）
     r"no\s+servers?(?!\s+of\s+ours)": '要说请说 "no server of ours"——iCloud 是用户自己的',
+    # 中文站防过时断言
+    r"没有\s*订阅|沒有\s*訂閱|无\s*订阅|無\s*訂閱": "2.15 起已同时支持订阅与买断，不要写无订阅",
+    r"没有\s*分析追踪|沒有\s*分析追蹤": "PostHog 匿名使用分析在运行；只可写无第三方广告追踪",
+    r"不能用在[^\n。]{0,20}WhatsApp": "现已免费支持 WhatsApp 贴纸包导出（3–30 张静态/动态 WebP）",
 }
 
 
@@ -223,6 +227,8 @@ def main() -> int:
             ("排他断言（单行）", "Free to try — one-time unlock, no subscription."),
             ("排他断言（折行）", "A one-time unlock removes the limit forever. No\n     subscription, no ads."),
             ("隐私断言", "Everything stays on your iPhone. No accounts, no servers, no analytics."),
+            ("中文过时断言（订阅）", "一次性解锁，没有订阅，无订阅无广告。"),
+            ("中文过时断言（分析）", "不上传云端、没有分析追踪。"),
             ("旧 fps 档位", "<li><strong>15 fps</strong>, max 300 px on the longest edge</li>"),
         ]
         failed = []

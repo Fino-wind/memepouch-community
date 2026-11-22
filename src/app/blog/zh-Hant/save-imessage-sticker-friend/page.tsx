@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { APP_STORE_URL, SITE_URL, siteUrl } from "../../../site";
+import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
+import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
+import { APP_STORE_URL, siteUrl } from "../../../site";
 
 export const metadata: Metadata = {
   title: "朋友傳的 iMessage 貼圖怎麼存？(2026 完整教學)",
@@ -26,9 +28,10 @@ export default function ArticlePage() {
     description:
       "iOS 顯示「儲存至貼圖」按鈕但點了卡住——這是 Apple 系統貼圖常駐程序的已知問題。真正可用的方法是先點開 MemePouch 抽屜，把貼圖直接拖入抽屜網格。本文說明背後原理與操作步驟。",
     datePublished: "2026-05-15",
-    dateModified: "2026-11-02",
-    author: { "@type": "Organization", name: "MemePouch" },
-    publisher: { "@type": "Organization", name: "MemePouch", url: SITE_URL },
+    dateModified: "2026-11-22",
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    about: { "@id": APP_ENTITY_ID },
     image: siteUrl("/opengraph-image"),
     mainEntityOfPage: siteUrl("/blog/zh-Hant/save-imessage-sticker-friend"),
   };
@@ -77,7 +80,7 @@ export default function ArticlePage() {
         name: "iMessage 收到的貼圖,為什麼「儲存至貼圖」按了沒反應?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "iOS 17 和 18 在第三方貼圖的「Emoji 詳細資訊」介面裡的確顯示了「儲存至貼圖」按鈕,但是按下去之後會卡住——Apple 的 StickersUltraExtension 啟動後,系統貼圖常駐程序 stickersd 會反覆掉線,XPC 連線持續失效,儲存動作永遠完不成。這是 iOS 系統層級的 Bug,第三方貼圖 App 沒有任何公開 API 可以介入系統的貼圖儲存流程,所以修不了。",
+          text: "iOS 17 到 iOS 26 在第三方貼圖的「Emoji 詳細資訊」介面裡的確顯示了「儲存至貼圖」按鈕,但是按下去之後會卡住——Apple 的 StickersUltraExtension 啟動後,系統貼圖常駐程序 stickersd 會反覆掉線,XPC 連線持續失效,儲存動作永遠完不成。這是 iOS 系統層級的 Bug,第三方貼圖 App 沒有任何公開 API 可以介入系統的貼圖儲存流程,所以修不了。",
         },
       },
       {
@@ -122,11 +125,17 @@ export default function ArticlePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
 
       <article>
+        <BlogBreadcrumbs
+          current="儲存朋友傳的 iMessage 貼圖"
+          currentHref="/blog/zh-Hant/save-imessage-sticker-friend"
+          guidesLabel="教學"
+          homeLabel="首頁"
+        />
         <h1 className="text-4xl font-bold mb-6 text-slate-900 leading-tight">
           朋友傳的 iMessage 貼圖,怎麼存到自己的貼圖庫?
         </h1>
         <p className="text-sm text-slate-500 mb-8">
-          更新於 2026-05-15 · iOS 16+ · iPhone 適用 ·{" "}
+          更新於 2026-11-22 · iOS 16 – iOS 26 · iPhone 適用 ·{" "}
           <Link
             href="/blog/save-sticker-someone-sent-imessage"
             hrefLang="en"
@@ -165,11 +174,12 @@ export default function ArticlePage() {
               href={APP_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-track-location="blog_direct_answer"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition"
             >
               到 App Store 下載 MemePouch
             </a>
-            <span className="text-sm text-slate-500">iPhone · iOS 16+ · 免費試用 · 支援買斷或訂閱</span>
+            <span className="text-sm text-slate-500">iPhone · iOS 16 – iOS 26 · 免費試用 · 支援買斷或訂閱</span>
           </div>
         </aside>
 
@@ -177,7 +187,7 @@ export default function ArticlePage() {
           為什麼 Apple 的「儲存至貼圖」會卡住?
         </h2>
         <p className="text-slate-700 leading-relaxed mb-4">
-          你點的那顆「儲存至貼圖」按鈕,確實是 Apple 自己提供的——iOS 17 和 18 都有。
+          你點的那顆「儲存至貼圖」按鈕,確實是 Apple 自己提供的——iOS 17 到 iOS 26 都有。
           但它背後呼叫的是 Apple 的內部擴充功能{" "}
           <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">StickersUltraExtension</code>,
           這個擴充功能會和 iOS 系統貼圖常駐程序{" "}
@@ -192,7 +202,7 @@ export default function ArticlePage() {
         </p>
         <p className="text-slate-700 leading-relaxed mb-6">
           這是 iOS 系統層級的 Bug,第三方 App 完全無法介入——
-          整個「儲存至貼圖」的處理流程都是 Apple 私有的。從 iOS 17 一路到 iOS 18,Apple 還沒修好。
+          整個「儲存至貼圖」的處理流程都是 Apple 私有的。從 iOS 17 一路到 iOS 26,Apple 仍未徹底修復。
           所以你需要繞過它,而繞過的方法只有一種。
         </p>
 
@@ -309,16 +319,17 @@ export default function ArticlePage() {
           <div>
             <h3 className="text-lg font-semibold text-slate-900 mb-2">MemePouch 多少錢?</h3>
             <p className="text-slate-700 leading-relaxed">
-              可以免費試用。無限解鎖是一次性買斷,買一次永久使用——沒有訂閱、沒有廣告。
+              可以免費試用（儲存上限 5 張）。如果需要無限貼圖庫，支援按月或按年訂閱，也可以一次性買斷永久解鎖——沒有廣告。
             </p>
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-slate-900 mb-2">這個 App 能用在 LINE / Telegram / WhatsApp 嗎?</h3>
+            <h3 className="text-lg font-semibold text-slate-900 mb-2">這個 App 能用在 WhatsApp / LINE / Telegram 嗎?</h3>
             <p className="text-slate-700 leading-relaxed">
-              不行。MemePouch 是專門為 iMessage 設計的——貼圖住在 iMessage 抽屜裡,
-              傳送流程也是 iMessage 原生的(靜態貼圖貼訊息、GIF 走附件路徑)。
-              如果你主要在 LINE、Telegram、WhatsApp 聊天,需要的是另一類「跨平台貼圖製作」App,
-              我們不和那類 App 重疊。
+              iMessage 是主戰場（貼圖住在 iMessage 抽屜裡，支援靜態貼訊息、GIF 走附件路徑），同時內建免費的{" "}
+              <Link href="/blog/zh-Hant/make-whatsapp-stickers-iphone" className="text-blue-600 hover:underline">
+                WhatsApp 貼圖包匯出
+              </Link>
+              （一鍵將 3–30 張靜態或動態貼圖打包匯入 WhatsApp）。LINE 與 Telegram 則需要另行匯出或搭配對應工具。
             </p>
           </div>
           <div>
@@ -333,12 +344,13 @@ export default function ArticlePage() {
         <div className="not-prose mt-12 rounded-3xl bg-slate-900 text-white p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div>
             <p className="text-xl font-bold mb-1">下次再收到好玩的貼圖,試試拖曳流程。</p>
-            <p className="text-slate-400 text-sm">免費試用 · 一次性解鎖無限 · 沒有訂閱、沒有廣告</p>
+            <p className="text-slate-400 text-sm">免費試用 · 支援買斷或訂閱 · 沒有廣告</p>
           </div>
           <a
             href={APP_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
+            data-track-location="blog_bottom_cta"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-md hover:bg-slate-100 transition self-start sm:self-auto whitespace-nowrap"
           >
             下載 MemePouch

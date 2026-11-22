@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { APP_STORE_URL, SITE_URL, siteUrl } from "../../site";
+import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
+import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
+import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "How to make GIF stickers for iMessage from any video or Live Photo (2026)",
+  title: "Make GIF Stickers for iMessage (Video & Live Photo)",
   description:
-    "Turn a Live Photo or short video into an animated iMessage GIF sticker with MemePouch — up to 10 seconds, full quality. iPhone only, iOS 16+. Free to try, one-time unlock.",
+    "Turn any Live Photo or short video into a looping iMessage GIF sticker — up to 10s, 50 fps, zero watermarks. Free to try on iPhone (iOS 16–26).",
   alternates: { canonical: "/blog/make-gif-stickers-for-imessage" },
 };
 
@@ -17,9 +19,10 @@ export default function ArticlePage() {
     description:
       "Turn videos and Live Photos into animated GIF stickers for iMessage, up to 10 seconds long. Step-by-step with MemePouch.",
     datePublished: "2026-05-14",
-    dateModified: "2026-05-14",
-    author: { "@type": "Organization", name: "MemePouch" },
-    publisher: { "@type": "Organization", name: "MemePouch", url: SITE_URL },
+    dateModified: "2026-11-22",
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/opengraph-image"),
     mainEntityOfPage: siteUrl("/blog/make-gif-stickers-for-imessage"),
   };
@@ -33,7 +36,7 @@ export default function ArticlePage() {
     totalTime: "PT3M",
     tool: [
       { "@type": "HowToTool", name: "iPhone running iOS 16 or later" },
-      { "@type": "HowToTool", name: "MemePouch (free)" },
+      { "@type": "HowToTool", name: "MemePouch (free to try)" },
     ],
     step: [
       {
@@ -107,16 +110,21 @@ export default function ArticlePage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-32 pb-24">
+    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+
+      <BlogBreadcrumbs
+        current="Make GIF Stickers for iMessage"
+        currentHref="/blog/make-gif-stickers-for-imessage"
+      />
 
       <article>
         <h1 className="text-4xl font-bold mb-6 text-slate-900">
           How to make GIF stickers for iMessage from any video or Live Photo
         </h1>
-        <p className="text-sm text-slate-500 mb-8">Last updated 2026-05-14 · iOS 16+</p>
+        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-22 · iOS 16 – iOS 26</p>
 
         <aside className="not-prose mb-12 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
@@ -131,6 +139,7 @@ export default function ArticlePage() {
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             <a
               href={APP_STORE_URL}
+              data-track-location="blog_direct_answer"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Download MemePouch on the App Store"
@@ -157,20 +166,8 @@ export default function ArticlePage() {
           <strong>MemePouch makes this a 30-second job.</strong> Pick a source, trim up to 10
           seconds, save. The GIF goes straight into your iMessage sticker library and sends as a
           high-quality attachment to any chat. It&apos;s free to try; a one-time
-          unlock gets unlimited stickers.
+          unlock or subscription gets unlimited stickers.
         </p>
-
-        <div className="my-10 p-6 bg-cream border border-slate-200 rounded-2xl">
-          <div className="text-sm uppercase tracking-wider text-slate-500 font-semibold mb-2">Get it</div>
-          <h2 className="text-2xl font-semibold text-slate-900 mb-2">MemePouch on the App Store</h2>
-          <p className="text-slate-600 mb-4">iPhone only · iOS 16+ · free to try · one-time unlock</p>
-          <a
-            href={APP_STORE_URL}
-            className="inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-700 transition"
-          >
-            Download MemePouch →
-          </a>
-        </div>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">Step-by-step</h2>
 
@@ -329,6 +326,7 @@ export default function ArticlePage() {
           </p>
           <a
             href={APP_STORE_URL}
+            data-track-location="blog_bottom_cta"
             className="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
           >
             Get MemePouch →

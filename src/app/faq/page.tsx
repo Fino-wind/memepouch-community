@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { APP_STORE_URL } from "../site";
 
 export const metadata: Metadata = {
-  title: "FAQ — Custom iMessage Stickers, Video to GIF & Saving Friends' Stickers",
+  title: "FAQ — iMessage Stickers & Video to GIF (MemePouch)",
   description:
-    "Answers to every question about MemePouch: saving stickers friends send you, converting videos to 50fps GIFs without watermarks, WhatsApp export, iCloud backup, and pricing.",
+    "Answers on saving friends' stickers, keeping whole-frame memes without cutout, 50fps video-to-GIF conversion, WhatsApp export, iCloud sync, and pricing.",
   alternates: { canonical: "/faq" },
 };
 
@@ -137,6 +138,20 @@ export default function FAQPage() {
             <p className="mt-3 text-ink-soft leading-relaxed">{a}</p>
           </details>
         ))}
+      </div>
+
+      <div className="not-prose mt-12 rounded-3xl bg-slate-900 text-white p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <div>
+          <p className="text-xl font-bold mb-1">Ready to keep every meme full-frame?</p>
+          <p className="text-slate-400 text-sm">Free to try on iPhone (iOS 16+). One-time unlock or subscription, zero ads.</p>
+        </div>
+        <a
+          href={APP_STORE_URL}
+          data-track-location="faq_bottom_cta"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-md hover:bg-slate-100 transition self-start sm:self-auto whitespace-nowrap"
+        >
+          Download MemePouch →
+        </a>
       </div>
     </div>
   );

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { APP_STORE_URL, SITE_URL, siteUrl } from "../../site";
+import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
+import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
+import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "Turn a Live Photo into a looping GIF sticker for iMessage",
+  title: "Live Photo to Looping GIF Sticker on iPhone",
   description:
-    "Live Photos are already 1.5–3 seconds of motion — they make ideal sources for animated iMessage stickers. MemePouch converts them to GIF stickers with one tap (or trim first), works with iCloud-only Live Photos, and uses Smart loop to find a seamless seam — without Apple's forced subject cutout.",
+    "Convert any Live Photo (even iCloud-only) into a full-frame looping iMessage GIF sticker in one tap — Smart Loop, up to 50 fps, zero Apple auto-cutout.",
   alternates: { canonical: "/blog/live-photo-to-gif-sticker" },
 };
 
@@ -17,9 +19,10 @@ export default function ArticlePage() {
     description:
       "How MemePouch converts Live Photos into GIF stickers — one-tap or trim-then-save, iCloud-only Live Photo handling, Smart loop on the paired motion video, and how this compares to Apple's iOS 17 Live Stickers (cutout-forced vs full-frame).",
     datePublished: "2026-05-20",
-    dateModified: "2026-05-20",
-    author: { "@type": "Organization", name: "MemePouch" },
-    publisher: { "@type": "Organization", name: "MemePouch", url: SITE_URL },
+    dateModified: "2026-11-22",
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/opengraph-image"),
     mainEntityOfPage: siteUrl("/blog/live-photo-to-gif-sticker"),
   };
@@ -106,16 +109,41 @@ export default function ArticlePage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-32 pb-24 prose prose-slate prose-lg">
+    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24 prose prose-slate prose-lg">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+
+      <BlogBreadcrumbs
+        current="Live Photo to GIF Sticker"
+        currentHref="/blog/live-photo-to-gif-sticker"
+      />
+
       <article>
 
       <h1 className="text-4xl font-bold mb-3 text-slate-900 not-prose">
         Turn a Live Photo into a looping GIF sticker for iMessage
       </h1>
-      <p className="text-sm text-slate-500 mb-8 not-prose">Last updated 2026-05-20 · iOS 16+</p>
+      <p className="text-sm text-slate-500 mb-8 not-prose">Last updated 2026-11-22 · iOS 16 – iOS 26</p>
+
+      <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+        <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
+          Direct Answer / One-Tap Full-Frame Live Photo GIF
+        </p>
+        <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-4">
+          Open <strong>MemePouch</strong> → tap <strong>Turn a Live Photo into a GIF</strong> → pick any Live Photo (even iCloud-only) and tap <strong>Save GIF now</strong> or trim with <strong>Smart Loop</strong>. Zero auto-cutout, full background preserved.
+        </p>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          <a
+            href={APP_STORE_URL}
+            data-track-location="blog_direct_answer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition"
+          >
+            Download MemePouch — Free to Try
+          </a>
+          <span className="text-sm text-slate-500">Full frame · Works with iCloud Live Photos · iOS 16+</span>
+        </div>
+      </aside>
 
       <p className="text-lg text-slate-700 leading-relaxed">
         Live Photos are 1.5–3 seconds of motion already captured around a still frame — most
@@ -242,6 +270,7 @@ export default function ArticlePage() {
         </div>
         <a
           href={APP_STORE_URL}
+          data-track-location="blog_bottom_cta"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-md hover:bg-slate-100 transition self-start sm:self-auto whitespace-nowrap"

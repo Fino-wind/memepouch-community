@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { APP_STORE_URL, SITE_URL, siteUrl } from "../../site";
+import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
+import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
+import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "Auto-delete original photos after sticker import (keep your camera roll clean)",
+  title: "Auto-Delete Original Photos After Sticker Import",
   description:
-    "MemePouch's optional Auto-delete setting removes the original meme from Photos once it's safely imported as a sticker — so your camera roll stays photos of your life, not a junk drawer of saved memes. Routes through iOS's Recently Deleted so you have 30 days to undo.",
+    "MemePouch's optional Auto-delete moves imported source memes to Photos' Recently Deleted (30-day undo) so your camera roll stays clutter-free.",
   alternates: { canonical: "/blog/auto-delete-photos-after-sticker-import" },
 };
 
@@ -17,9 +19,10 @@ export default function ArticlePage() {
     description:
       "How MemePouch's optional 'Auto-delete originals after import' setting works — what it deletes, what it doesn't, how recovery via Photos Recently Deleted works, and the iCloud / shared library edge cases.",
     datePublished: "2026-05-20",
-    dateModified: "2026-05-20",
-    author: { "@type": "Organization", name: "MemePouch" },
-    publisher: { "@type": "Organization", name: "MemePouch", url: SITE_URL },
+    dateModified: "2026-11-22",
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/opengraph-image"),
     mainEntityOfPage: siteUrl("/blog/auto-delete-photos-after-sticker-import"),
   };
@@ -105,16 +108,41 @@ export default function ArticlePage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-32 pb-24 prose prose-slate prose-lg">
+    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24 prose prose-slate prose-lg">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+
+      <BlogBreadcrumbs
+        current="Auto-Delete Photos After Import"
+        currentHref="/blog/auto-delete-photos-after-sticker-import"
+      />
+
       <article>
 
       <h1 className="text-4xl font-bold mb-3 text-slate-900 not-prose">
         Auto-delete original photos after sticker import
       </h1>
-      <p className="text-sm text-slate-500 mb-8 not-prose">Last updated 2026-05-20 · iOS 16+</p>
+      <p className="text-sm text-slate-500 mb-8 not-prose">Last updated 2026-11-22 · iOS 16 – iOS 26</p>
+
+      <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+        <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
+          Direct Answer / Clean Camera Roll
+        </p>
+        <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-4">
+          Enable <strong>Auto-delete originals after import</strong> in MemePouch Settings to move imported memes from Photos straight to <strong>Recently Deleted</strong> (30-day recovery window) right after they land in your iMessage sticker drawer.
+        </p>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          <a
+            href={APP_STORE_URL}
+            data-track-location="blog_direct_answer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition"
+          >
+            Download MemePouch — Free to Try
+          </a>
+          <span className="text-sm text-slate-500">30-day undo in Photos · iOS 16+</span>
+        </div>
+      </aside>
 
       <p className="text-lg text-slate-700 leading-relaxed">
         Heavy meme users hit the same wall: after a few months of saving funny screenshots to
@@ -202,6 +230,7 @@ export default function ArticlePage() {
         </div>
         <a
           href={APP_STORE_URL}
+          data-track-location="blog_bottom_cta"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-md hover:bg-slate-100 transition self-start sm:self-auto whitespace-nowrap"

@@ -5,9 +5,9 @@ import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "How to Turn a Video into a Looping GIF on iPhone (No Watermark, 50 fps)",
+  title: "Turn a Video into a Looping GIF on iPhone (50 fps)",
   description:
-    "Turn any video clip or screen recording into a smooth, seamless looping GIF right on your iPhone — up to 50 fps, no watermark, free to try. Smart Loop aligns the seam with dHash and adds instant iMessage drawer access.",
+    "Turn any video or screen recording into a smooth 50 fps looping GIF on iPhone — dHash Smart Loop matching, 10 MB iMessage sizing, zero watermarks.",
   alternates: { canonical: "/blog/trim-video-into-looping-gif-sticker" },
 };
 
@@ -19,7 +19,7 @@ export default function ArticlePage() {
     description:
       "Walkthrough of MemePouch's video trim view, Smart loop endpoint detection (dHash), Boomerang fallback, and the encoder cascade that keeps the file under iMessage's 10 MB limit at up to 50 fps.",
     datePublished: "2026-05-20",
-    dateModified: "2026-11-19",
+    dateModified: "2026-11-22",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -145,7 +145,7 @@ export default function ArticlePage() {
       <h1 className="text-4xl font-bold mb-3 text-slate-900 not-prose">
         Turn a video or screen recording into a looping GIF on iPhone (no watermark)
       </h1>
-      <p className="text-sm text-slate-500 mb-8 not-prose">Last updated 2026-11-19 · iOS 16+ · 3 min read</p>
+      <p className="text-sm text-slate-500 mb-8 not-prose">Last updated 2026-11-22 · iOS 16+ · 3 min read</p>
 
       <aside className="not-prose mb-12 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
         <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
@@ -163,6 +163,7 @@ export default function ArticlePage() {
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
           <a
             href={APP_STORE_URL}
+            data-track-location="blog_direct_answer"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Download MemePouch on the App Store"
@@ -357,6 +358,7 @@ export default function ArticlePage() {
         </div>
         <a
           href={APP_STORE_URL}
+          data-track-location="blog_bottom_cta"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-md hover:bg-slate-100 transition self-start sm:self-auto whitespace-nowrap"

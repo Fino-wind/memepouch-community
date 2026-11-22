@@ -5,9 +5,9 @@ import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "Best iMessage Sticker Apps in 2026 — Honest Comparison",
+  title: "Best iMessage Sticker Apps (2026 Honest Comparison)",
   description:
-    "Three categories of iMessage sticker apps cover the actual landscape: Apple's built-in tool, generic cross-platform sticker makers, and iMessage-native sticker apps. Written by the developer of MemePouch.",
+    "Compare Apple's built-in cutout, Sticker.ly, Sticker Maker Studio, and MemePouch — whole-frame memes, saving friends' stickers, 50fps GIFs, and pricing.",
   alternates: { canonical: "/blog/best-imessage-sticker-apps-compared" },
 };
 
@@ -19,7 +19,7 @@ export default function ArticlePage() {
     description:
       "An honest comparison of the three real categories of iMessage sticker apps in 2026: Apple's built-in long-press cutout, generic cross-platform sticker makers, and iMessage-native sticker apps like MemePouch.",
     datePublished: "2026-05-15",
-    dateModified: "2026-11-19",
+    dateModified: "2026-11-22",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -88,7 +88,7 @@ export default function ArticlePage() {
         <h1 className="text-4xl font-bold mb-6 text-slate-900">
           Best iMessage sticker apps in 2026 — honest comparison
         </h1>
-        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-19 · iOS 16 – iOS 26</p>
+        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-22 · iOS 16 – iOS 26</p>
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
           Sticker apps for iPhone fall into three real categories. The right pick depends on
@@ -97,13 +97,25 @@ export default function ArticlePage() {
           mentioned here. I&apos;ll try to be honest about what mine doesn&apos;t do.
         </p>
 
-        <aside className="my-10 p-6 bg-cream border border-slate-200 rounded-2xl text-slate-700">
-          <p className="text-sm uppercase tracking-wider text-slate-500 font-semibold mb-2">TL;DR</p>
-          <ul className="list-disc pl-5 space-y-1 leading-relaxed">
-            <li>Apple Photos cutout — free, fast, but breaks memes</li>
-            <li>Cross-platform sticker apps (Sticker.ly et al.) — best for WhatsApp/Telegram, subscription-heavy</li>
-            <li>iMessage-native apps (MemePouch) — best for iMessage-only users, whole-image stickers, save friends&apos; stickers, one-time unlock</li>
+        <aside className="not-prose my-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+          <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
+            Direct Answer / Which Sticker App Fits You
+          </p>
+          <ul className="list-disc pl-5 space-y-2 text-sm sm:text-base text-slate-800 mb-5 leading-relaxed">
+            <li><strong>Apple Photos cutout:</strong> Free and instant for pets or selfies — breaks meme text and ignores normal videos.</li>
+            <li><strong>Cross-platform sticker apps (Sticker.ly, Sticker Maker Studio):</strong> Best for public communities and WhatsApp/Telegram feeds — pack ceremony or card-required subscriptions.</li>
+            <li><strong>MemePouch (iMessage-first):</strong> Best if you live in iMessage — whole-frame memes (no cutout), saves friends&apos; stickers via drag, 50 fps GIFs, free WhatsApp export, one-time unlock or subscription.</li>
           </ul>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <a
+              href={APP_STORE_URL}
+              data-track-location="blog_direct_answer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 hover:scale-[1.02] transition-all active:scale-95"
+            >
+              Try MemePouch Free on iPhone
+            </a>
+            <span className="text-sm text-slate-500">No ads · No watermarks · One-time or subscription</span>
+          </div>
         </aside>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
@@ -394,6 +406,7 @@ export default function ArticlePage() {
           </p>
           <a
             href={APP_STORE_URL}
+            data-track-location="blog_bottom_cta"
             className="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
           >
             Get MemePouch →

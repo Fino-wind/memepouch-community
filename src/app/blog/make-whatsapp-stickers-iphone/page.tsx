@@ -5,9 +5,9 @@ import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "How to Make WhatsApp Stickers on iPhone from Your Own Memes (2026)",
+  title: "Make WhatsApp Stickers on iPhone (Static & GIF)",
   description:
-    "Turn photos, memes, and GIFs into WhatsApp sticker packs on iPhone — no watermark, no cutout, animated GIFs supported. Import into MemePouch once and the same stickers work in both iMessage and WhatsApp. iOS 16+.",
+    "Turn photos, memes, and GIFs into WhatsApp sticker packs on iPhone — free export, full frame, no watermarks, works in iMessage too. iOS 16–26.",
   alternates: {
     canonical: "/blog/make-whatsapp-stickers-iphone",
     languages: {
@@ -27,7 +27,7 @@ export default function ArticlePage() {
     description:
       "Turn photos, memes, and GIFs into WhatsApp sticker packs with MemePouch — pick 3–30 stickers, tap Add, confirm in WhatsApp. GIFs become animated stickers.",
     datePublished: "2026-07-11",
-    dateModified: "2026-11-19",
+    dateModified: "2026-11-22",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -134,7 +134,7 @@ export default function ArticlePage() {
           How to make WhatsApp stickers on iPhone from your own memes
         </h1>
         <p className="text-sm text-slate-500 mb-8">
-          Last updated 2026-11-19 · iOS 16+ ·{" "}
+          Last updated 2026-11-22 · iOS 16 – iOS 26 ·{" "}
           <Link href="/blog/zh/make-whatsapp-stickers-iphone" hrefLang="zh-Hans" className="text-blue-600 hover:underline">
             简体中文
           </Link>{" "}
@@ -163,6 +163,7 @@ export default function ArticlePage() {
           <p className="text-slate-600 mb-4">iPhone only · iOS 16+ · WhatsApp export is free</p>
           <a
             href={APP_STORE_URL}
+            data-track-location="blog_direct_answer"
             className="inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-700 transition"
           >
             Download MemePouch →
@@ -242,6 +243,7 @@ export default function ArticlePage() {
           </p>
           <a
             href={APP_STORE_URL}
+            data-track-location="blog_direct_answer"
             className="inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-700 transition"
           >
             Download MemePouch →

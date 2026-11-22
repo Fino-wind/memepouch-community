@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { APP_STORE_URL, SITE_URL, siteUrl } from "../../site";
+import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
+import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
+import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "How to turn photos into iMessage stickers (2026 guide)",
+  title: "Turn Photos into iMessage Stickers (2026 Guide)",
   description:
-    "A complete walkthrough of making custom iMessage stickers from your photos, GIFs, and short videos with MemePouch — plus how to save stickers your friends send you in any chat.",
+    "Make custom iMessage stickers from photos, GIFs, Live Photos, and videos on iPhone — full frame without cutout, plus save friends' stickers.",
   alternates: { canonical: "/blog/turn-photos-into-imessage-stickers" },
 };
 
@@ -17,29 +19,56 @@ export default function ArticlePage() {
     description:
       "Step-by-step guide to making custom iMessage stickers from photos, GIFs, and short videos with MemePouch, including how to drag stickers other people send you into your own library.",
     datePublished: "2026-05-06",
-    dateModified: "2026-05-07",
-    author: { "@type": "Organization", name: "MemePouch" },
-    publisher: { "@type": "Organization", name: "MemePouch", url: SITE_URL },
+    dateModified: "2026-11-22",
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/opengraph-image"),
     mainEntityOfPage: siteUrl("/blog/turn-photos-into-imessage-stickers"),
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-32 pb-24">
+    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
       />
+
+      <BlogBreadcrumbs
+        current="Turn Photos into iMessage Stickers"
+        currentHref="/blog/turn-photos-into-imessage-stickers"
+      />
+
       <article>
-        <h1 className="text-4xl font-bold mb-6 text-slate-900">
+        <h1 className="text-4xl font-bold mb-4 text-slate-900">
           How to turn photos into iMessage stickers in 2026
         </h1>
+        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-22 · iOS 16 – iOS 26</p>
+
+        <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+          <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
+            Direct Answer / Full-Frame Stickers in 30s
+          </p>
+          <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-4">
+            Open <strong>MemePouch</strong>, tap <strong>Import from Photos</strong> (up to 30 images or GIFs at once), or use the Share Sheet from anywhere — your photos become full-frame iMessage stickers with zero forced auto-cutout.
+          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <a
+              href={APP_STORE_URL}
+              data-track-location="blog_direct_answer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition"
+            >
+              Download MemePouch — Free to Try
+            </a>
+            <span className="text-sm text-slate-500">Full frame · 50 fps GIFs · iOS 16+</span>
+          </div>
+        </aside>
 
         <p className="text-lg text-slate-600 mb-6 leading-relaxed">
           MemePouch is a free-to-try iPhone app (iOS 16+) that turns your photos, GIFs, and short
           videos into reusable iMessage stickers, and lets you save stickers other people send you
           in iMessage by dragging them into your library. It&apos;s free to try; a
-          one-time unlock removes the cap.
+          one-time unlock or subscription removes the cap.
         </p>
 
         <p className="text-slate-700 leading-relaxed mb-12">
@@ -78,7 +107,7 @@ export default function ArticlePage() {
           Step 2 — Import your first sticker
         </h2>
         <p className="text-slate-700 leading-relaxed mb-6">
-          MemePouch gives you four ways to bring images into your library, depending on where
+          MemePouch gives you five ways to bring images into your library, depending on where
           the source lives:
         </p>
         <ul className="list-disc pl-6 space-y-3 mb-6 text-slate-700 leading-relaxed">
@@ -184,6 +213,7 @@ export default function ArticlePage() {
         <p className="text-slate-700 leading-relaxed mb-6">
           <a
             href={APP_STORE_URL}
+            data-track-location="blog_bottom_cta"
             target="_blank"
             rel="noopener noreferrer"
             className="text-blue-600 hover:underline font-medium"
@@ -198,7 +228,7 @@ export default function ArticlePage() {
           <Link href="/compare" className="text-blue-600 hover:underline font-medium">
             comparison page
           </Link>{" "}
-          explains how MemePouch differs from Sticker Drop, WA Sticker Maker, and the iOS 17
+          explains how MemePouch differs from Sticker.ly, Sticker Maker Studio, and Apple&apos;s
           built-in stickers drawer.
         </p>
       </article>
