@@ -5,9 +5,9 @@ import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "How to Save TikTok Stickers to Camera Roll on iPhone (2026)",
+  title: "How to Save TikTok Stickers to Camera Roll (Static & GIF)",
   description:
-    "Save static or animated TikTok, Instagram, and iMessage stickers to your iPhone camera roll — or send them straight into your iMessage keyboard without losing frames or cluttering Photos. iOS 16+.",
+    "TikTok has no Save button for stickers. Save static stickers or turn moving TikTok stickers into real Camera Roll GIFs (and iMessage) in 10s — no watermark.",
   alternates: { canonical: "/blog/save-stickers-to-camera-roll" },
 };
 
@@ -15,11 +15,11 @@ export default function ArticlePage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "How to Save TikTok Stickers to Camera Roll on iPhone (2026)",
+    headline: "How to Save TikTok Stickers to Camera Roll on iPhone (Static & GIF, 2026)",
     description:
-      "How to save static and animated TikTok, Instagram, and iMessage stickers to your iPhone camera roll, plus the 10-second flow to keep them inside your iMessage keyboard without cluttering Photos.",
+      "How to save static and animated TikTok, Instagram, and iMessage stickers to your iPhone Camera Roll as clean images or real looping GIFs — or keep them straight in your iMessage keyboard without cluttering Photos.",
     datePublished: "2026-06-10",
-    dateModified: "2026-11-19",
+    dateModified: "2026-11-22",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -30,9 +30,9 @@ export default function ArticlePage() {
   const HOWTO_LD = {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: "Save a TikTok sticker to your iPhone without cluttering your camera roll",
+    name: "Save static or animated TikTok stickers to your iPhone Camera Roll (and iMessage)",
     description:
-      "Screenshot a static TikTok sticker (or screen-record an animated one), share it into MemePouch straight from the preview, and delete the screenshot — your camera roll stays clean and the sticker lives in your iMessage keyboard.",
+      "Screenshot a static TikTok sticker or screen-record an animated one, share it into MemePouch to convert moving stickers into real 50 fps looping GIFs, then either export straight to your Camera Roll via Save to Photos or keep it neatly in your iMessage drawer.",
     totalTime: "PT1M",
     tool: [
       { "@type": "HowToTool", name: "iPhone running iOS 16 or later" },
@@ -41,23 +41,23 @@ export default function ArticlePage() {
     step: [
       {
         "@type": "HowToStep",
-        name: "Screenshot the sticker (or screen-record if it moves)",
-        text: "With the sticker on screen (TikTok comment, Instagram, iMessage chat), press Side + Volume Up. Tap the bottom-left thumbnail — the screenshot is not saved to your camera roll yet.",
+        name: "Capture the sticker (screenshot or screen recording)",
+        text: "For a static sticker (TikTok comment, Instagram, or web), press Side + Volume Up and tap the floating thumbnail. For a moving TikTok sticker or GIF, swipe down to Control Center and Screen Record the clip.",
       },
       {
         "@type": "HowToStep",
-        name: "Crop and share directly into MemePouch",
-        text: "Crop tightly to the sticker inside the preview, tap the Share button in the top-right corner, and choose MemePouch. The full uncropped sticker imports on the spot.",
+        name: "Share straight into MemePouch",
+        text: "Crop tightly in the screenshot preview (or Photos for screen recordings) and tap Share → MemePouch. Static frames import intact without Apple's auto-cutout, and clips trim into smooth looping GIFs up to 50 fps with zero watermarks.",
       },
       {
         "@type": "HowToStep",
-        name: "Choose Delete Screenshot (or Save to Photos)",
-        text: "Tap Done. Pick Delete Screenshot if you want a clean camera roll, or Save to Photos if you also want a copy in your photo library.",
+        name: "Keep Photos clean or export real GIFs via Save to Photos",
+        text: "Tap Delete Screenshot if you only want the sticker in your iMessage keyboard — or long-press any sticker or converted GIF inside MemePouch and tap Save to Photos to export the lossless image or real animated GIF file to your Camera Roll.",
       },
       {
         "@type": "HowToStep",
-        name: "Send it from iMessage anytime",
-        text: "Open any iMessage chat, tap MemePouch in the app drawer, and tap to send — or drag static stickers onto message bubbles like system stickers.",
+        name: "Send anytime in iMessage or any app",
+        text: "In iMessage, open MemePouch in the app drawer and tap to send. Any GIF saved to your Camera Roll via Save to Photos also works in Discord, Instagram, WhatsApp, and Slack.",
       },
     ],
   };
@@ -71,39 +71,39 @@ export default function ArticlePage() {
         name: "Can you save TikTok stickers to your camera roll on iPhone?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "TikTok has no native Save button for comment stickers or video stickers. On iPhone, take a screenshot (Side + Volume Up) and swipe the preview away to save a static sticker as a photo in your camera roll. If the sticker is animated, screen-record it instead and convert the clip to a looping GIF with MemePouch.",
+          text: "TikTok has no native Save button for comment stickers or overlay stickers. For a static sticker, you can take a screenshot (Side + Volume Up) and crop it. For an animated sticker, screenshots freeze it and screen recordings only save as clunky .MOV videos — share the clip into MemePouch to convert it into a 50 fps looping GIF, then long-press → Save to Photos to put a real animated GIF in your Camera Roll.",
         },
       },
       {
         "@type": "Question",
-        name: "How do I save a TikTok sticker without it getting cropped or ruining my Photos?",
+        name: "Why doesn't screenshotting work for moving TikTok stickers?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Tap the screenshot preview thumbnail before it disappears, crop to the sticker, tap Share → MemePouch, then tap Done → Delete Screenshot. The sticker goes straight into your iMessage keyboard with full text and background intact (no Apple auto-cutout), and never touches your camera roll.",
+          text: "A screenshot only captures one frozen frame, and an iPhone Screen Recording saves as a video file (.MOV) rather than a looping GIF sticker. Sharing the screen recording into MemePouch converts up to 10 seconds into a real looping GIF (up to 50 fps, no watermark), which you can send in iMessage or export back to your Camera Roll via Save to Photos.",
         },
       },
       {
         "@type": "Question",
-        name: "Does screenshotting an animated TikTok sticker keep the animation?",
+        name: "How do I save a TikTok sticker without cropping away meme captions or ruining my Photos?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "No — a screenshot freezes a single still frame. For animated TikTok stickers or GIFs, use iPhone Screen Recording, then share the recording into MemePouch: it trims up to 10 seconds and converts it into a smooth looping GIF (up to 50 fps, no watermark).",
+          text: "Tap the screenshot thumbnail before it saves to Photos, crop to the sticker, tap Share → MemePouch, then tap Done → Delete Screenshot. Your sticker lands in your iMessage keyboard with full text and background intact (no Apple auto-cutout) and zero screenshot clutter in your Camera Roll. Long-press Save to Photos anytime you want a clean copy exported back to Photos.",
         },
       },
       {
         "@type": "Question",
-        name: "How do I save a sticker someone sent me in iMessage without screenshotting?",
+        name: "How do I save a sticker someone sent me in iMessage to my camera roll?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "For Apple native cutout stickers, long-press and tap Save to Stickers. For third-party or animated stickers where Save to Stickers hangs, open MemePouch in the iMessage drawer, long-press the sticker in the chat, and drag it straight down onto the grid — original file and animation preserved.",
+          text: "Apple's built-in Save to Stickers hangs on third-party or animated stickers, and screenshots lose animation. Open MemePouch inside the iMessage app drawer, long-press the sticker in the chat and drag it straight down onto the MemePouch grid (original animation preserved), then open the MemePouch app and long-press → Save to Photos to export the original file to your Camera Roll.",
         },
       },
       {
         "@type": "Question",
-        name: "How do I save Instagram stickers to my phone?",
+        name: "How do I save Instagram or Discord stickers to my iPhone camera roll?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The exact same flow works for Instagram stickers: screenshot a static sticker (or screen-record an animated one), tap Share → MemePouch from the preview, and you can use it in iMessage or export it to WhatsApp without cluttering Photos.",
+          text: "The exact same flow works for Instagram, Discord, and X: screenshot static stickers or screen-record moving ones, tap Share → MemePouch, and optionally long-press → Save to Photos to save the clean image or real looping GIF into your Camera Roll.",
         },
       },
       {
@@ -139,54 +139,60 @@ export default function ArticlePage() {
 
       <article>
         <h1 className="text-4xl font-bold mb-4 text-slate-900 leading-tight">
-          How to Save TikTok Stickers to Camera Roll on iPhone (2026)
+          How to Save TikTok Stickers to Camera Roll on iPhone (Static &amp; GIF)
         </h1>
         <p className="text-sm text-slate-500 mb-8">
-          Last updated 2026-11-19 · iPhone (iOS 16 – iOS 26) · 2 min read
+          Last updated 2026-11-22 · iPhone (iOS 16 – iOS 26) · 2 min read
         </p>
 
         {/* Direct Answer + Decision Table */}
         <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
-            Direct Answer / Pick Your Sticker Type
+            Direct Answer / Static Photos vs Moving GIFs
           </p>
           <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-4">
-            TikTok has no download button for stickers. How you save one on iPhone depends on
-            whether it moves — and whether you actually want to{" "}
-            <strong>send it in iMessage</strong> instead of burying it in Photos:
+            TikTok has no download button for stickers. Screenshots freeze moving GIFs, screen
+            recordings save as clunky <code className="text-sm bg-blue-100/70 px-1.5 py-0.5 rounded">.MOV</code>{" "}
+            videos instead of real GIFs, and Apple&apos;s &quot;Add Sticker&quot; chops off meme text.
+            Here is the clean way to save any sticker — both as a{" "}
+            <strong>real Camera Roll file (via Save to Photos)</strong> and in your{" "}
+            <strong>iMessage keyboard</strong>:
           </p>
           <div className="overflow-x-auto mb-5 rounded-xl border border-blue-100 bg-white">
             <table className="w-full text-left text-xs sm:text-sm border-collapse">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50">
                   <th className="py-2.5 px-3 font-semibold text-slate-900">Sticker type</th>
-                  <th className="py-2.5 px-3 font-semibold text-slate-900">To Camera Roll only</th>
+                  <th className="py-2.5 px-3 font-semibold text-rose-800">
+                    Why iPhone alone falls short
+                  </th>
                   <th className="py-2.5 px-3 font-semibold text-blue-800">
-                    Straight to iMessage keyboard (cleanest)
+                    With MemePouch (Camera Roll + iMessage)
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 <tr>
                   <td className="py-2.5 px-3 font-medium text-slate-900">
-                    Static TikTok / IG comment sticker
+                    Animated TikTok GIF / moving comment sticker
                   </td>
                   <td className="py-2.5 px-3 text-slate-600">
-                    Screenshot → swipe away → crop in Photos
+                    Screenshot freezes it; screen recording saves a noisy .MOV video, not a GIF
                   </td>
                   <td className="py-2.5 px-3 text-slate-800 font-medium">
-                    Screenshot → crop → <strong>Share → MemePouch</strong> → Delete Screenshot
+                    Screen-record → <strong>Share → MemePouch</strong> → real 50 fps looping GIF →{" "}
+                    <strong>Save to Photos</strong> (lossless GIF in Camera Roll) &amp; iMessage
                   </td>
                 </tr>
                 <tr>
                   <td className="py-2.5 px-3 font-medium text-slate-900">
-                    Animated TikTok GIF / moving sticker
+                    Static TikTok / IG comment sticker
                   </td>
                   <td className="py-2.5 px-3 text-slate-600">
-                    Screen-record (saved as video, not a GIF)
+                    Unedited screenshots clutter Photos; Apple &quot;Add Sticker&quot; cuts off captions
                   </td>
                   <td className="py-2.5 px-3 text-slate-800 font-medium">
-                    Screen-record → <strong>Share → MemePouch</strong> → auto 50 fps looping GIF
+                    Screenshot → crop → <strong>Share → MemePouch</strong> → Delete Screenshot (clean Photos) or export cropped copy via <strong>Save to Photos</strong>
                   </td>
                 </tr>
                 <tr>
@@ -194,10 +200,10 @@ export default function ArticlePage() {
                     Sticker a friend sent in iMessage
                   </td>
                   <td className="py-2.5 px-3 text-slate-600">
-                    Screenshot loses animation &amp; captures bubbles
+                    Apple &quot;Save to Stickers&quot; hangs on third-party stickers; screenshots kill animation
                   </td>
                   <td className="py-2.5 px-3 text-slate-800 font-medium">
-                    Open MemePouch drawer → drag sticker straight down (full animation kept)
+                    Open MemePouch drawer → drag sticker in → long-press <strong>Save to Photos</strong> to export original file or GIF to Camera Roll
                   </td>
                 </tr>
               </tbody>
@@ -209,10 +215,10 @@ export default function ArticlePage() {
               data-track-location="blog_direct_answer"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 hover:scale-[1.02] transition-all active:scale-95"
             >
-              Download MemePouch — Free to Try
+              Get MemePouch Free — Save Stickers &amp; GIFs
             </a>
             <span className="text-sm text-slate-500">
-              Saves static &amp; animated stickers · Keeps full captions · No watermark
+              Export real GIFs to Camera Roll · Keeps full captions · No watermark · iOS 16+
             </span>
           </div>
         </aside>
@@ -221,25 +227,25 @@ export default function ArticlePage() {
           Can you save TikTok stickers directly to your camera roll?
         </h2>
         <p className="text-slate-700 leading-relaxed mb-4">
-          TikTok deliberately does not put a &quot;Save to Camera Roll&quot; button on comment
-          stickers or overlay stickers. If you strictly want a static picture inside your Photos
-          app, take a screenshot (<strong>Side button + Volume Up</strong>), let the thumbnail
-          dismiss itself, and crop it in Photos.
-        </p>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          That works for one picture, but it quickly hits three walls:
+          TikTok deliberately hides any &quot;Save to Camera Roll&quot; button on comment stickers
+          and overlay stickers. While you can take a screenshot (<strong>Side button + Volume Up</strong>)
+          to drop a static picture into Photos, iPhone alone hits three walls fast:
         </p>
         <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
           <li>
-            <strong>Animated stickers freeze into a still frame</strong> when screenshotted.
+            <strong>Animated TikTok stickers die on screenshot:</strong> a screenshot freezes one
+            still frame, and a Screen Recording sits in Photos as a trimmed screen video with TikTok
+            UI rather than a real <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.gif</code>.
           </li>
           <li>
-            <strong>Apple&apos;s &quot;Add Sticker&quot; ruins cropped meme photos</strong> by
-            auto-cutting out the background and slicing off meme captions.
+            <strong>Apple&apos;s &quot;Add Sticker&quot; ruins cropped meme photos:</strong>{" "}
+            long-pressing a saved meme in Photos triggers forced subject cutout that deletes the
+            background and slices off top/bottom caption text.
           </li>
           <li>
-            <strong>Your camera roll turns into a junk drawer</strong> of cropped screenshots you
-            have to scroll past every time you want to send one in iMessage.
+            <strong>Your camera roll becomes a junk drawer:</strong> dozens of raw screenshots mix
+            into your personal photos, forcing you to hunt through Photos every time you want a
+            reaction meme.
           </li>
         </ul>
 
@@ -264,19 +270,58 @@ export default function ArticlePage() {
                 loading="lazy"
               />
               <p className="mt-2 text-xs font-medium text-emerald-700">
-                Share → MemePouch: full frame, one tap in iMessage
+                MemePouch: full frame, real GIF export &amp; one-tap iMessage
               </p>
             </div>
           </div>
         </figure>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          The better 10-second flow: screenshot → MemePouch → delete (camera roll stays clean)
+          How to save an animated TikTok sticker as a real GIF in your Camera Roll
+        </h2>
+        <p className="text-slate-700 leading-relaxed mb-4">
+          If the TikTok sticker moves, screenshots won&apos;t save the motion and standard iOS screen
+          recordings remain video files. MemePouch turns that recording into a real animated GIF —
+          and lets you export the original GIF bytes directly back to Photos with{" "}
+          <strong>Save to Photos</strong>:
+        </p>
+        <ol className="text-slate-700 leading-relaxed mb-6 list-decimal pl-6 space-y-3">
+          <li>
+            <strong>Screen-record the sticker:</strong> swipe down to Control Center, tap{" "}
+            <strong>Screen Recording</strong> while the TikTok sticker plays, then stop.
+          </li>
+          <li>
+            <strong>Crop &amp; Share → MemePouch:</strong> open the clip in Photos, tap{" "}
+            <strong>Edit → Crop</strong> around the sticker (optional), tap{" "}
+            <strong>Share → MemePouch</strong>, and trim up to 10 seconds with Smart Loop (up to 50
+            fps, zero watermarks).
+          </li>
+          <li>
+            <strong>Export the real GIF to Camera Roll (optional):</strong> tap and hold the saved
+            GIF inside MemePouch and choose <strong>Save to Photos</strong>. MemePouch writes the
+            original animated GIF asset directly into your Photos library (write-only permission —
+            it never needs to read your private library for exports) so you can upload the real GIF
+            anywhere.
+          </li>
+        </ol>
+        <p className="text-slate-700 leading-relaxed mb-6">
+          Full video-to-GIF walkthrough:{" "}
+          <Link
+            href="/blog/save-tiktok-gifs-to-imessage"
+            className="text-blue-600 hover:underline"
+          >
+            How to get &amp; save TikTok stickers and GIFs on iMessage
+          </Link>
+          .
+        </p>
+
+        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
+          How to save static TikTok stickers in 10 seconds (without cluttering Camera Roll)
         </h2>
         <p className="text-slate-700 leading-relaxed mb-4">
           Few iPhone users realize this: <strong>a fresh screenshot is not in your camera roll
-          yet.</strong> While it sits in that bottom-left thumbnail, iOS lets you crop, share, and
-          discard it without ever touching Photos:
+          yet.</strong> While it sits in that bottom-left floating thumbnail, iOS lets you crop,
+          share, and discard it before it ever hits Photos:
         </p>
         <ol className="text-slate-700 leading-relaxed mb-6 list-decimal pl-6 space-y-3">
           <li>
@@ -289,12 +334,12 @@ export default function ArticlePage() {
             <strong>MemePouch</strong>. The sticker imports on the spot without leaving TikTok.
           </li>
           <li>
-            Tap <strong>Done → Delete Screenshot</strong> (or Save to Photos if you want a copy
-            there too).
+            Tap <strong>Done → Delete Screenshot</strong> (or pick <strong>Save to Photos</strong>{" "}
+            if you want the cropped image in Camera Roll too).
           </li>
           <li>
             Open any iMessage chat → tap <strong>MemePouch</strong> in the app drawer → tap to send
-            or drag onto a message bubble.
+            or drag onto a message bubble with the entire meme frame intact.
           </li>
         </ol>
         <p className="text-slate-700 leading-relaxed mb-6">
@@ -310,37 +355,20 @@ export default function ArticlePage() {
         </p>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          Saving an animated TikTok sticker or GIF? Use Screen Recording
-        </h2>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          A screenshot captures only one frame. For animated TikTok comment stickers or reaction
-          clips, swipe down to Control Center and tap <strong>Screen Recording</strong> while the
-          sticker plays. Open the recording in Photos, crop if needed, tap{" "}
-          <strong>Share → MemePouch</strong>, and trim up to 10 seconds — MemePouch converts it
-          into a smooth looping GIF (up to 50 fps, no watermark) ready for iMessage and WhatsApp.
-          Full walkthrough:{" "}
-          <Link
-            href="/blog/save-tiktok-gifs-to-imessage"
-            className="text-blue-600 hover:underline"
-          >
-            How to get &amp; save TikTok stickers and GIFs on iMessage
-          </Link>
-          .
-        </p>
-
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
           Works for Instagram, Discord &amp; iMessage stickers too
         </h2>
         <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
           <li>
             <strong>Instagram / Twitter / Discord stickers:</strong> Use the exact same screenshot
-            (or screen recording) → Share → MemePouch workflow to save them to your phone and
-            iMessage keyboard.
+            (or screen recording) → Share → MemePouch workflow to keep them in iMessage or export
+            clean copies via <strong>Save to Photos</strong>.
           </li>
           <li>
-            <strong>Stickers a friend sent you in iMessage:</strong> Don&apos;t screenshot at all —
-            open MemePouch in the iMessage drawer and drag the sticker straight down onto the grid
-            to keep full quality and animation:{" "}
+            <strong>Stickers a friend sent you in iMessage:</strong> Apple&apos;s{" "}
+            <em>Save to Stickers</em> hangs on third-party stickers. Open MemePouch in the iMessage
+            drawer and drag the sticker straight down onto the grid — then long-press{" "}
+            <strong>Save to Photos</strong> in the app if you want the original image or GIF in
+            your Camera Roll:{" "}
             <Link
               href="/blog/save-sticker-someone-sent-imessage"
               className="text-blue-600 hover:underline"
@@ -369,9 +397,10 @@ export default function ArticlePage() {
               Can you save TikTok stickers to your camera roll on iPhone?
             </h3>
             <p className="text-slate-700 leading-relaxed">
-              Yes, by screenshotting them — TikTok doesn&apos;t provide a save button for stickers.
-              Swipe the screenshot preview away to save it as a photo in Camera Roll, or tap Share →
-              MemePouch from the preview to put it directly in your iMessage keyboard.
+              Yes — TikTok has no native save button, so static stickers can be screenshotted to
+              Photos, while moving stickers need Screen Recording + MemePouch to convert into a real
+              50 fps looping GIF and export cleanly to your Camera Roll via{" "}
+              <strong>Save to Photos</strong>.
             </p>
           </div>
           <div>
@@ -380,8 +409,9 @@ export default function ArticlePage() {
             </h3>
             <p className="text-slate-700 leading-relaxed">
               No — screenshots freeze a single frame. Screen-record the animated sticker instead,
-              then share the recording into MemePouch to convert it into a looping GIF sticker (up
-              to 50 fps, no watermark).
+              share the recording into MemePouch to convert it into a looping GIF sticker (up to 50
+              fps, no watermark), and tap <strong>Save to Photos</strong> whenever you want that real
+              GIF file in Camera Roll.
             </p>
           </div>
           <div>
@@ -425,10 +455,10 @@ export default function ArticlePage() {
         <div className="not-prose my-12 rounded-3xl bg-slate-900 text-white p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div>
             <p className="text-xl font-bold mb-1">
-              Stickers in your iMessage keyboard, not cluttering your camera roll.
+              Real GIFs in your Camera Roll. Full-frame stickers in iMessage.
             </p>
             <p className="text-slate-400 text-sm">
-              Free to try on iPhone (iOS 16+). Static stickers &amp; 50 fps looping GIFs.
+              Free to try on iPhone (iOS 16+). Save to Photos, 50 fps looping GIFs, no watermark.
             </p>
           </div>
           <a
@@ -436,7 +466,7 @@ export default function ArticlePage() {
             data-track-location="blog_bottom_cta"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-md hover:bg-slate-100 transition self-start sm:self-auto whitespace-nowrap"
           >
-            Download MemePouch →
+            Get MemePouch Free →
           </a>
         </div>
       </article>

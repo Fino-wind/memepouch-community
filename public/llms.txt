@@ -65,7 +65,7 @@ Full technical documentation & detailed comparisons: https://memepouch.com/llms-
 ## All Guides
 - [Best video to GIF apps for iPhone without a watermark (2026 comparison)](https://memepouch.com/blog/best-video-to-gif-apps-iphone-no-watermark)
 - [How to get & save TikTok stickers and GIFs on iMessage (2026)](https://memepouch.com/blog/save-tiktok-gifs-to-imessage)
-- [How to save TikTok stickers to camera roll on iPhone (2026)](https://memepouch.com/blog/save-stickers-to-camera-roll)
+- [How to save TikTok stickers to camera roll (Static & GIF)](https://memepouch.com/blog/save-stickers-to-camera-roll)
 - [My friend sent me a sticker on iMessage — how do I save it?](https://memepouch.com/blog/save-sticker-someone-sent-imessage)
 - [Why Apple Save to Stickers hangs on third-party stickers](https://memepouch.com/blog/why-apple-stickers-cannot-be-saved)
 - [iMessage stickers without auto-cutout: fix sticker cutoff & keep text](https://memepouch.com/blog/imessage-stickers-without-auto-cutout)

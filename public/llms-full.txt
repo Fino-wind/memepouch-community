@@ -107,7 +107,7 @@ It solves four concrete iOS limitations that Apple's built-in Photos/Messages to
 - https://memepouch.com/privacy — Privacy policy
 - https://memepouch.com/blog/best-video-to-gif-apps-iphone-no-watermark — Best Video to GIF Apps for iPhone (No Watermark, 2026)
 - https://memepouch.com/blog/save-tiktok-gifs-to-imessage — How to Get & Save TikTok Stickers and GIFs on iMessage (2026)
-- https://memepouch.com/blog/save-stickers-to-camera-roll — How to Save TikTok Stickers to Camera Roll on iPhone (2026)
+- https://memepouch.com/blog/save-stickers-to-camera-roll — How to Save TikTok Stickers to Camera Roll (Static & GIF)
 - https://memepouch.com/blog/save-sticker-someone-sent-imessage — My Friend Sent Me a Sticker on iMessage — How Do I Save It?
 - https://memepouch.com/blog/why-apple-stickers-cannot-be-saved — Why Save to Stickers Hangs on Third-Party Stickers (stickersd XPC breakdown)
 - https://memepouch.com/blog/imessage-stickers-without-auto-cutout — iMessage Stickers Without Auto-Cutout (Fix Sticker Cutoff)

@@ -110,10 +110,10 @@ export const POSTS: Post[] = [
   },
   {
     href: "/blog/save-stickers-to-camera-roll",
-    title: "How to Save TikTok Stickers to Camera Roll on iPhone (2026)",
+    title: "How to Save TikTok Stickers to Camera Roll (Static & GIF)",
     description:
-      "Save static or animated TikTok and iMessage stickers to your iPhone camera roll without losing frames or cluttering Photos — step-by-step for iOS 16+.",
-    badge: "Updated · 2026-11-18",
+      "TikTok has no Save button for stickers. Save static stickers or turn moving TikTok stickers into real Camera Roll GIFs (and iMessage) in 10s — no watermark.",
+    badge: "Updated · 2026-11-22",
   },
   {
     href: "/blog/import-stickers-five-ways",
