@@ -13,6 +13,13 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    href: "/blog/search-imessage-stickers-and-gifs-offline",
+    title: "Search iMessage Stickers & GIFs Offline by Mood or Text",
+    description:
+      "Find the exact reaction among 100+ memes and animated GIFs in your own words 100% offline — inside iMessage or the app, with self-learning phrasing and batch tags.",
+    badge: "New · v2.22",
+  },
+  {
     href: "/blog/best-video-to-gif-apps-iphone-no-watermark",
     title: "Best Video to GIF Apps for iPhone (No Watermark)",
     description:
@@ -145,10 +152,10 @@ export const POSTS: Post[] = [
   },
   {
     href: "/blog/organize-imessage-sticker-library",
-    title: "Organize Your iMessage Sticker Library (Categories & Pin)",
+    title: "Organize Your iMessage Sticker Library (AI Search, Tags & Pin)",
     description:
-      "Pin your go-to stickers to the top, organize with up to 30 custom categories, filter image vs GIF, drag-reorder, and avoid duplicate imports automatically with SHA-256 content hashing.",
-    badge: "Updated · 2026-11-22",
+      "Find 100+ stickers in seconds: 100% offline AI semantic search, custom & batch tags, auto usage sorting, up to 30 categories, pin to top, Images vs GIF filter, and SHA-256 dedup.",
+    badge: "Updated · 2026-11-25",
   },
   {
     href: "/blog/imessage-stickers-without-auto-cutout",

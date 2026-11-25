@@ -217,7 +217,7 @@ export default function TransparentStickersPage() {
         </p>
 
         <div className="my-10 p-6 bg-slate-50 border border-slate-200 rounded-2xl">
-          <h3 className="text-lg font-semibold text-slate-900 mb-2">💡 Pro Tip for Discord Emotes</h3>
+          <h3 className="text-lg font-semibold text-slate-900 mb-2">Pro Tip for Discord Emotes</h3>
           <p className="text-slate-600 text-sm leading-relaxed">
             Have a custom emoji server in Discord? Long-press any emote, tap &quot;Save Image&quot;, and
             drop it into MemePouch. You can build your entire Discord reaction library straight inside

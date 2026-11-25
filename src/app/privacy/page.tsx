@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "MemePouch Privacy Policy. Stickers live on-device and in your own iCloud with zero server uploads and anonymous aggregate usage analytics.",
+    "MemePouch Privacy Policy. Stickers, tags, and on-device AI search stay local on your iPhone (and your own iCloud if enabled) with zero server uploads.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -13,17 +13,20 @@ export default function PrivacyPolicy() {
     <div className="min-h-screen">
       <div className="max-w-3xl mx-auto px-6 pt-36 pb-8">
         <h1 className="text-4xl font-bold tracking-tight text-ink mb-6">Privacy Policy</h1>
-        <p className="text-sm font-medium text-ink-faint mb-12">Last updated: September 6, 2026</p>
+        <p className="text-sm font-medium text-ink-soft mb-12">Last updated: November 25, 2026</p>
 
         <div className="prose max-w-none text-ink-soft">
           <p className="lead text-lg mb-8">
-            Your privacy is critically important to us. MemePouch keeps your sticker library on your device and, if you leave iCloud sync switched on, in your own iCloud account — never on a server of ours, and never behind an account you have to create. We use only anonymous, aggregate usage analytics to understand how the app is used — never the content of your stickers and never anything that identifies you.
+            Your privacy is critically important to us. MemePouch keeps your sticker library on your device and, if you leave iCloud sync switched on, in your own iCloud account — never on a server of ours, and never behind an account you have to create. On-device AI search, image text recognition, custom tags, and learned search phrases run 100% locally on your iPhone and never leave your device. We use only anonymous, aggregate usage analytics to understand how the app is used — never the content of your stickers, your search queries, or anything that identifies you.
           </p>
 
-          <h2 className="text-2xl font-bold text-ink mt-12 mb-4">1. Local Data Storage</h2>
+          <h2 className="text-2xl font-bold text-ink mt-12 mb-4">1. Local Data Storage &amp; On-Device AI Search</h2>
           <p className="mb-6">
             MemePouch processes and stores your imported stickers, photos, videos, and GIFs locally in the app&apos;s shared on-device container for the main app and iMessage extension.
             <strong> We do not maintain any servers of our own that store, sync, access, or analyze your media.</strong> Your memes and stickers remain private to you.
+          </p>
+          <p className="mb-6">
+            Since version 2.22, MemePouch runs semantic visual/GIF indexing, multilingual in-image text recognition (OCR), custom tags, and learned search phrasing strictly offline on your iPhone&apos;s Neural Engine and local storage. Extracted text, tags, search vectors, and what you type in search stay solely inside your local on-device container — they are never uploaded to our servers, never sent to external AI APIs, and never synced to iCloud.
           </p>
 
           <h2 className="text-2xl font-bold text-ink mt-12 mb-4">2. iCloud Sync (on by default)</h2>
@@ -47,18 +50,18 @@ export default function PrivacyPolicy() {
 
           <h2 className="text-2xl font-bold text-ink mt-12 mb-4">4. Anonymous Usage Analytics</h2>
           <p className="mb-6">
-            Starting with MemePouch version 2.0, the iOS app uses <a href="https://posthog.com/" className="text-pouch hover:text-pouch-deep font-medium">PostHog</a> to collect anonymous, aggregate product-usage analytics that help us understand how MemePouch is used and where to improve it. PostHog data is hosted in the European Union (<code>eu.i.posthog.com</code>) and processed in a GDPR-friendly manner.
+            Starting with MemePouch version 2.0, the iOS app uses <a href="https://posthog.com/" className="text-pouch-deep underline font-medium">PostHog</a> to collect anonymous, aggregate product-usage analytics that help us understand how MemePouch is used and where to improve it. PostHog data is hosted in the European Union (<code>eu.i.posthog.com</code>) and processed in a GDPR-friendly manner.
           </p>
           <p className="mb-6">
             We only record high-level, non-identifying events such as:
           </p>
           <ul className="list-disc pl-6 mb-6 space-y-2">
             <li>When the app is opened.</li>
-            <li>Which features are used — for example importing, pinning, or sending a sticker.</li>
+            <li>Which features are used — for example importing, pinning, tagging, sending a sticker, or aggregate numeric search index coverage counts.</li>
             <li>Whether you reach the in-app purchase screen (paywall).</li>
           </ul>
           <p className="mb-6">
-            These events are tied to an anonymous, app-generated device identifier. <strong>We never collect the content of your stickers, any personal data, or your contacts.</strong> This identifier is not linked to your identity and is not used to track you across other apps or websites. MemePouch does not use the Advertising Identifier (IDFA) and therefore does not show an App Tracking Transparency prompt, because it does not track you across apps or services owned by other companies.
+            These events are tied to an anonymous, app-generated device identifier. <strong>We never collect the content of your stickers, OCR text, tags, search queries, any personal data, or your contacts.</strong> This identifier is not linked to your identity and is not used to track you across other apps or websites. MemePouch does not use the Advertising Identifier (IDFA) and therefore does not show an App Tracking Transparency prompt, because it does not track you across apps or services owned by other companies.
           </p>
 
           <h2 className="text-2xl font-bold text-ink mt-12 mb-4">5. Device Permissions</h2>
@@ -77,7 +80,7 @@ export default function PrivacyPolicy() {
 
           <h2 className="text-2xl font-bold text-ink mt-12 mb-4">7. Contact Us</h2>
           <p className="mb-6">
-            If you have any questions about how we handle user data and personal information, feel free to contact us at <a href="mailto:support@memepouch.com" className="text-pouch hover:text-pouch-deep font-medium">support@memepouch.com</a>.
+            If you have any questions about how we handle user data and personal information, feel free to contact us at <a href="mailto:support@memepouch.com" className="text-pouch-deep underline font-medium">support@memepouch.com</a>.
           </p>
         </div>
 

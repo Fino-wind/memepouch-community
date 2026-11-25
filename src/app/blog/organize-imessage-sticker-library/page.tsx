@@ -5,9 +5,9 @@ import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 
 export const metadata: Metadata = {
-  title: "Organize Your iMessage Sticker Library (Categories & Pin)",
+  title: "Organize Your iMessage Sticker Library (AI Search, Tags & Pin)",
   description:
-    "Keep 50+ iMessage stickers fast to find: auto usage sorting, custom categories, pin to top, Images vs GIF filter, drag-reorder, and SHA-256 dedup.",
+    "Find 100+ iMessage stickers fast: 100% offline AI semantic search, custom & batch tags, auto usage sorting, 30 categories, pin to top, Images vs GIF filter, and SHA-256 dedup.",
   alternates: { canonical: "/blog/organize-imessage-sticker-library" },
 };
 
@@ -15,11 +15,11 @@ export default function ArticlePage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "How to organize your iMessage sticker library in MemePouch",
+    headline: "How to organize and search your iMessage sticker library in MemePouch",
     description:
-      "Pin your go-to stickers to the top, organize with custom categories, filter image vs GIF, drag-to-reorder, and keep duplicates out with SHA-256 hashing.",
+      "Search 100+ memes & GIFs in your own words 100% offline, add custom or batch tags, pin favorites to the top, organize with custom categories, filter image vs GIF, drag-to-reorder, and keep duplicates out with SHA-256 hashing.",
     datePublished: "2026-05-20",
-    dateModified: "2026-11-22",
+    dateModified: "2026-11-25",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -141,16 +141,16 @@ export default function ArticlePage() {
       <article>
 
       <h1 className="text-4xl font-bold mb-3 text-slate-900 not-prose">
-        How to organize your iMessage sticker library in MemePouch
+        How to organize and search your iMessage sticker library in MemePouch
       </h1>
-      <p className="text-sm text-slate-500 mb-8 not-prose">Last updated 2026-11-22 · iOS 16 – iOS 26</p>
+      <p className="text-sm text-ink-soft mb-8 not-prose">Last updated 2026-11-25 · iOS 16 – iOS 26</p>
 
       <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
         <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
           Direct Answer / Fast Sticker Access
         </p>
         <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-4">
-          MemePouch sorts your stickers automatically by usage (keeping new imports pinned on top for 24 hours), lets you <strong>Pin to Top</strong>, filter by <strong>All / Images / GIF</strong> or up to 30 <strong>custom categories</strong>, and prevents duplicates with SHA-256 hashing.
+          MemePouch lets you <strong>search 100+ memes &amp; animated GIFs in your own words 100% offline</strong> (in the app and iMessage drawer), add <strong>custom &amp; batch tags</strong>, sort automatically by usage, <strong>Pin to Top</strong>, filter by <strong>All / Images / GIF</strong> or up to 30 <strong>custom categories</strong>, and prevent duplicates with SHA-256 hashing.
         </p>
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
           <a
@@ -160,17 +160,44 @@ export default function ArticlePage() {
           >
             Download MemePouch — Free to Try
           </a>
-          <span className="text-sm text-slate-500">Custom categories · Smart sort · Shared in iMessage drawer</span>
+          <span className="text-sm text-ink-soft">Offline AI search · Batch tags · 30 categories · Smart sort</span>
         </div>
       </aside>
 
       <p className="text-lg text-slate-700 leading-relaxed">
-        The moment a sticker library crosses 20 or 30 items, &quot;just scroll until you find it&quot;
-        stops being a strategy. MemePouch was built around the idea that a sticker keyboard should
-        feel like a chat-speed tool — pull up the right reaction in under a second. This post
-        walks through the library features that get you there: smart sorting that floats your
-        most-used stickers to the top on its own, pinning your go-to stickers to the front,
+        Imagine you&apos;ve saved 100+ or 300+ stickers, and right when you&apos;re about to
+        reply to a friend in iMessage, you just can&apos;t scroll fast enough to find that one
+        hidden gem you saved months ago. MemePouch was built around the idea that a private meme
+        vault should feel like a chat-speed tool — pull up the exact reaction before the moment
+        passes. This post walks through all the retrieval and organization tools that get you there:
+        100% offline AI semantic search, custom &amp; batch tagging, smart sorting, pinning,
         filtering, previewing, reordering, and deduplicating.
+      </p>
+
+      <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900 not-prose">
+        On-device AI semantic search (100% offline)
+      </h2>
+      <p className="text-slate-700 leading-relaxed">
+        Added in v2.22: tap the search bar in either the main app or the iMessage keyboard drawer
+        and describe what you want in your own natural words (like <em>&quot;awkward cat&quot;</em>{" "}
+        or <em>&quot;fake smile&quot;</em>). On iOS 18+, on-device AI matches both static memes and
+        multi-frame animated GIFs by mood and scene, paired with automatic in-image text
+        recognition (iOS 16+, including Pinyin). Everything runs locally on your iPhone&apos;s
+        Neural Engine — zero cloud uploads, works in Airplane Mode, and automatically learns the
+        words you type whenever you send a result.{" "}
+        <Link href="/blog/search-imessage-stickers-and-gifs-offline" className="text-pouch-deep underline">
+          Read the full offline AI search guide →
+        </Link>
+      </p>
+
+      <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900 not-prose">
+        Custom tags &amp; batch tagging
+      </h2>
+      <p className="text-slate-700 leading-relaxed">
+        Want exact personal shortcuts? Long-press any sticker — or select multiple stickers in batch
+        mode — and choose <strong>Edit Tags</strong> to add or remove custom tags at once. Opening
+        the tag editor on a single sticker also displays a preview of the text already detected
+        inside that image so you only need to add tags for your own inside jokes.
       </p>
 
       <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900 not-prose">
@@ -277,7 +304,7 @@ export default function ArticlePage() {
         create up to 30 custom categories (filter chips) to group moods, reaction faces, or inside
         jokes, and the iMessage extension remembers the last category chip you picked. If you want a
         public community feed or pack storefront, see the{" "}
-        <Link href="/compare" className="text-blue-600 hover:underline">
+        <Link href="/compare" className="text-pouch-deep underline">
           honest comparison
         </Link>{" "}
         for cross-platform alternatives.
@@ -299,9 +326,10 @@ export default function ArticlePage() {
         </a>
       </div>
 
-      <div className="mt-10 not-prose text-sm text-slate-500">
+      <div className="mt-10 not-prose text-sm text-ink-soft">
         <p>Related guides:</p>
         <ul className="list-disc pl-5 space-y-1 mt-2">
+          <li><Link href="/blog/search-imessage-stickers-and-gifs-offline" className="text-blue-600 hover:underline">How to search 100+ iMessage stickers &amp; GIFs offline in your own words</Link></li>
           <li><Link href="/blog/make-gif-stickers-for-imessage" className="text-blue-600 hover:underline">How to make GIF stickers for iMessage from any video</Link></li>
           <li><Link href="/blog/trim-video-into-looping-gif-sticker" className="text-blue-600 hover:underline">Trim a video into a perfectly looping GIF sticker (Smart loop walkthrough)</Link></li>
           <li><Link href="/blog/save-sticker-someone-sent-imessage" className="text-blue-600 hover:underline">How to save a sticker someone sent you in iMessage</Link></li>

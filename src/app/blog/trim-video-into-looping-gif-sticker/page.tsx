@@ -19,11 +19,11 @@ export default function ArticlePage() {
     description:
       "Walkthrough of MemePouch's video trim view, Smart loop endpoint detection (dHash), Boomerang fallback, and the encoder cascade that keeps the file under iMessage's 10 MB limit at up to 50 fps.",
     datePublished: "2026-05-20",
-    dateModified: "2026-11-22",
+    dateModified: "2026-11-25",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
-    image: siteUrl("/opengraph-image"),
+    image: siteUrl("/img/video-trim-gif.webp"),
     mainEntityOfPage: siteUrl("/blog/trim-video-into-looping-gif-sticker"),
   };
 
@@ -145,7 +145,7 @@ export default function ArticlePage() {
       <h1 className="text-4xl font-bold mb-3 text-slate-900 not-prose">
         Turn a video or screen recording into a looping GIF on iPhone (no watermark)
       </h1>
-      <p className="text-sm text-slate-500 mb-8 not-prose">Last updated 2026-11-22 · iOS 16+ · 3 min read</p>
+      <p className="text-sm text-ink-soft mb-8 not-prose">Last updated 2026-11-25 · iOS 16+ · 3 min read</p>
 
       <aside className="not-prose mb-12 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
         <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
@@ -166,7 +166,6 @@ export default function ArticlePage() {
             data-track-location="blog_direct_answer"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Download MemePouch on the App Store"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 hover:scale-[1.02] transition-all active:scale-95"
           >
             <svg className="w-5 h-5" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
@@ -174,7 +173,7 @@ export default function ArticlePage() {
             </svg>
             Download MemePouch — Free
           </a>
-          <span className="text-sm text-slate-500">iPhone · iOS 16+ · No watermark · Up to 50 fps</span>
+          <span className="text-sm text-ink-soft">iPhone · iOS 16+ · No watermark · Up to 50 fps</span>
         </div>
       </aside>
 
@@ -186,6 +185,29 @@ export default function ArticlePage() {
         perceptual frame matching (dHash). This post walks through the trim view, all three
         loop modes, and how the encoder keeps your GIF under iMessage&apos;s attachment limit.
       </p>
+
+      <figure className="not-prose my-10 rounded-3xl bg-ink text-paper p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8 shadow-lifted">
+        <div className="w-[210px] sm:w-[225px] shrink-0 rounded-[2.1rem] bg-paper/15 p-[6px]">
+          <img
+            src="/img/video-trim-gif.webp"
+            alt="MemePouch v2.22 video trim editor with Start and End sliders, Trim 3.0 s, Use whole clip, Loop style, and Create GIF sticker"
+            className="block w-full h-auto rounded-[1.8rem]"
+            loading="lazy"
+          />
+        </div>
+        <figcaption className="text-center sm:text-left">
+          <p className="text-xs font-bold uppercase tracking-wider text-sun mb-2">
+            Up to 50 fps · Zero Watermark
+          </p>
+          <p className="text-xl font-bold text-paper mb-2 leading-snug">
+            Trim up to 10s, let Smart Loop find the seam.
+          </p>
+          <p className="text-sm text-paper/75 leading-relaxed">
+            Scrub the Start and End sliders in real time, tap Use whole clip for short recordings,
+            or pick Smart / Boomerang / Off before exporting straight into your iMessage drawer.
+          </p>
+        </figcaption>
+      </figure>
 
       <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900 not-prose">
         The trim view: two sliders + seekable preview
@@ -229,7 +251,7 @@ export default function ArticlePage() {
           href="https://www.hackerfactor.com/blog/index.php?/archives/529-Kind-of-Like-That.html"
           target="_blank"
           rel="noopener"
-          className="text-blue-600 hover:underline"
+          className="text-pouch-deep underline"
         >
           difference hash (dHash, Krawetz 2013)
         </a>{" "}
@@ -367,13 +389,13 @@ export default function ArticlePage() {
         </a>
       </div>
 
-      <div className="mt-10 not-prose text-sm text-slate-500">
+      <div className="mt-10 not-prose text-sm text-ink-soft">
         <p>Related guides:</p>
         <ul className="list-disc pl-5 space-y-1 mt-2">
-          <li><Link href="/blog/best-video-to-gif-apps-iphone-no-watermark" className="text-blue-600 hover:underline">Best video to GIF apps for iPhone (no watermark, 2026 comparison)</Link></li>
-          <li><Link href="/blog/make-gif-stickers-for-imessage" className="text-blue-600 hover:underline">How to make GIF stickers for iMessage from any video</Link></li>
-          <li><Link href="/blog/organize-imessage-sticker-library" className="text-blue-600 hover:underline">How to organize your iMessage sticker library</Link></li>
-          <li><Link href="/blog/imessage-stickers-without-auto-cutout" className="text-blue-600 hover:underline">Make iMessage stickers without auto-cutout</Link></li>
+          <li><Link href="/blog/best-video-to-gif-apps-iphone-no-watermark" className="text-pouch-deep underline">Best video to GIF apps for iPhone (no watermark, 2026 comparison)</Link></li>
+          <li><Link href="/blog/make-gif-stickers-for-imessage" className="text-pouch-deep underline">How to make GIF stickers for iMessage from any video</Link></li>
+          <li><Link href="/blog/organize-imessage-sticker-library" className="text-pouch-deep underline">How to organize your iMessage sticker library</Link></li>
+          <li><Link href="/blog/imessage-stickers-without-auto-cutout" className="text-pouch-deep underline">Make iMessage stickers without auto-cutout</Link></li>
         </ul>
       </div>
       </article>

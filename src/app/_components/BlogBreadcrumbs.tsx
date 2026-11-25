@@ -28,17 +28,17 @@ export default function BlogBreadcrumbs({
       />
       <nav
         aria-label="Breadcrumb"
-        className="not-prose text-sm text-slate-500 mb-6 flex flex-wrap items-center gap-2"
+        className="not-prose text-sm text-ink-soft mb-6 flex flex-wrap items-center gap-2"
       >
-        <Link href="/" className="hover:text-slate-900 transition-colors">
+        <Link href="/" className="hover:text-ink transition-colors">
           {homeLabel}
         </Link>
         <span aria-hidden="true">/</span>
-        <Link href="/blog" className="hover:text-slate-900 transition-colors">
+        <Link href="/blog" className="hover:text-ink transition-colors">
           {guidesLabel}
         </Link>
         <span aria-hidden="true">/</span>
-        <span className="text-slate-800 font-medium truncate max-w-[260px] sm:max-w-none">
+        <span className="text-ink font-medium truncate max-w-[260px] sm:max-w-none">
           {current}
         </span>
       </nav>

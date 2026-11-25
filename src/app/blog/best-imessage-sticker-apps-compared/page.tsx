@@ -19,7 +19,7 @@ export default function ArticlePage() {
     description:
       "An honest comparison of the three real categories of iMessage sticker apps in 2026: Apple's built-in long-press cutout, generic cross-platform sticker makers, and iMessage-native sticker apps like MemePouch.",
     datePublished: "2026-05-15",
-    dateModified: "2026-11-22",
+    dateModified: "2026-11-25",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -88,7 +88,7 @@ export default function ArticlePage() {
         <h1 className="text-4xl font-bold mb-6 text-slate-900">
           Best iMessage sticker apps in 2026 — honest comparison
         </h1>
-        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-22 · iOS 16 – iOS 26</p>
+        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-25 · iOS 16 – iOS 26</p>
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
           Sticker apps for iPhone fall into three real categories. The right pick depends on
@@ -104,7 +104,7 @@ export default function ArticlePage() {
           <ul className="list-disc pl-5 space-y-2 text-sm sm:text-base text-slate-800 mb-5 leading-relaxed">
             <li><strong>Apple Photos cutout:</strong> Free and instant for pets or selfies — breaks meme text and ignores normal videos.</li>
             <li><strong>Cross-platform sticker apps (Sticker.ly, Sticker Maker Studio):</strong> Best for public communities and WhatsApp/Telegram feeds — pack ceremony or card-required subscriptions.</li>
-            <li><strong>MemePouch (iMessage-first):</strong> Best if you live in iMessage — whole-frame memes (no cutout), saves friends&apos; stickers via drag, 50 fps GIFs, free WhatsApp export, one-time unlock or subscription.</li>
+            <li><strong>MemePouch (iMessage-first):</strong> Best if you live in iMessage — whole-frame memes (no cutout), saves friends&apos; stickers via drag, 50 fps GIFs, 100% offline AI search &amp; custom batch tags, free WhatsApp export, one-time unlock or subscription.</li>
           </ul>
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             <a
@@ -275,7 +275,14 @@ export default function ArticlePage() {
             extra steps to send.
           </li>
           <li>
-            <strong>Filter by Images / GIFs</strong> in both the app and iMessage extension
+            <strong>Filter by Images / GIFs &amp; Offline AI Search (v2.22+)</strong> in both the
+            app and iMessage extension: describe any mood, reaction, or in-image caption in your own
+            words 100% offline across static memes and animated GIFs, add custom or batch tags, and
+            let MemePouch learn the words you use when sending. (
+            <Link href="/blog/search-imessage-stickers-and-gifs-offline" className="text-blue-600 hover:underline">
+              offline AI search guide
+            </Link>
+            .)
           </li>
           <li>
             <strong>Long-press to drag and reorder.</strong> Build your library in the order you

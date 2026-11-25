@@ -25,7 +25,7 @@ export default function BestVideoToGifAppsPage() {
         description:
           "An honest developer comparison of iPhone video-to-GIF options without watermarks — covering frame rates, seamless looping, file-size handling for iMessage, privacy, and pricing.",
         datePublished: "2026-11-19",
-        dateModified: "2026-11-22",
+        dateModified: "2026-11-25",
         author: { "@id": ORG_ID },
         publisher: { "@id": ORG_ID },
         about: [{ "@id": APP_ENTITY_ID }],
@@ -132,8 +132,8 @@ export default function BestVideoToGifAppsPage() {
         <h1 className="text-4xl font-bold mb-4 text-slate-900 leading-tight">
           Best Video to GIF Apps for iPhone Without a Watermark (2026 Comparison)
         </h1>
-        <p className="text-sm text-slate-500 mb-8">
-          Last updated 2026-11-22 · iPhone (iOS 16 – iOS 26) · Written by the developer of MemePouch
+        <p className="text-sm text-ink-soft mb-8">
+          Last updated 2026-11-25 · iPhone (iOS 16 – iOS 26) · Written by the developer of MemePouch
         </p>
 
         {/* Direct Answer / Verdict Box */}
@@ -179,7 +179,7 @@ export default function BestVideoToGifAppsPage() {
             >
               Download MemePouch — Free to Try
             </a>
-            <span className="text-sm text-slate-500">
+            <span className="text-sm text-ink-soft">
               iPhone · iOS 16+ · Up to 50 fps · Zero watermarks
             </span>
           </div>
@@ -254,7 +254,7 @@ export default function BestVideoToGifAppsPage() {
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-slate-500 mb-10 leading-relaxed">
+        <p className="text-xs text-ink-soft mb-10 leading-relaxed">
           Comparison details verified against public App Store listings and official documentation
           as of 2026-11-19. Apps change frequently — email{" "}
           <a href="mailto:support@memepouch.com" className="underline hover:text-slate-800">
@@ -288,7 +288,7 @@ export default function BestVideoToGifAppsPage() {
             walkthrough:{" "}
             <Link
               href="/blog/trim-video-into-looping-gif-sticker"
-              className="text-blue-600 hover:underline"
+              className="text-pouch-deep underline"
             >
               how Smart Loop works
             </Link>
@@ -299,9 +299,17 @@ export default function BestVideoToGifAppsPage() {
             Photos → tap Share → MemePouch → trim up to 10 seconds → done.
           </li>
           <li>
-            <strong>Native iMessage drawer + free WhatsApp export:</strong> Every GIF lives one tap
-            away inside the iMessage keyboard drawer, organized by custom categories and pins, and
-            exports to WhatsApp as animated WebP sticker packs for free.
+            <strong>Native iMessage drawer, offline AI GIF search &amp; free WhatsApp export:</strong>{" "}
+            Every GIF lives one tap away inside the iMessage keyboard drawer, organized by custom
+            categories, custom/batch tags, and pins — and starting in v2.22, on-device AI lets
+            you search your saved GIFs and memes in your own words 100% offline (
+            <Link
+              href="/blog/search-imessage-stickers-and-gifs-offline"
+              className="text-pouch-deep underline"
+            >
+              how offline AI search works
+            </Link>
+            ). Exports to WhatsApp as animated WebP sticker packs for free.
           </li>
           <li>
             <strong>Pricing &amp; privacy:</strong> Free to try with no ads and no watermarks. Unlock
@@ -315,6 +323,29 @@ export default function BestVideoToGifAppsPage() {
           add animated typography over a video, use ImgPlay or a video editor first, then import the
           clip.
         </p>
+
+        <figure className="not-prose my-8 rounded-3xl bg-ink text-paper p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8 shadow-lifted">
+          <div className="w-[205px] sm:w-[220px] shrink-0 rounded-[2.1rem] bg-paper/15 p-[6px]">
+            <img
+              src="/img/video-trim-gif.webp"
+              alt="MemePouch v2.22 Video to GIF trim editor on iPhone showing Smart Loop and 50 fps conversion"
+              className="block w-full h-auto rounded-[1.8rem]"
+              loading="lazy"
+            />
+          </div>
+          <figcaption className="text-center sm:text-left">
+            <p className="text-xs font-bold uppercase tracking-wider text-sun mb-2">
+              Real App Preview · v2.22
+            </p>
+            <p className="text-xl font-bold text-paper mb-2 leading-snug">
+              Screen-record or pick any clip → 50 fps looping GIF.
+            </p>
+            <p className="text-sm text-paper/75 leading-relaxed">
+              Trim up to 10 seconds with real-time preview, Smart Loop seam matching, automatic
+              10 MB sizing for iMessage, and offline AI search once your GIF lands in your vault.
+            </p>
+          </figcaption>
+        </figure>
 
         {/* 2. GIFit */}
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
@@ -410,7 +441,7 @@ export default function BestVideoToGifAppsPage() {
               href="https://bugs.webkit.org/show_bug.cgi?id=269777"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 underline"
+              className="text-pouch-deep underline"
             >
               WebKit bug 269777
             </a>
@@ -506,13 +537,13 @@ export default function BestVideoToGifAppsPage() {
           </a>
         </div>
 
-        <div className="mt-10 not-prose text-sm text-slate-500">
+        <div className="mt-10 not-prose text-sm text-ink-soft">
           <p className="font-semibold text-slate-700">Related guides:</p>
           <ul className="list-disc pl-5 space-y-1.5 mt-2">
             <li>
               <Link
                 href="/blog/trim-video-into-looping-gif-sticker"
-                className="text-blue-600 hover:underline"
+                className="text-pouch-deep underline"
               >
                 How to turn a video or screen recording into a seamless looping GIF (Smart Loop
                 guide)
@@ -521,7 +552,7 @@ export default function BestVideoToGifAppsPage() {
             <li>
               <Link
                 href="/blog/save-tiktok-gifs-to-imessage"
-                className="text-blue-600 hover:underline"
+                className="text-pouch-deep underline"
               >
                 How to get &amp; save TikTok stickers and GIFs on iMessage
               </Link>
@@ -529,7 +560,7 @@ export default function BestVideoToGifAppsPage() {
             <li>
               <Link
                 href="/blog/live-photo-to-gif-sticker"
-                className="text-blue-600 hover:underline"
+                className="text-pouch-deep underline"
               >
                 Turn a Live Photo into a looping GIF sticker in one tap
               </Link>
@@ -537,7 +568,7 @@ export default function BestVideoToGifAppsPage() {
             <li>
               <Link
                 href="/blog/best-imessage-sticker-apps-compared"
-                className="text-blue-600 hover:underline"
+                className="text-pouch-deep underline"
               >
                 Best iMessage sticker apps in 2026 — honest comparison
               </Link>

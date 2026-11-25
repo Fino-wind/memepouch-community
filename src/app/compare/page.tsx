@@ -5,7 +5,7 @@ import { APP_STORE_URL } from "../site";
 export const metadata: Metadata = {
   title: "Compare iMessage Sticker Apps (2026)",
   description:
-    "Compare MemePouch vs Apple's built-in cutout, Sticker.ly, and Sticker Maker Studio — full-frame memes, saving friends' stickers, 50fps GIFs, and pricing.",
+    "Compare MemePouch vs Apple's built-in cutout, Sticker.ly, and Sticker Maker Studio — full-frame memes, offline AI search, saving friends' stickers, 50fps GIFs, and pricing.",
   alternates: { canonical: "/compare" },
 };
 
@@ -25,11 +25,11 @@ const PICK = {
   stickerly:
     "you want a sticker community, AI-assisted creation, GIPHY browsing, and cross-platform pack sharing — and you're comfortable with a subscription and a card-on-file 3-day trial",
   vsStickerly:
-    "you want a private iMessage-only library, no community feed, and the drag-import flow to save the stickers your friends send you in iMessage",
+    "you want a private iMessage-first vault with 100% offline AI search for memes and GIFs, custom & batch tags, no community feed, and the drag-import flow to save the stickers your friends send you in iMessage",
   stickerMaker:
     "you want a free way to build named sticker packs for WhatsApp; you like browsing community packs other people built; and you don't mind naming and organizing each pack before adding stickers to it",
   vsStickerMaker:
-    "you want a single library-first grid instead of named packs, a private library (no community feed), and the drag-import flow for saving stickers your friends send you in iMessage — something Sticker Maker Studio doesn't document",
+    "you want a single library-first vault instead of named packs, offline AI semantic search and custom tags, a private library (no community feed), and the drag-import flow for saving stickers your friends send you in iMessage — something Sticker Maker Studio doesn't document",
 } as const;
 
 export default function ComparePage() {
@@ -129,7 +129,7 @@ export default function ComparePage() {
       <h1 className="text-4xl font-bold mb-3 text-ink">
         MemePouch vs other iMessage sticker apps
       </h1>
-      <p className="text-sm text-ink-faint mb-8">Honest comparison · Last updated 2026-11-19</p>
+      <p className="text-sm text-ink-soft mb-8">Honest comparison · Last updated 2026-11-25</p>
 
       <p className="text-lg text-ink-soft mb-6 leading-relaxed">
         Most sticker-app comparison pages exist to sell you something. This one is written by the
@@ -138,10 +138,10 @@ export default function ComparePage() {
       </p>
 
       <aside className="my-10 p-6 bg-cream border border-line rounded-2xl text-ink-soft">
-        <p className="text-sm uppercase tracking-wider text-ink-faint font-semibold mb-2">In one line</p>
+        <p className="text-sm uppercase tracking-wider text-ink-soft font-semibold mb-2">In one line</p>
         <p className="text-base leading-relaxed">
-          <strong>MemePouch is iMessage-first and library-first — with free WhatsApp pack export built in.</strong> One shared sticker
-          grid (no pack ceremony), private library (no community feed), one unlock that&apos;s
+          <strong>MemePouch is your private iMessage-first meme &amp; sticker vault — with free WhatsApp pack export built in.</strong>{" "}
+          One shared sticker grid (no pack ceremony), private library (no community feed), offline on-device AI semantic search across memes and animated GIFs plus custom &amp; batch tags, one unlock that&apos;s
           either a one-time purchase or a subscription, 50 fps video-to-GIF conversion with Smart Loop, and drag-import for saving third-party stickers your friends send you in iMessage. The whole-frame import (no
           auto-cutout) sets MemePouch apart from Apple&apos;s built-in tool; against other
           sticker apps the bigger differences are <em>workflow shape</em> and{" "}
@@ -169,50 +169,58 @@ export default function ComparePage() {
             <tr>
               <td className="py-3 px-3 text-ink font-medium">Whole frame is the default (no cutout required)</td>
               <td className="py-3 px-3 text-emerald-700 bg-pouch/8 border-x border-line font-semibold">✓ Whole frame, every time (no cutout UI anywhere)</td>
-              <td className="py-3 px-3 text-berry">✗ Auto-cuts subject</td>
-              <td className="py-3 px-3 text-berry">Auto Cut documented as the default flow<sup className="text-ink-faint text-[10px] font-normal ml-0.5">[2]</sup></td>
-              <td className="py-3 px-3 text-emerald-600">✓ Whole frame on import; cutout is optional</td>
+              <td className="py-3 px-3 text-rose-700">✗ Auto-cuts subject</td>
+              <td className="py-3 px-3 text-rose-700">Auto Cut documented as the default flow<sup className="text-ink-faint text-[10px] font-normal ml-0.5">[2]</sup></td>
+              <td className="py-3 px-3 text-emerald-700">✓ Whole frame on import; cutout is optional</td>
               <td className="py-3 px-3 text-ink-faint">Varies</td>
             </tr>
             <tr>
               <td className="py-3 px-3 text-ink font-medium">Saves friends&apos; iMessage stickers (drag flow)</td>
               <td className="py-3 px-3 text-emerald-700 bg-pouch/8 border-x border-line font-semibold">✓ Drag into drawer (supported)</td>
-              <td className="py-3 px-3 text-berry">✗ Save button hangs</td>
-              <td className="py-3 px-3 text-berry">Not a documented feature</td>
-              <td className="py-3 px-3 text-berry">Not a documented feature</td>
+              <td className="py-3 px-3 text-rose-700">✗ Save button hangs</td>
+              <td className="py-3 px-3 text-rose-700">Not a documented feature</td>
+              <td className="py-3 px-3 text-rose-700">Not a documented feature</td>
               <td className="py-3 px-3 text-ink-faint">Rare</td>
             </tr>
             <tr>
               <td className="py-3 px-3 text-ink font-medium">Library-first vs pack-based workflow</td>
               <td className="py-3 px-3 text-emerald-700 bg-pouch/8 border-x border-line font-semibold">Library-first (one grid)</td>
               <td className="py-3 px-3 text-ink-faint">Photos integration</td>
-              <td className="py-3 px-3 text-berry">Pack + community feed</td>
-              <td className="py-3 px-3 text-berry">Pack-based (name a pack first)</td>
+              <td className="py-3 px-3 text-rose-700">Pack + community feed</td>
+              <td className="py-3 px-3 text-rose-700">Pack-based (name a pack first)</td>
               <td className="py-3 px-3 text-ink-faint">Typically pack-based</td>
             </tr>
             <tr>
               <td className="py-3 px-3 text-ink font-medium">Video / Live Photo → GIF sticker</td>
               <td className="py-3 px-3 text-emerald-700 bg-pouch/8 border-x border-line font-semibold">✓ Up to 10 s, 10 MB</td>
-              <td className="py-3 px-3 text-berry">Live Photo only, system-compressed</td>
-              <td className="py-3 px-3 text-emerald-600">✓ Supported (with cutout)</td>
-              <td className="py-3 px-3 text-emerald-600">✓ Supported</td>
+              <td className="py-3 px-3 text-rose-700">Live Photo only, system-compressed</td>
+              <td className="py-3 px-3 text-emerald-700">✓ Supported (with cutout)</td>
+              <td className="py-3 px-3 text-emerald-700">✓ Supported</td>
               <td className="py-3 px-3 text-ink-faint">Varies</td>
             </tr>
             <tr>
               <td className="py-3 px-3 text-ink font-medium">Static stickers attach to message bubbles</td>
               <td className="py-3 px-3 text-emerald-700 bg-pouch/8 border-x border-line font-semibold">✓ MSSticker route</td>
-              <td className="py-3 px-3 text-emerald-600">✓ Native</td>
+              <td className="py-3 px-3 text-emerald-700">✓ Native</td>
               <td className="py-3 px-3 text-ink-faint">Claimed (PLUS tier)</td>
-              <td className="py-3 px-3 text-emerald-600">Pack → iMessage</td>
+              <td className="py-3 px-3 text-emerald-700">Pack → iMessage</td>
               <td className="py-3 px-3 text-ink-faint">Varies</td>
+            </tr>
+            <tr>
+              <td className="py-3 px-3 text-ink font-medium">Search 100+ personal memes &amp; GIFs</td>
+              <td className="py-3 px-3 text-emerald-700 bg-pouch/8 border-x border-line font-semibold">✓ Offline AI semantic search (static &amp; GIF) + OCR + custom/batch tags</td>
+              <td className="py-3 px-3 text-rose-700">Emoji search only; no custom tags or GIF motion search</td>
+              <td className="py-3 px-3 text-ink-soft">Smart search in PLUS subscription tier</td>
+              <td className="py-3 px-3 text-rose-700">Pack names / browsing</td>
+              <td className="py-3 px-3 text-ink-faint">Rare</td>
             </tr>
             <tr>
               <td className="py-3 px-3 text-ink font-medium">Auto-collapse keyboard after tap-to-send</td>
               <td className="py-3 px-3 text-emerald-700 bg-pouch/8 border-x border-line font-semibold">✓ Yes</td>
               <td className="py-3 px-3 text-ink-faint">N/A</td>
-              <td className="py-3 px-3 text-berry">✗ Stays open</td>
-              <td className="py-3 px-3 text-berry">✗ Stays open</td>
-              <td className="py-3 px-3 text-berry">✗ Stays open</td>
+              <td className="py-3 px-3 text-rose-700">✗ Stays open</td>
+              <td className="py-3 px-3 text-rose-700">✗ Stays open</td>
+              <td className="py-3 px-3 text-rose-700">✗ Stays open</td>
             </tr>
             <tr>
               <td className="py-3 px-3 text-ink font-medium">Community / social discovery</td>
@@ -226,24 +234,24 @@ export default function ComparePage() {
               <td className="py-3 px-3 text-ink font-medium">WhatsApp / Telegram export</td>
               <td className="py-3 px-3 text-emerald-700 bg-pouch/8 border-x border-line font-semibold">✓ Free WhatsApp export (static &amp; animated; no Telegram)</td>
               <td className="py-3 px-3 text-ink-faint">N/A</td>
-              <td className="py-3 px-3 text-emerald-600 font-semibold">✓ Core flow</td>
-              <td className="py-3 px-3 text-emerald-600 font-semibold">✓ Core flow</td>
-              <td className="py-3 px-3 text-berry">✗ No</td>
+              <td className="py-3 px-3 text-emerald-700 font-semibold">✓ Core flow</td>
+              <td className="py-3 px-3 text-emerald-700 font-semibold">✓ Core flow</td>
+              <td className="py-3 px-3 text-rose-700">✗ No</td>
             </tr>
             <tr>
               <td className="py-3 px-3 text-ink font-medium">Pricing</td>
               <td className="py-3 px-3 text-emerald-700 bg-pouch/8 border-x border-line font-semibold">One-time unlock or subscription, no ads</td>
-              <td className="py-3 px-3 text-emerald-600">Free</td>
-              <td className="py-3 px-3 text-berry">Subscription (trial requires card)</td>
-              <td className="py-3 px-3 text-emerald-600">Free (App Store shows Free)</td>
+              <td className="py-3 px-3 text-emerald-700">Free</td>
+              <td className="py-3 px-3 text-rose-700">Subscription (trial requires card)</td>
+              <td className="py-3 px-3 text-emerald-700">Free (App Store shows Free)</td>
               <td className="py-3 px-3 text-ink-faint">Varies</td>
             </tr>
             <tr>
               <td className="py-3 px-3 text-ink font-medium">Free tier</td>
               <td className="py-3 px-3 text-emerald-700 bg-pouch/8 border-x border-line font-semibold">Free to try</td>
-              <td className="py-3 px-3 text-emerald-600">Unlimited (free)</td>
-              <td className="py-3 px-3 text-berry">Free tier limited; core features behind PLUS</td>
-              <td className="py-3 px-3 text-emerald-600">Free</td>
+              <td className="py-3 px-3 text-emerald-700">Unlimited (free)</td>
+              <td className="py-3 px-3 text-rose-700">Free tier limited; core features behind PLUS</td>
+              <td className="py-3 px-3 text-emerald-700">Free</td>
               <td className="py-3 px-3 text-ink-faint">Varies</td>
             </tr>
           </tbody>
@@ -253,12 +261,13 @@ export default function ComparePage() {
           pages, and hands-on use where possible, as of 2026-05.{" "}
           <sup>[2]</sup> Sticker.ly&apos;s PLUS subscription requires a card-on-file 3-day trial
           to access, so we describe Sticker.ly&apos;s cutout flow based on its public App Store
-          documentation (&quot;cut out stickers from your photos&quot;, &quot;Auto Cut
-          technology&quot;, &quot;image segmentation by SenseTime&quot;) rather than personal
-          hands-on use. Sticker apps update frequently; if a row is wrong or out of date, please
-          email{" "}
+            documentation (&quot;cut out stickers from your photos&quot;, &quot;Auto Cut
+            technology&quot;, &quot;image segmentation by SenseTime&quot;) rather than personal
+            hands-on use. MemePouch&apos;s own on-device AI search runs offline inside the app
+            (no cloud community required). Sticker apps update frequently; if a row is wrong or
+            out of date, please email{" "}
           <a href="mailto:support@memepouch.com" className="underline hover:text-ink-soft">support@memepouch.com</a>{" "}
-          and we&apos;ll fix it.
+          and we&apos;ll review and correct it within one business day.
         </p>
       </div>
 
@@ -284,7 +293,7 @@ export default function ComparePage() {
             MemePouch&apos;s approach is the opposite: <strong>whole frame is the default — no
             cutout step at all.</strong> Import a photo, GIF, video, or Live Photo and the whole
             frame becomes a sticker. Read more in{" "}
-            <Link href="/blog/turn-screenshots-into-imessage-stickers" className="text-pouch hover:underline">
+            <Link href="/blog/turn-screenshots-into-imessage-stickers" className="text-pouch-deep underline decoration-pouch/45 underline-offset-2 hover:decoration-pouch">
               the screenshots guide
             </Link>
             .
@@ -300,7 +309,7 @@ export default function ComparePage() {
               href="https://apps.apple.com/app/id1458740001"
               target="_blank"
               rel="noopener"
-              className="text-pouch hover:underline"
+              className="text-pouch-deep underline decoration-pouch/45 underline-offset-2 hover:decoration-pouch"
             >
               Sticker.ly
             </a>{" "}
@@ -332,7 +341,7 @@ export default function ComparePage() {
               href="https://apps.apple.com/app/id1443326857"
               target="_blank"
               rel="noopener"
-              className="text-pouch hover:underline"
+              className="text-pouch-deep underline decoration-pouch/45 underline-offset-2 hover:decoration-pouch"
             >
               Sticker Maker Studio
             </a>{" "}
@@ -387,7 +396,7 @@ export default function ComparePage() {
           </ul>
           <p className="text-ink-soft leading-relaxed">
             For a deeper category breakdown, see{" "}
-            <Link href="/blog/best-imessage-sticker-apps-compared" className="text-pouch hover:underline">
+            <Link href="/blog/best-imessage-sticker-apps-compared" className="text-pouch-deep underline decoration-pouch/45 underline-offset-2 hover:decoration-pouch">
               the longer comparison article
             </Link>
             .
@@ -423,17 +432,17 @@ export default function ComparePage() {
         </section>
       </div>
 
-      <div className="not-prose mt-16 rounded-3xl bg-slate-900 text-white p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+      <div className="not-prose mt-16 rounded-3xl bg-ink text-paper p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
         <div>
           <p className="text-xl font-bold mb-1">If you primarily chat in iMessage, give MemePouch a try.</p>
-          <p className="text-ink-faint text-sm">Free to try. Unlock unlimited — once, or by subscription.</p>
+          <p className="text-paper/75 text-sm">Free to try. Unlock unlimited — once, or by subscription.</p>
         </div>
         <a
           href={APP_STORE_URL}
           data-track-location="compare_cta"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink shadow-md hover:bg-slate-100 transition self-start sm:self-auto whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-paper px-6 py-3 text-sm font-semibold text-ink shadow-md hover:bg-sun transition self-start sm:self-auto whitespace-nowrap"
         >
           Download MemePouch →
         </a>

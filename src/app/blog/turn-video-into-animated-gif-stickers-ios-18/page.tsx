@@ -227,7 +227,7 @@ export default function VideoToGifStickerPage() {
         </p>
 
         <div className="my-10 p-6 bg-slate-50 border border-slate-200 rounded-2xl">
-          <h3 className="text-lg font-semibold text-slate-900 mb-2">⚡ Pro Tip: Watermark-free screen recordings</h3>
+          <h3 className="text-lg font-semibold text-slate-900 mb-2">Pro Tip: Watermark-free screen recordings</h3>
           <p className="text-slate-600 text-sm leading-relaxed">
             Want to make a sticker out of a TikTok or YouTube clip without the bouncing username watermark?
             Record your iPhone screen while the video plays, crop the black bars or UI buttons once in Apple Photos

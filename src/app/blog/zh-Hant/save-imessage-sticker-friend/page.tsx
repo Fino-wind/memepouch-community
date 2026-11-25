@@ -28,7 +28,7 @@ export default function ArticlePage() {
     description:
       "iOS 顯示「儲存至貼圖」按鈕但點了卡住——這是 Apple 系統貼圖常駐程序的已知問題。真正可用的方法是先點開 MemePouch 抽屜，把貼圖直接拖入抽屜網格。本文說明背後原理與操作步驟。",
     datePublished: "2026-05-15",
-    dateModified: "2026-11-22",
+    dateModified: "2026-11-25",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: { "@id": APP_ENTITY_ID },
@@ -135,7 +135,7 @@ export default function ArticlePage() {
           朋友傳的 iMessage 貼圖,怎麼存到自己的貼圖庫?
         </h1>
         <p className="text-sm text-slate-500 mb-8">
-          更新於 2026-11-22 · iOS 16 – iOS 26 · iPhone 適用 ·{" "}
+          更新於 2026-11-25 · iOS 16 – iOS 26 · iPhone 適用 ·{" "}
           <Link
             href="/blog/save-sticker-someone-sent-imessage"
             hrefLang="en"
@@ -317,9 +317,15 @@ export default function ArticlePage() {
             </p>
           </div>
           <div>
+            <h3 className="text-lg font-semibold text-slate-900 mb-2">貼圖存多了怎麼快速找到？</h3>
+            <p className="text-slate-700 leading-relaxed">
+              MemePouch 現已內建 100% 離線端側 AI 語意搜尋（支援靜態梗圖、GIF 動圖與圖內文字辨識）和自訂／批次標籤功能，直接在 iMessage 抽屜頂部輸入你想表達的情緒或畫面就能秒找，還會自動記住你的常用說法，所有資料全留在本機絕不上傳雲端。
+            </p>
+          </div>
+          <div>
             <h3 className="text-lg font-semibold text-slate-900 mb-2">MemePouch 多少錢?</h3>
             <p className="text-slate-700 leading-relaxed">
-              可以免費試用（儲存上限 5 張）。如果需要無限貼圖庫，支援按月或按年訂閱，也可以一次性買斷永久解鎖——沒有廣告。
+              可以免費試用（無廣告、無浮水印）。如果需要無限貼圖庫，支援按月或按年訂閱，也可以一次性買斷永久解鎖——沒有廣告。
             </p>
           </div>
           <div>

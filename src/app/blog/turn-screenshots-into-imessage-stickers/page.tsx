@@ -19,11 +19,11 @@ export default function ArticlePage() {
     description:
       "How to make whole-image iMessage stickers from screenshots when Apple's built-in long-press auto-cutout breaks your meme. Step-by-step guide with MemePouch.",
     datePublished: "2026-05-14",
-    dateModified: "2026-11-22",
+    dateModified: "2026-11-25",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
-    image: siteUrl("/opengraph-image"),
+    image: siteUrl("/img/screenshot-crop-vault.webp"),
     mainEntityOfPage: siteUrl("/blog/turn-screenshots-into-imessage-stickers"),
   };
 
@@ -116,7 +116,7 @@ export default function ArticlePage() {
         <h1 className="text-4xl font-bold mb-4 text-slate-900 leading-tight">
           Turn Screenshots into iMessage Stickers Without Auto-Cutout
         </h1>
-        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-22 · iOS 16 – iOS 26</p>
+        <p className="text-sm text-ink-soft mb-8">Last updated 2026-11-25 · iOS 16 – iOS 26</p>
 
         <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
@@ -133,7 +133,7 @@ export default function ArticlePage() {
             >
               Download MemePouch — Free to Try
             </a>
-            <span className="text-sm text-slate-500">Full-frame stickers · Zero auto-cutout · iOS 16+</span>
+            <span className="text-sm text-ink-soft">Full-frame stickers · Zero auto-cutout · iOS 16+</span>
           </div>
         </aside>
 
@@ -196,22 +196,40 @@ export default function ArticlePage() {
         <h3 className="text-xl font-semibold mt-8 mb-3 text-slate-900">Step-by-step</h3>
         <ol className="text-slate-700 leading-relaxed mb-6 list-decimal pl-6 space-y-3">
           <li>
-            Take the screenshot you want. Keep the whole frame — you don&apos;t need to crop before
-            importing, and you definitely don&apos;t need Apple&apos;s subject detection.
+            Take the screenshot you want. Keep the whole frame — you don&apos;t need to crop down
+            to a floating subject, and you don&apos;t have to fight Apple&apos;s cutout tool.
           </li>
           <li>
-            Open <strong>MemePouch</strong>. Tap <em>Import from Photos</em>. Select the
-            screenshot. It&apos;s added to your library as-is.
+            <strong>Fastest zero-clutter flow:</strong> Tap the floating screenshot thumbnail in the
+            bottom-left corner, tighten the crop corners if you want, tap{" "}
+            <strong>Share → MemePouch</strong>, then tap <strong>Done → Delete Screenshot</strong>.
+            The meme goes straight into your vault without cluttering Photos.
+          </li>
+          <li>
+            <strong>Already saved screenshots in Photos?</strong> Open <strong>MemePouch</strong>,
+            tap <em>Import from Photos</em>, and select up to 30 screenshots at once (with optional{" "}
+            <em>Auto-Delete Original</em> cleanup).
           </li>
           <li>
             In any iMessage chat, tap the <strong>MemePouch icon in the app drawer</strong> next to
-            the keyboard. Your screenshot sticker is right there. Tap it to send.
-          </li>
-          <li>
-            Static screenshot stickers can also be <strong>dragged onto a message bubble</strong> —
-            same &quot;sticker on top of a message&quot; feel as Apple&apos;s system stickers.
+            the keyboard. Your screenshot sticker is right there — tap to send, or{" "}
+            <strong>drag onto a message bubble</strong> like a system sticker.
           </li>
         </ol>
+
+        <figure className="not-prose my-10 rounded-3xl bg-ink p-6 sm:p-8 shadow-sm">
+          <div className="mx-auto max-w-[236px] rounded-[2.1rem] bg-paper/15 p-[5px] shadow-[0_18px_48px_-14px_rgba(0,0,0,0.45)]">
+            <img
+              src="/img/screenshot-crop-vault.webp"
+              alt="MemePouch instant screenshot workflow showing Crop, Share to MemePouch, and Delete Screenshot to keep Photos clean"
+              className="block w-full h-auto rounded-[1.8rem]"
+              loading="lazy"
+            />
+          </div>
+          <figcaption className="mt-4 text-center text-xs text-paper/80">
+            Crop in the floating screenshot preview, share straight into MemePouch, and delete the screenshot before it clutters Photos.
+          </figcaption>
+        </figure>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
           Other things MemePouch covers
@@ -220,7 +238,7 @@ export default function ArticlePage() {
           <li>
             <strong>Live Photos and short videos → GIF stickers</strong>. Trim up to 10 seconds.
             See the{" "}
-            <Link href="/blog/make-gif-stickers-for-imessage" className="text-blue-600 hover:underline">
+            <Link href="/blog/make-gif-stickers-for-imessage" className="text-pouch-deep underline">
               GIF sticker guide
             </Link>
             .
@@ -228,7 +246,7 @@ export default function ArticlePage() {
           <li>
             <strong>Save stickers friends send you in iMessage</strong>. Open the drawer and drag
             straight down — works for animated stickers and stickers stuck onto message bubbles too. See the{" "}
-            <Link href="/blog/save-sticker-someone-sent-imessage" className="text-blue-600 hover:underline">
+            <Link href="/blog/save-sticker-someone-sent-imessage" className="text-pouch-deep underline">
               save-sticker guide
             </Link>
             .
@@ -300,7 +318,7 @@ export default function ArticlePage() {
               below the chat, then long-press the sticker and drag it straight down onto the grid. See the{" "}
               <Link
                 href="/blog/save-sticker-someone-sent-imessage"
-                className="text-blue-600 hover:underline"
+                className="text-pouch-deep underline"
               >
                 save-sticker guide
               </Link>
@@ -311,7 +329,7 @@ export default function ArticlePage() {
 
         <p className="text-slate-700 leading-relaxed mb-6">
           To learn more about the underlying VisionKit mechanism and how to prevent caption loss across all images, read our deep-dive on{" "}
-          <Link href="/blog/imessage-stickers-without-auto-cutout" className="text-blue-600 underline font-medium">
+          <Link href="/blog/imessage-stickers-without-auto-cutout" className="text-pouch-deep underline font-medium">
             how to fix sticker cutoff and stop Apple cutting off text
           </Link>.
         </p>
@@ -325,7 +343,7 @@ export default function ArticlePage() {
           <a
             href={APP_STORE_URL}
             data-track-location="blog_bottom_cta"
-            className="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
+            className="inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-800 transition"
           >
             Get MemePouch →
           </a>

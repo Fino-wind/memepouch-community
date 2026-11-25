@@ -19,7 +19,7 @@ export default function ArticlePage() {
     description:
       "Turn TikTok comment stickers, GIFs, and short video clips into reusable iMessage stickers with MemePouch — watermark-free, full frame, up to 50 fps.",
     datePublished: "2026-07-09",
-    dateModified: "2026-11-22",
+    dateModified: "2026-11-25",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -134,8 +134,8 @@ export default function ArticlePage() {
         <h1 className="text-4xl font-bold mb-4 text-slate-900 leading-tight">
           How to Get &amp; Save TikTok Stickers and GIFs on iMessage (2026)
         </h1>
-        <p className="text-sm text-slate-500 mb-8">
-          Last updated 2026-11-22 · iPhone (iOS 16 – iOS 26) · 2 min read
+        <p className="text-sm text-ink-soft mb-8">
+          Last updated 2026-11-25 · iPhone (iOS 16 – iOS 26) · 2 min read
         </p>
 
         {/* Direct Answer Box */}
@@ -170,7 +170,7 @@ export default function ArticlePage() {
             >
               Download MemePouch — Free to Try
             </a>
-            <span className="text-sm text-slate-500">
+            <span className="text-sm text-ink-soft">
               iPhone · iOS 16+ · No watermark · No auto-cutout
             </span>
           </div>
@@ -237,11 +237,11 @@ export default function ArticlePage() {
               </p>
             </div>
           </div>
-          <figcaption className="mt-3 text-center text-xs text-slate-500">
+          <figcaption className="mt-3 text-center text-xs text-ink-soft">
             Real iPhone comparison — see{" "}
             <Link
               href="/blog/imessage-stickers-without-auto-cutout"
-              className="text-blue-600 underline"
+              className="text-pouch-deep underline"
             >
               why iOS auto-cutout ruins meme text
             </Link>
@@ -252,6 +252,37 @@ export default function ArticlePage() {
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
           Method 2: Save an animated TikTok GIF or video moment to iMessage
         </h2>
+
+        <figure className="not-prose my-8 rounded-3xl bg-ink text-paper p-5 sm:p-7 shadow-lifted">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start max-w-lg mx-auto">
+            <div className="text-center">
+              <div className="mx-auto max-w-[220px] rounded-[2.1rem] bg-paper/15 p-[5px]">
+                <img
+                  src="/img/screenshot-crop-vault.webp"
+                  alt="Cropping a static sticker in the iOS screenshot preview and sharing straight into MemePouch without cluttering Photos"
+                  className="block w-full h-auto rounded-[1.8rem]"
+                  loading="lazy"
+                />
+              </div>
+              <p className="mt-3 text-xs font-semibold text-paper/80">
+                1. Static TikTok comment: crop → Share → MemePouch
+              </p>
+            </div>
+            <div className="text-center">
+              <div className="mx-auto max-w-[220px] rounded-[2.1rem] bg-paper/15 p-[5px]">
+                <img
+                  src="/img/video-trim-gif.webp"
+                  alt="Trimming a screen-recorded TikTok video into a 50 fps Smart Loop GIF inside MemePouch"
+                  className="block w-full h-auto rounded-[1.8rem]"
+                  loading="lazy"
+                />
+              </div>
+              <p className="mt-3 text-xs font-semibold text-paper/80">
+                2. Moving clip: screen-record → trim to 50 fps GIF
+              </p>
+            </div>
+          </div>
+        </figure>
 
         <h3 className="text-xl font-semibold mt-8 mb-3 text-slate-900">
           1. Capture the clip (watermark-free option)
@@ -339,7 +370,7 @@ export default function ArticlePage() {
               Yes — swipe the screenshot thumbnail away and iOS saves it directly to Photos. See{" "}
               <Link
                 href="/blog/save-stickers-to-camera-roll"
-                className="text-blue-600 hover:underline"
+                className="text-pouch-deep underline"
               >
                 our step-by-step camera roll guide
               </Link>{" "}
@@ -380,7 +411,7 @@ export default function ArticlePage() {
           <li>
             <Link
               href="/blog/save-stickers-to-camera-roll"
-              className="text-blue-600 underline"
+              className="text-pouch-deep underline"
             >
               How to save TikTok stickers to camera roll on iPhone (2026)
             </Link>
@@ -388,7 +419,7 @@ export default function ArticlePage() {
           <li>
             <Link
               href="/blog/best-video-to-gif-apps-iphone-no-watermark"
-              className="text-blue-600 underline"
+              className="text-pouch-deep underline"
             >
               Best video to GIF apps for iPhone without a watermark (2026 comparison)
             </Link>
@@ -396,7 +427,7 @@ export default function ArticlePage() {
           <li>
             <Link
               href="/blog/save-sticker-someone-sent-imessage"
-              className="text-blue-600 underline"
+              className="text-pouch-deep underline"
             >
               How to save an iMessage sticker someone sent you
             </Link>
@@ -404,7 +435,7 @@ export default function ArticlePage() {
           <li>
             <Link
               href="/blog/imessage-stickers-without-auto-cutout"
-              className="text-blue-600 underline"
+              className="text-pouch-deep underline"
             >
               Make iMessage stickers without Apple&apos;s auto-cutout
             </Link>

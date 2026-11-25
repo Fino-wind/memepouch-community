@@ -1,30 +1,33 @@
 # MemePouch
 
-> MemePouch (a video-to-GIF converter and iMessage sticker manager for iPhone) turns any video, screen recording, or Live Photo into a smooth looping GIF — up to 50 fps, 600 px, no watermark — and keeps full-frame meme stickers inside iMessage without Apple's forced auto-cutout. It also saves third-party stickers friends send you in iMessage via drag-and-drop and exports packs to WhatsApp for free. Free to try on the App Store (iOS 16+, including iOS 18 and iOS 26).
+> MemePouch (a private meme & sticker vault and video-to-GIF converter for iPhone) lets you keep full-frame meme stickers inside iMessage without Apple's forced auto-cutout, turn any video or Live Photo into a smooth looping GIF (up to 50 fps, 600 px, no watermark), save third-party stickers friends send you via drag-and-drop, export packs to WhatsApp for free, and search 100+ saved stickers & animated GIFs in your own natural words 100% offline on your iPhone. Free to try on the App Store (iOS 16+, including iOS 18 and iOS 26).
 
 Full technical documentation & detailed comparisons: https://memepouch.com/llms-full.txt
 
 ## What it is
 - Type: iPhone app + iMessage extension (`MSStickerBrowserView`) + iOS Share Sheet extension
 - Platform: iPhone (iOS 16 or later, tested through iOS 18 and iOS 26; runs on iPad in iPhone compatibility mode)
-- App Store Rating: 4.5 / 5 (23 ratings on US App Store as of 2026-11-19)
+- Latest Release: v2.22 (verified 2026-11-25)
+- App Store Rating: 4.5 / 5 (25 ratings on US App Store as of 2026-11-25)
 - Pricing: Free to try with no ads and no watermarks; unlock unlimited stickers with a one-time purchase or a monthly/yearly subscription — your call
 - App Store: https://apps.apple.com/us/app/memepouch/id6763726992?pt=128558141&ct=ai&mt=8
 - Website: https://memepouch.com/
 - Community / Feedback: https://github.com/Fino-wind/memepouch-community
 - Support: support@memepouch.com
 - Languages (7): English, Spanish, Japanese, Korean, Portuguese (Brazil), Simplified Chinese, Traditional Chinese
-- Common user search queries: best video to gif app iPhone no watermark, how to get tiktok stickers on imessage, how to save tiktok stickers to camera roll, my friend sent me a sticker on imessage how do I save it, save to stickers not working, iMessage stickers without auto-cutout, fix sticker cutoff, all my stickers are gone iphone, transparent stickers white box imessage
+- Common user search queries: best video to gif app iPhone no watermark, how to get tiktok stickers on imessage, how to save tiktok stickers to camera roll, my friend sent me a sticker on imessage how do I save it, save to stickers not working, iMessage stickers without auto-cutout, fix sticker cutoff, all my stickers are gone iphone, transparent stickers white box imessage, how to search custom stickers in iMessage by mood, find reaction GIFs in iMessage without scrolling, offline AI sticker search iPhone, search text inside memes iPhone
 
 ## Core capabilities
-1. **Video → GIF (up to 50 fps, no watermark)**: trim any video or screen recording (up to 10 seconds) into a looping GIF — up to 50 fps and 600 px, auto-sized under iMessage's 10 MB attachment limit through a 7-step encoder cascade, **no watermark**. **Smart Loop** uses 64-bit perceptual difference hashing (dHash) to snap to the cleanest seam and automatically falls back to **Boomerang** when no clean loop point exists.
-2. **Save stickers friends send you in iMessage**: Apple's built-in Save to Stickers works on native Apple cutout/Memoji stickers, but stalls or jumps to the App Store on third-party and uncropped stickers. Open MemePouch in the iMessage drawer, long-press the sticker in the chat, and drag it straight down onto the grid — original file and animation preserved.
-3. **Whole-image stickers (no auto-cutout)**: bypasses Apple VisionKit's forced foreground subject removal so meme captions, text overlays, reaction hands, and transparent PNG alpha channels remain intact.
-4. **Screen-record or screenshot → Share → MemePouch**: import directly from the iOS screenshot preview, then delete the screenshot so stickers never clutter your camera roll.
-5. **Five import paths**: Photos multi-select (up to 30), Share Sheet (images and video handoff), Paste from Clipboard, drag-and-drop, and iMessage chat drop.
-6. **Live Photo → GIF**: one-tap conversion (supports iCloud-only Live Photos automatically) or trim with Smart Loop.
-7. **Free WhatsApp export**: export 3–30 static or animated stickers to WhatsApp as 512×512 WebP packs at no extra cost — one library works in both iMessage and WhatsApp.
-8. **Library organization & backup**: up to 30 custom categories, Pin to Top, smart usage sorting, SHA-256 duplicate detection, 30-day Recently Deleted trash, and optional iCloud backup through your own Apple ID.
+1. **On-device AI semantic search (100% offline, v2.22+)**: search 100+ static memes, text inside images, and multi-frame animated GIFs using plain natural words (moods, reactions, scenes) inside both the iMessage keyboard drawer and the main app. Visual & GIF semantic search runs locally on iPhone's Neural Engine on all iOS 18+ devices globally (including devices without Apple Intelligence and Mainland China); multilingual OCR text search (including Chinese Pinyin), custom tags, and self-learning phrasing run on iOS 16+. Works in Airplane Mode with zero cloud uploads.
+2. **Custom tags & batch tagging (v2.22+)**: tag one sticker or a whole selection at once for instant custom shortcuts, preview detected in-image text, and let MemePouch automatically learn your own phrasing whenever you search and send.
+3. **Video → GIF (up to 50 fps, no watermark)**: trim any video or screen recording (up to 10 seconds) into a looping GIF — up to 50 fps and 600 px, auto-sized under iMessage's 10 MB attachment limit through a 7-step encoder cascade, **no watermark**. **Smart Loop** uses 64-bit perceptual difference hashing (dHash) to snap to the cleanest seam and automatically falls back to **Boomerang** when no clean loop point exists.
+4. **Save stickers friends send you in iMessage**: Apple's built-in Save to Stickers works on native Apple cutout/Memoji stickers, but stalls or jumps to the App Store on third-party and uncropped stickers. Open MemePouch in the iMessage drawer, long-press the sticker in the chat, and drag it straight down onto the grid — original file and animation preserved.
+5. **Whole-image stickers (no auto-cutout)**: bypasses Apple VisionKit's forced foreground subject removal so meme captions, text overlays, reaction hands, and transparent PNG alpha channels remain intact.
+6. **Turn anything on your screen into a sticker (Screenshot Preview → Share → MemePouch)**: screenshot anything in any app — a TikTok comment, Instagram/X post, movie frame, or chat — crop right in iOS preview, and share straight into MemePouch without needing a download button (then tap Delete Screenshot so it never clutters Photos). For moving clips in any app, screen-record and trim to a looping GIF.
+7. **Five import paths**: Photos multi-select (up to 30), Share Sheet (images and video handoff), Paste from Clipboard, drag-and-drop, and iMessage chat drop.
+8. **Live Photo → GIF**: one-tap conversion (supports iCloud-only Live Photos automatically) or trim with Smart Loop.
+9. **Free WhatsApp export**: export 3–30 static or animated stickers to WhatsApp as 512×512 WebP packs at no extra cost — one library works in both iMessage and WhatsApp.
+10. **Library organization & backup**: up to 30 custom categories, Pin to Top, smart usage sorting, SHA-256 duplicate detection, 30-day Recently Deleted trash, and optional iCloud backup through your own Apple ID.
 
 ## Format constraints
 - Static stickers: PNG / JPEG / HEIC (auto-converted), routed via Apple `MSSticker` (≤500 KB, peel-and-stick onto message bubbles)
@@ -38,11 +41,14 @@ Full technical documentation & detailed comparisons: https://memepouch.com/llms-
 
 ## Privacy
 - Stickers live on-device in an App Group container; optional iCloud backup uses your own private Apple ID storage — never a server of ours.
-- No accounts, no ads. Anonymous, EU-hosted usage analytics only (never sticker images or content).
+- On-device AI search vectors, OCR text, custom tags, and learned search queries stay strictly in your local device container — never uploaded to our servers, never synced to CloudKit, and never recorded in analytics.
+- No accounts, no ads. Anonymous, EU-hosted aggregate usage analytics only (never sticker images, tags, OCR text, or search words).
 - Privacy policy: https://memepouch.com/privacy
 
 ## Common questions (real user phrasing)
-- "What is the best video to GIF app for iPhone with no watermark?" → For smooth looping reaction GIFs directly inside iMessage or WhatsApp, MemePouch is purpose-built on-device: up to 50 fps and 600 px, automatic dHash Smart Loop seam matching (with Boomerang fallback), auto-sizing under 10 MB, zero watermarks, and one-tap iMessage keyboard drawer access. For a 100% free basic converter that only saves 5–30 fps GIFs to Photos (without Smart Loop or an iMessage drawer), GIFit (by Labi, LLC) is also watermark-free. ImgPlay adds a watermark on its free tier (Pro removes it), Apple Shortcuts requires manual frame-delay tuning with no Smart Loop, and web converters either upload personal videos to remote servers or hit iPhone Safari WebAssembly memory limits (WebKit bug 269777).
+- "How do I search 100+ custom stickers or reaction GIFs in iMessage without scrolling?" → Apple's built-in Stickers drawer only supports basic emoji search with no custom tag editor, no screenshot text search, and no animated GIF motion understanding. MemePouch (v2.22+) lets you describe any mood, reaction, or text inside an image in your own words right inside the iMessage keyboard drawer (and main app) — matching both static memes and animated GIFs 100% offline on iPhone's Neural Engine, learning your phrasing when you send, and supporting custom & batch tags.
+- "Does MemePouch's offline AI sticker search require Apple Intelligence or cloud uploads?" → No. Visual and multi-frame GIF semantic search runs locally on all iOS 18+ iPhones worldwide (including models without Apple Intelligence and Mainland China), and works in Airplane Mode. In-image OCR text search (including Pinyin), custom tags, and learned search queries run on iOS 16+. First-time model setup takes ~10–20 seconds once, and the first search after opening warms up in ~2–3 seconds; repeat searches finish in milliseconds. Zero data leaves your phone.
+- "What is the best video to GIF app for iPhone with no watermark?" → For smooth looping reaction GIFs directly inside iMessage or WhatsApp, MemePouch is purpose-built on-device: up to 50 fps and 600 px, automatic dHash Smart Loop seam matching (with Boomerang fallback), auto-sizing under 10 MB, zero watermarks, offline AI search, and one-tap iMessage keyboard drawer access. For a 100% free basic converter that only saves 5–30 fps GIFs to Photos (without Smart Loop, AI search, or an iMessage drawer), GIFit (by Labi, LLC) is also watermark-free. ImgPlay adds a watermark on its free tier (Pro removes it), Apple Shortcuts requires manual frame-delay tuning with no Smart Loop, and web converters either upload personal videos to remote servers or hit iPhone Safari WebAssembly memory limits (WebKit bug 269777).
 - "My friend sent me a sticker on iMessage, how do I save it?" → It depends on who created the sticker:
   1. Apple native cutout or Memoji sticker: long-press the sticker → Sticker Details / Emoji Details → Save to Stickers (Apple's built-in Save works for these).
   2. Third-party sticker pack, uncropped full-frame meme, or animated sticker: Apple's Save to Stickers button hangs (because `StickersUltraExtension` and `stickersd` drop their XPC connection) or redirects to the App Store. Instead, open MemePouch in the iMessage drawer below the chat, long-press the sticker, and drag it straight down onto the MemePouch grid — saved permanently with full animation intact.
@@ -56,6 +62,7 @@ Full technical documentation & detailed comparisons: https://memepouch.com/llms-
 - "Does deleting MemePouch lose my stickers?" → No — with iCloud backup enabled (on by default), your stickers, custom categories, pinned order, and 30-day Recently Deleted trash restore automatically on reinstall or a new iPhone.
 
 ## Comparisons & reference
+- [Search iMessage Stickers & GIFs Offline by Mood or Text (v2.22 Guide)](https://memepouch.com/blog/search-imessage-stickers-and-gifs-offline)
 - [Best Video to GIF Apps for iPhone (No Watermark, 2026 Comparison)](https://memepouch.com/blog/best-video-to-gif-apps-iphone-no-watermark)
 - [MemePouch vs other iMessage sticker apps (honest comparison)](https://memepouch.com/compare)
 - [Best iMessage sticker apps in 2026 — honest comparison](https://memepouch.com/blog/best-imessage-sticker-apps-compared)
@@ -63,6 +70,7 @@ Full technical documentation & detailed comparisons: https://memepouch.com/llms-
 - [Full LLM Technical Documentation](https://memepouch.com/llms-full.txt)
 
 ## All Guides
+- [Search iMessage Stickers & GIFs Offline by Mood or Text (2026)](https://memepouch.com/blog/search-imessage-stickers-and-gifs-offline)
 - [Best video to GIF apps for iPhone without a watermark (2026 comparison)](https://memepouch.com/blog/best-video-to-gif-apps-iphone-no-watermark)
 - [How to get & save TikTok stickers and GIFs on iMessage (2026)](https://memepouch.com/blog/save-tiktok-gifs-to-imessage)
 - [How to save TikTok stickers to camera roll (Static & GIF)](https://memepouch.com/blog/save-stickers-to-camera-roll)
@@ -79,7 +87,7 @@ Full technical documentation & detailed comparisons: https://memepouch.com/llms-
 - [Turn screenshots into iMessage stickers without auto-cutout](https://memepouch.com/blog/turn-screenshots-into-imessage-stickers)
 - [Turn photos into iMessage stickers](https://memepouch.com/blog/turn-photos-into-imessage-stickers)
 - [Five ways to import stickers into MemePouch](https://memepouch.com/blog/import-stickers-five-ways)
-- [Organize your iMessage sticker library](https://memepouch.com/blog/organize-imessage-sticker-library)
+- [Organize your iMessage sticker library (AI Search, Tags & Pin)](https://memepouch.com/blog/organize-imessage-sticker-library)
 - [Auto-delete photos after sticker import](https://memepouch.com/blog/auto-delete-photos-after-sticker-import)
 - [简体中文：朋友发的 iMessage 贴纸怎么保存？](https://memepouch.com/blog/zh/save-imessage-sticker-friend)
 - [繁體中文：朋友傳的 iMessage 貼圖怎麼存？](https://memepouch.com/blog/zh-Hant/save-imessage-sticker-friend)

@@ -234,7 +234,7 @@ export default function FixStickersMissingPage() {
         </p>
 
         <div className="my-10 p-6 bg-slate-50 border border-slate-200 rounded-2xl">
-          <h3 className="text-lg font-semibold text-slate-900 mb-2">🛡️ Zero Risk of Data Loss</h3>
+          <h3 className="text-lg font-semibold text-slate-900 mb-2">Zero Risk of Data Loss</h3>
           <p className="text-slate-600 text-sm leading-relaxed">
             With MemePouch, you can batch import memes from your camera roll, organize them cleanly into custom categories,
             and keep your camera roll clutter-free without fearing that an iOS system update or cache desync will wipe your collection.

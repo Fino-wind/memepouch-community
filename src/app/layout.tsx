@@ -26,11 +26,15 @@ export const metadata: Metadata = {
     template: "%s · MemePouch",
   },
   description:
-    "Turn any video or TikTok clip into a smooth 50fps looping GIF with no watermark, keep full-frame iMessage stickers without Apple's auto-cutout, and save third-party stickers friends send you on iPhone (iOS 16+).",
+    "Your private meme & sticker vault for iPhone (iOS 16+): search 100+ stickers & GIFs in your own words 100% offline, turn videos into 50fps looping GIFs with no watermark, keep full-frame memes without auto-cutout, and save third-party stickers friends send you.",
   applicationName: "MemePouch",
   keywords: [
     "iMessage stickers without auto-cutout",
     "video to gif iPhone no watermark",
+    "search iMessage stickers",
+    "find reaction GIFs iMessage offline",
+    "offline AI sticker search iPhone",
+    "private meme vault iPhone",
     "save TikTok stickers to iMessage",
     "save iMessage stickers someone sent",
     "save third-party stickers iMessage",
@@ -49,14 +53,14 @@ export const metadata: Metadata = {
     siteName: "MemePouch",
     title: "MemePouch — Video to GIF & iMessage Stickers Without Auto-Cutout",
     description:
-      "Turn videos into 50fps looping GIFs with no watermark, keep full-frame iMessage stickers without auto-cutout, and save third-party stickers friends send you.",
+      "Private meme & sticker vault for iPhone: offline AI search for memes and GIFs, 50fps looping GIFs with no watermark, full-frame stickers without auto-cutout, and saving friends' iMessage stickers.",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: "MemePouch — Video to GIF & iMessage Stickers Without Auto-Cutout",
     description:
-      "Turn videos into 50fps looping GIFs with no watermark, keep the whole meme frame intact, and save stickers friends send you in iMessage.",
+      "Private meme vault for iPhone: search stickers & GIFs offline in your own words, make 50fps looping GIFs with no watermark, keep full meme frames intact, and save friends' iMessage stickers.",
   },
   category: "utilities",
   appleWebApp: {

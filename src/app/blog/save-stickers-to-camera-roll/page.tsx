@@ -19,7 +19,7 @@ export default function ArticlePage() {
     description:
       "How to save static and animated TikTok, Instagram, and iMessage stickers to your iPhone Camera Roll as clean images or real looping GIFs — or keep them straight in your iMessage keyboard without cluttering Photos.",
     datePublished: "2026-06-10",
-    dateModified: "2026-11-22",
+    dateModified: "2026-11-25",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -141,8 +141,8 @@ export default function ArticlePage() {
         <h1 className="text-4xl font-bold mb-4 text-slate-900 leading-tight">
           How to Save TikTok Stickers to Camera Roll on iPhone (Static &amp; GIF)
         </h1>
-        <p className="text-sm text-slate-500 mb-8">
-          Last updated 2026-11-22 · iPhone (iOS 16 – iOS 26) · 2 min read
+        <p className="text-sm text-ink-soft mb-8">
+          Last updated 2026-11-25 · iPhone (iOS 16 – iOS 26) · 2 min read
         </p>
 
         {/* Direct Answer + Decision Table */}
@@ -217,7 +217,7 @@ export default function ArticlePage() {
             >
               Get MemePouch Free — Save Stickers &amp; GIFs
             </a>
-            <span className="text-sm text-slate-500">
+            <span className="text-sm text-ink-soft">
               Export real GIFs to Camera Roll · Keeps full captions · No watermark · iOS 16+
             </span>
           </div>
@@ -304,11 +304,42 @@ export default function ArticlePage() {
             anywhere.
           </li>
         </ol>
+
+        <figure className="not-prose my-8 rounded-3xl bg-ink text-paper p-5 sm:p-7 shadow-lifted">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start max-w-lg mx-auto">
+            <div className="text-center">
+              <div className="mx-auto max-w-[220px] rounded-[2.1rem] bg-paper/15 p-[5px]">
+                <img
+                  src="/img/screenshot-crop-vault.webp"
+                  alt="Cropping a TikTok screenshot and sharing straight to MemePouch with zero camera roll clutter"
+                  className="block w-full h-auto rounded-[1.8rem]"
+                  loading="lazy"
+                />
+              </div>
+              <p className="mt-3 text-xs font-semibold text-paper/80">
+                Screenshot crop → Share → MemePouch vault
+              </p>
+            </div>
+            <div className="text-center">
+              <div className="mx-auto max-w-[220px] rounded-[2.1rem] bg-paper/15 p-[5px]">
+                <img
+                  src="/img/video-trim-gif.webp"
+                  alt="Trimming a screen recording into a real 50 fps animated GIF inside MemePouch"
+                  className="block w-full h-auto rounded-[1.8rem]"
+                  loading="lazy"
+                />
+              </div>
+              <p className="mt-3 text-xs font-semibold text-paper/80">
+                Screen recording → 50 fps GIF → Save to Photos
+              </p>
+            </div>
+          </div>
+        </figure>
         <p className="text-slate-700 leading-relaxed mb-6">
           Full video-to-GIF walkthrough:{" "}
           <Link
             href="/blog/save-tiktok-gifs-to-imessage"
-            className="text-blue-600 hover:underline"
+            className="text-pouch-deep underline"
           >
             How to get &amp; save TikTok stickers and GIFs on iMessage
           </Link>
@@ -346,7 +377,7 @@ export default function ArticlePage() {
           Already saved dozens of TikTok screenshots into Photos the old way? MemePouch&apos;s{" "}
           <Link
             href="/blog/auto-delete-photos-after-sticker-import"
-            className="text-blue-600 hover:underline"
+            className="text-pouch-deep underline"
           >
             optional Auto-Delete setting
           </Link>{" "}
@@ -371,7 +402,7 @@ export default function ArticlePage() {
             your Camera Roll:{" "}
             <Link
               href="/blog/save-sticker-someone-sent-imessage"
-              className="text-blue-600 hover:underline"
+              className="text-pouch-deep underline"
             >
               save a sticker someone sent you in iMessage
             </Link>
@@ -382,7 +413,7 @@ export default function ArticlePage() {
             <em>Import from Photos</em> (up to 30 at once), or check{" "}
             <Link
               href="/blog/import-stickers-five-ways"
-              className="text-blue-600 hover:underline"
+              className="text-pouch-deep underline"
             >
               all 5 ways to import stickers
             </Link>
@@ -434,7 +465,7 @@ export default function ArticlePage() {
               auto-cutout). More:{" "}
               <Link
                 href="/blog/turn-screenshots-into-imessage-stickers"
-                className="text-blue-600 hover:underline"
+                className="text-pouch-deep underline"
               >
                 turn screenshots into iMessage stickers without auto-cutout
               </Link>

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { APP_STORE_URL } from "../site";
 
 export const metadata: Metadata = {
-  title: "FAQ — iMessage Stickers & Video to GIF (MemePouch)",
+  title: "FAQ — iMessage Stickers, AI Search & Video to GIF",
   description:
-    "Answers on saving friends' stickers, keeping whole-frame memes without cutout, 50fps video-to-GIF conversion, WhatsApp export, iCloud sync, and pricing.",
+    "Answers on offline AI sticker & GIF search, custom/batch tags, saving friends' stickers, keeping full-frame memes, 50fps video-to-GIF, WhatsApp export, iCloud sync, and pricing.",
   alternates: { canonical: "/faq" },
 };
 
@@ -42,8 +42,24 @@ const QA = [
     a: "No. Your library backs up to your own iCloud (the private storage on your Apple ID, not a server of ours). Sign in on the new iPhone, open MemePouch, and the stickers, categories, pinned order and Recently Deleted all come back. It is on by default and can be switched off in Settings.",
   },
   {
+    q: "How does MemePouch's on-device AI semantic search work?",
+    a: "In MemePouch v2.22+, you can describe what you want in your own natural words — like 'awkward cat', 'fake smile', or 'good night' — inside either the main app or the iMessage keyboard drawer. MemePouch combines on-device visual/GIF semantic matching (all iOS 18+ devices globally, across static memes and multi-frame animated GIFs), multilingual in-image text recognition/OCR (all iOS 16+ devices, including Pinyin), and optional on-device Apple Intelligence tagging where supported.",
+  },
+  {
+    q: "Does AI search send my memes or search words to any cloud server?",
+    a: "No. Everything runs 100% offline on your iPhone's Neural Engine. Your stickers, extracted OCR text, custom tags, learned phrases, and semantic vectors stay strictly inside your local device container — never uploaded to our servers, never synced to CloudKit, never included in analytics, and search works even in Airplane Mode.",
+  },
+  {
+    q: "How do custom tags, batch tagging, and self-learning search work?",
+    a: "Whenever you search for a phrase and send or copy a sticker, MemePouch remembers your phrasing locally so that sticker pops up first next time you type those words. You can also long-press any sticker (or select a batch of stickers) to add or remove custom shortcut tags at once, and view detected text inside each sticker.",
+  },
+  {
+    q: "Why does the very first AI index or search take a few seconds?",
+    a: "Because the AI models run 100% locally on your iPhone with zero cloud calls. First-time indexing prepares the local model once (~10–20 seconds with a live staged progress bar), and the first search after opening the app or iMessage drawer takes ~2–3 seconds to wake the model up. After that, searches run in milliseconds.",
+  },
+  {
     q: "Does MemePouch upload my photos anywhere?",
-    a: "No. Your stickers live in an on-device container shared between the main app and the iMessage extension, and sync through your own iCloud if you leave that switched on — never through a server of ours. No accounts. The app does send anonymous usage analytics (which features get used, whether something failed) — never the stickers themselves.",
+    a: "No. Your stickers, tags, and local AI search index live in an on-device container shared between the main app and the iMessage extension, and stickers sync through your own iCloud if you leave that switched on — never through a server of ours. No accounts. The app does send anonymous aggregate usage analytics (which features get used, whether something failed) — never the stickers, tags, OCR text, or search words themselves.",
   },
   {
     q: "What image formats does MemePouch support?",

@@ -21,7 +21,12 @@ export default function Support() {
           <h2 className="text-2xl font-bold text-slate-900 border-b border-line pb-4 mb-6">Contact Us</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div data-reveal className="pouch-card p-8 hover:-translate-y-0.5 hover:shadow-lifted transition-all">
-              <div className="sticker-chip w-12 h-12 text-2xl mb-4" style={{ "--tilt": "-4deg" } as React.CSSProperties}>✉️</div>
+              <div className="sticker-chip w-12 h-12 mb-4 text-ink" style={{ "--tilt": "-4deg" } as React.CSSProperties} aria-hidden="true">
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="m3 7 9 6 9-6" />
+                </svg>
+              </div>
               <h3 className="font-bold text-ink text-lg mb-2">Email the developer</h3>
               <p className="text-ink-soft mb-4 text-sm leading-relaxed">
                 Issues, feature requests, or just saying hi — replies come from the person who built the app.
@@ -34,7 +39,11 @@ export default function Support() {
               </a>
             </div>
             <div data-reveal style={{ "--reveal-delay": "0.06s" } as React.CSSProperties} className="pouch-card p-8 hover:-translate-y-0.5 hover:shadow-lifted transition-all">
-              <div className="sticker-chip w-12 h-12 text-2xl mb-4" style={{ "--tilt": "4deg" } as React.CSSProperties}>💬</div>
+              <div className="sticker-chip w-12 h-12 mb-4 text-ink" style={{ "--tilt": "4deg" } as React.CSSProperties} aria-hidden="true">
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+                </svg>
+              </div>
               <h3 className="font-bold text-ink text-lg mb-2">Ask the community</h3>
               <p className="text-ink-soft mb-4 text-sm leading-relaxed">
                 Public questions, bug reports, and ideas live on GitHub — searchable, so others benefit too.
@@ -68,6 +77,12 @@ export default function Support() {
               <h3 className="font-bold text-slate-900 mb-3 text-lg">What does Auto-Delete do?</h3>
               <p className="text-slate-600 leading-relaxed">
                 When enabled in Settings, any photo or video you import will be automatically moved to your Photos app&apos;s Recently Deleted folder. It&apos;s a great way to keep your camera roll clean from thousands of random memes!
+              </p>
+            </div>
+            <div className="pouch-card p-8">
+              <h3 className="font-bold text-slate-900 mb-3 text-lg">How do I search 100+ stickers or add custom tags?</h3>
+              <p className="text-slate-600 leading-relaxed">
+                Tap the search bar at the top of the app or inside the iMessage drawer and describe any mood, scene, or text inside a meme in your own words — works offline for both static memes and animated GIFs. Long-press any sticker (or select a batch) to add custom tags, and tap the <strong>AI Index</strong> pill in your library or Settings → <strong>Smart Search</strong> to inspect searchable coverage.
               </p>
             </div>
             <div className="pouch-card p-8">

@@ -28,7 +28,7 @@ export default function ArticlePage() {
     description:
       "iOS 显示「保存到贴纸」按钮但点了卡住——这是 Apple 系统贴纸守护进程的已知问题。真正可用的方法是先点开 MemePouch 抽屉，把贴纸直接拖入抽屉网格。本文说明背后原理与操作步骤。",
     datePublished: "2026-05-15",
-    dateModified: "2026-11-22",
+    dateModified: "2026-11-25",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: { "@id": APP_ENTITY_ID },
@@ -135,7 +135,7 @@ export default function ArticlePage() {
           朋友发的 iMessage 贴纸,怎么保存到自己的贴纸库?
         </h1>
         <p className="text-sm text-slate-500 mb-8">
-          更新于 2026-11-22 · iOS 16 – iOS 26 · 适用于 iPhone ·{" "}
+          更新于 2026-11-25 · iOS 16 – iOS 26 · 适用于 iPhone ·{" "}
           <Link
             href="/blog/save-sticker-someone-sent-imessage"
             hrefLang="en"
@@ -339,9 +339,15 @@ export default function ArticlePage() {
             </p>
           </div>
           <div>
+            <h3 className="text-lg font-semibold text-slate-900 mb-2">表情包存多了怎么快速找到？</h3>
+            <p className="text-slate-700 leading-relaxed">
+              MemePouch 现已内置 100% 离线端侧 AI 语义搜索（支持静态梗图、GIF 动图和图内文字识别，以及拼音首字母和全拼检索）与自定义/批量标签，直接在 iMessage 抽屉顶部输入你想表达的情绪或画面就能秒出，也会越用越懂你的叫法，所有数据死守本机不上传云端。
+            </p>
+          </div>
+          <div>
             <h3 className="text-lg font-semibold text-slate-900 mb-2">MemePouch 多少钱?</h3>
             <p className="text-slate-700 leading-relaxed">
-              可以免费试用（保存上限 5 张）。如果需要无限贴纸库，支持按月或按年订阅，也可以一次性买断永久解锁——没有广告。
+              可以免费试用（无广告、无水印）。如果需要无限贴纸库，支持按月或按年订阅，也可以一次性买断永久解锁——没有广告。
             </p>
           </div>
           <div>

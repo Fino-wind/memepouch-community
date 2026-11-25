@@ -162,7 +162,7 @@ export function createSocialImage() {
               fontWeight: 800,
             }}
           >
-            ✂️ Apple&apos;s cutout
+            Apple&apos;s cutout
           </div>
         </div>
 

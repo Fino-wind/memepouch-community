@@ -27,11 +27,11 @@ export default function ArticlePage() {
     description:
       "How to save a sticker a friend sent in iMessage: Apple cutout stickers save via Save to Stickers, while third-party and uncropped meme stickers hang and require dragging into an iMessage sticker app like MemePouch.",
     datePublished: "2026-05-07",
-    dateModified: "2026-11-22",
+    dateModified: "2026-11-25",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
-    image: siteUrl("/img/step-saved.webp"),
+    image: siteUrl("/img/drag-save.webp"),
     mainEntityOfPage: siteUrl("/blog/save-sticker-someone-sent-imessage"),
   };
 
@@ -141,12 +141,12 @@ export default function ArticlePage() {
         <h1 className="text-4xl font-bold mb-4 text-slate-900 leading-tight">
           My Friend Sent Me a Sticker on iMessage — How Do I Save It? (2026)
         </h1>
-        <p className="text-sm text-slate-500 mb-8">
-          Last updated 2026-11-22 · iPhone (iOS 16 – iOS 26) ·{" "}
+        <p className="text-sm text-ink-soft mb-8">
+          Last updated 2026-11-25 · iPhone (iOS 16 – iOS 26) ·{" "}
           <Link
             href="/blog/zh/save-imessage-sticker-friend"
             hrefLang="zh-Hans"
-            className="text-blue-600 hover:underline"
+            className="text-pouch-deep underline"
           >
             简体中文
           </Link>{" "}
@@ -154,7 +154,7 @@ export default function ArticlePage() {
           <Link
             href="/blog/zh-Hant/save-imessage-sticker-friend"
             hrefLang="zh-Hant"
-            className="text-blue-600 hover:underline"
+            className="text-pouch-deep underline"
           >
             繁體中文
           </Link>
@@ -203,7 +203,6 @@ export default function ArticlePage() {
               data-track-location="blog_direct_answer"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Download MemePouch on the App Store"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 hover:scale-[1.02] transition-all active:scale-95"
             >
               <svg className="w-5 h-5" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
@@ -211,7 +210,7 @@ export default function ArticlePage() {
               </svg>
               Download MemePouch — Free
             </a>
-            <span className="text-sm text-slate-500">iPhone · iOS 16+ · One-time unlock or subscription</span>
+            <span className="text-sm text-ink-soft">iPhone · iOS 16+ · One-time unlock or subscription</span>
           </div>
         </aside>
 
@@ -219,12 +218,12 @@ export default function ArticlePage() {
           <div className="grid grid-cols-3 gap-3 sm:gap-5">
             {[
               { src: "/img/step-menu.webp", n: "1", caption: "iOS Save hangs on 3rd-party stickers", alt: "iMessage long-press menu on a third-party sticker where Save to Stickers hangs" },
-              { src: "/img/step-drawer.webp", n: "2", caption: "Open MemePouch in drawer", alt: "Opening MemePouch inside the iMessage app drawer below the chat" },
-              { src: "/img/step-saved.webp", n: "3", caption: "Drag straight down — saved", alt: "Friend's sticker dropped and saved into the MemePouch grid with animation intact" },
+              { src: "/img/drag-save.webp", n: "2", caption: "Drag straight down into MemePouch", alt: "Long-pressing a friend's cat sticker in iMessage and dragging it straight into the MemePouch drawer grid" },
+              { src: "/img/imessage-vault.webp", n: "3", caption: "Saved in your vault — ready to search", alt: "Friend's sticker saved inside the MemePouch iMessage vault with search bar and GIFs ready" },
             ].map((s) => (
               <div key={s.n} className="text-center">
-                <div className="relative rounded-2xl bg-white/10 p-1">
-                  <img src={s.src} alt={s.alt} className="block w-full h-auto rounded-xl" loading="lazy" />
+                <div className="relative rounded-[1.6rem] bg-white/10 p-1">
+                  <img src={s.src} alt={s.alt} className="block w-full h-auto rounded-[1.35rem]" loading="lazy" />
                   <span className="absolute -top-2 -left-2 w-6 h-6 rounded-full bg-amber-300 text-slate-900 text-xs font-bold flex items-center justify-center shadow">
                     {s.n}
                   </span>
@@ -278,7 +277,7 @@ export default function ArticlePage() {
           processes drops repeatedly. The save action never completes. It&apos;s a system bug, not
           something MemePouch (or any other sticker app) has access to fix — Apple owns the
           entire save pipeline.{" "}
-          <Link href="/blog/why-apple-stickers-cannot-be-saved" className="text-blue-600 hover:underline">
+          <Link href="/blog/why-apple-stickers-cannot-be-saved" className="text-pouch-deep underline">
             Full breakdown of the system bug (with how the behavior was observed) →
           </Link>
         </p>
@@ -428,13 +427,13 @@ export default function ArticlePage() {
           keyboard collapses back to the chat automatically. The{" "}
           <Link
             href="/blog/turn-photos-into-imessage-stickers"
-            className="text-blue-600 hover:underline font-medium"
+            className="text-pouch-deep underline font-medium"
           >
             companion guide on making your own stickers
           </Link>{" "}
           covers the four other ways to import (Photos, video to GIF, clipboard, share sheet),
           and the{" "}
-          <Link href="/faq" className="text-blue-600 hover:underline font-medium">
+          <Link href="/faq" className="text-pouch-deep underline font-medium">
             FAQ
           </Link>{" "}
           collects smaller questions like supported formats and the free-tier limit.
@@ -443,13 +442,12 @@ export default function ArticlePage() {
         <div className="not-prose mt-10 rounded-3xl bg-slate-900 text-white p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div>
             <p className="text-xl font-bold mb-1">Save the next sticker your friend sends you.</p>
-            <p className="text-slate-400 text-sm">Free to try. Unlock unlimited — once, or by subscription.</p>
+            <p className="text-slate-300 text-sm">Free to try. Unlock unlimited — once, or by subscription.</p>
           </div>
           <a
             href={APP_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Download MemePouch on the App Store"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-md hover:bg-slate-100 hover:scale-[1.02] transition-all active:scale-95 self-start sm:self-auto whitespace-nowrap"
           >
             <svg className="w-5 h-5" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">

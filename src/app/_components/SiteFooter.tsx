@@ -3,6 +3,10 @@ import { APP_STORE_URL, siteUrl } from "../site";
 
 const POPULAR_GUIDES = [
   {
+    href: "/blog/search-imessage-stickers-and-gifs-offline",
+    label: "Search Stickers & GIFs Offline (AI)",
+  },
+  {
     href: "/blog/save-tiktok-gifs-to-imessage",
     label: "Save TikTok Stickers & GIFs to iMessage",
   },
@@ -178,7 +182,7 @@ export default function SiteFooter() {
                 <a
                   href={APP_STORE_URL}
                   data-track-location="footer_link"
-                  className="font-semibold text-pouch hover:text-pouch-deep transition-colors"
+                  className="font-semibold text-pouch-deep hover:underline transition-colors"
                 >
                   Download on App Store
                 </a>
