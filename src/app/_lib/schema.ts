@@ -72,6 +72,9 @@ export const GLOBAL_SCHEMA_GRAPH = {
       url: `${SITE_URL}/`,
       downloadUrl: APP_STORE_URL,
       installUrl: APP_STORE_URL,
+      // GEO: AI 引擎与目录站靠这两个属性确认「去哪里问 / 隐私边界在哪」。
+      softwareHelp: siteUrl("/support"),
+      privacyPolicy: siteUrl("/privacy"),
       sameAs: "https://apps.apple.com/us/app/memepouch/id6763726992",
       screenshot: [
         siteUrl("/img/app-home.webp"),

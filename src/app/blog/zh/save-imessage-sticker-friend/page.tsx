@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../../site";
+import RelatedGuides from "../../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "朋友发的 iMessage 贴纸怎么保存？(2026 完整教程)",
@@ -135,7 +136,7 @@ export default function ArticlePage() {
           朋友发的 iMessage 贴纸,怎么保存到自己的贴纸库?
         </h1>
         <p className="text-sm text-slate-500 mb-8">
-          更新于 2026-11-25 · iOS 16 – iOS 26 · 适用于 iPhone ·{" "}
+          <time dateTime="2026-11-25">更新于 2026-11-25</time> · iOS 16 – iOS 26 · 适用于 iPhone ·{" "}
           <Link
             href="/blog/save-sticker-someone-sent-imessage"
             hrefLang="en"
@@ -384,6 +385,8 @@ export default function ArticlePage() {
             下载 MemePouch
           </a>
         </div>
+
+        <RelatedGuides href="/blog/zh/save-imessage-sticker-friend" />
       </article>
     </div>
   );

@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../../site";
+import RelatedGuides from "../../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "不自動去背的 iMessage 貼圖怎麼做？保留整張原圖（2026 教學）",
@@ -152,7 +153,7 @@ export default function ArticlePage() {
           不自動去背的 iMessage 貼圖：保留整張原圖
         </h1>
         <p className="text-sm text-slate-500 mb-8">
-          更新於 2026-11-22 · iOS 16 – iOS 26 · iPhone 適用 ·{" "}
+          <time dateTime="2026-11-22">更新於 2026-11-22</time> · iOS 16 – iOS 26 · iPhone 適用 ·{" "}
           <Link
             href="/blog/imessage-stickers-without-auto-cutout"
             hrefLang="en"
@@ -494,6 +495,8 @@ export default function ArticlePage() {
             </li>
           </ul>
         </div>
+
+        <RelatedGuides href="/blog/zh-Hant/imessage-stickers-without-auto-cutout" />
       </article>
     </div>
   );

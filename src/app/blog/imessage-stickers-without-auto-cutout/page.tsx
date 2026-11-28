@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "iMessage Stickers Without Auto-Cutout (Fix Cutoff)",
@@ -25,6 +26,7 @@ export default function ArticlePage() {
     "@graph": [
       {
         "@type": "Article",
+        inLanguage: "en",
         "@id": siteUrl("/blog/imessage-stickers-without-auto-cutout#article"),
         headline: "iMessage stickers without auto-cutout: fix sticker cutoff & keep text",
         description:
@@ -196,7 +198,7 @@ export default function ArticlePage() {
           iMessage stickers without auto-cutout: fix sticker cutoff &amp; keep text
         </h1>
         <p className="text-sm text-slate-500 mb-8">
-          Last updated 2026-11-22 · iOS 16 – iOS 26 ·{" "}
+          <time dateTime="2026-11-22">Last updated 2026-11-22</time> · iOS 16 – iOS 26 ·{" "}
           <Link
             href="/blog/zh-Hant/imessage-stickers-without-auto-cutout"
             hrefLang="zh-Hant"
@@ -598,36 +600,7 @@ export default function ArticlePage() {
           </a>
         </div>
 
-        <div className="border-t border-slate-200 pt-8 mt-12">
-          <h3 className="text-base font-semibold text-slate-900 mb-3">Related guides</h3>
-          <ul className="space-y-2 text-slate-700">
-            <li>
-              <Link href="/blog/save-sticker-someone-sent-imessage" className="text-blue-600 hover:underline">
-                How to save a sticker someone sent you in iMessage
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/why-apple-stickers-cannot-be-saved" className="text-blue-600 hover:underline">
-                Why iMessage&apos;s Save to Stickers hangs on third-party stickers
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/turn-photos-into-imessage-stickers" className="text-blue-600 hover:underline">
-                Turn photos into iMessage stickers
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/make-gif-stickers-for-imessage" className="text-blue-600 hover:underline">
-                Make GIF stickers for iMessage
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/best-imessage-sticker-apps-compared" className="text-blue-600 hover:underline">
-                Best iMessage sticker apps compared
-              </Link>
-            </li>
-          </ul>
-        </div>
+        <RelatedGuides href="/blog/imessage-stickers-without-auto-cutout" />
       </article>
     </div>
   );

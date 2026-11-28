@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, SITE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "Best Video to GIF Apps for iPhone (No Watermark)",
@@ -19,6 +20,7 @@ export default function BestVideoToGifAppsPage() {
     "@graph": [
       {
         "@type": "Article",
+        inLanguage: "en",
         "@id": siteUrl("/blog/best-video-to-gif-apps-iphone-no-watermark#article"),
         headline:
           "Best Video to GIF Apps for iPhone Without a Watermark (2026 Comparison)",
@@ -133,7 +135,7 @@ export default function BestVideoToGifAppsPage() {
           Best Video to GIF Apps for iPhone Without a Watermark (2026 Comparison)
         </h1>
         <p className="text-sm text-ink-soft mb-8">
-          Last updated 2026-11-25 · iPhone (iOS 16 – iOS 26) · Written by the developer of MemePouch
+          <time dateTime="2026-11-25">Last updated 2026-11-25</time> · iPhone (iOS 16 – iOS 26) · Written by the developer of MemePouch
         </p>
 
         {/* Direct Answer / Verdict Box */}
@@ -537,44 +539,7 @@ export default function BestVideoToGifAppsPage() {
           </a>
         </div>
 
-        <div className="mt-10 not-prose text-sm text-ink-soft">
-          <p className="font-semibold text-slate-700">Related guides:</p>
-          <ul className="list-disc pl-5 space-y-1.5 mt-2">
-            <li>
-              <Link
-                href="/blog/trim-video-into-looping-gif-sticker"
-                className="text-pouch-deep underline"
-              >
-                How to turn a video or screen recording into a seamless looping GIF (Smart Loop
-                guide)
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/blog/save-tiktok-gifs-to-imessage"
-                className="text-pouch-deep underline"
-              >
-                How to get &amp; save TikTok stickers and GIFs on iMessage
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/blog/live-photo-to-gif-sticker"
-                className="text-pouch-deep underline"
-              >
-                Turn a Live Photo into a looping GIF sticker in one tap
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/blog/best-imessage-sticker-apps-compared"
-                className="text-pouch-deep underline"
-              >
-                Best iMessage sticker apps in 2026 — honest comparison
-              </Link>
-            </li>
-          </ul>
-        </div>
+        <RelatedGuides href="/blog/best-video-to-gif-apps-iphone-no-watermark" />
       </article>
     </div>
   );

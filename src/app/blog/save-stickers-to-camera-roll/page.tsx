@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "How to Save TikTok Stickers to Camera Roll (Static & GIF)",
@@ -15,6 +16,7 @@ export default function ArticlePage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
+    inLanguage: "en",
     headline: "How to Save TikTok Stickers to Camera Roll on iPhone (Static & GIF, 2026)",
     description:
       "How to save static and animated TikTok, Instagram, and iMessage stickers to your iPhone Camera Roll as clean images or real looping GIFs — or keep them straight in your iMessage keyboard without cluttering Photos.",
@@ -142,7 +144,7 @@ export default function ArticlePage() {
           How to Save TikTok Stickers to Camera Roll on iPhone (Static &amp; GIF)
         </h1>
         <p className="text-sm text-ink-soft mb-8">
-          Last updated 2026-11-25 · iPhone (iOS 16 – iOS 26) · 2 min read
+          <time dateTime="2026-11-25">Last updated 2026-11-25</time> · iPhone (iOS 16 – iOS 26) · 2 min read
         </p>
 
         {/* Direct Answer + Decision Table */}
@@ -500,6 +502,8 @@ export default function ArticlePage() {
             Get MemePouch Free →
           </a>
         </div>
+
+        <RelatedGuides href="/blog/save-stickers-to-camera-roll" />
       </article>
     </div>
   );

@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "Save a Friend's iMessage Sticker (Even When Save Hangs)",
@@ -23,6 +24,7 @@ export default function ArticlePage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
+    inLanguage: "en",
     headline: "Save a Friend's iMessage Sticker (Even When Save to Stickers Hangs)",
     description:
       "How to save a sticker a friend sent in iMessage: Apple cutout stickers save via Save to Stickers, while third-party and uncropped meme stickers hang and require dragging into an iMessage sticker app like MemePouch.",
@@ -142,7 +144,7 @@ export default function ArticlePage() {
           My Friend Sent Me a Sticker on iMessage — How Do I Save It? (2026)
         </h1>
         <p className="text-sm text-ink-soft mb-8">
-          Last updated 2026-11-25 · iPhone (iOS 16 – iOS 26) ·{" "}
+          <time dateTime="2026-11-25">Last updated 2026-11-25</time> · iPhone (iOS 16 – iOS 26) ·{" "}
           <Link
             href="/blog/zh/save-imessage-sticker-friend"
             hrefLang="zh-Hans"
@@ -456,6 +458,8 @@ export default function ArticlePage() {
             Get MemePouch
           </a>
         </div>
+
+        <RelatedGuides href="/blog/save-sticker-someone-sent-imessage" />
       </article>
     </div>
   );

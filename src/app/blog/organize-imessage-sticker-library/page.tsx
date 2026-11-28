@@ -3,11 +3,12 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "Organize Your iMessage Sticker Library (AI Search, Tags & Pin)",
   description:
-    "Find 100+ iMessage stickers fast: 100% offline AI semantic search, custom & batch tags, auto usage sorting, 30 categories, pin to top, Images vs GIF filter, and SHA-256 dedup.",
+    "Find 100+ iMessage stickers fast: 100% offline AI search, custom & batch tags, usage sorting, 30 categories, pin to top, SHA-256 dedup.",
   alternates: { canonical: "/blog/organize-imessage-sticker-library" },
 };
 
@@ -15,6 +16,7 @@ export default function ArticlePage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
+    inLanguage: "en",
     headline: "How to organize and search your iMessage sticker library in MemePouch",
     description:
       "Search 100+ memes & GIFs in your own words 100% offline, add custom or batch tags, pin favorites to the top, organize with custom categories, filter image vs GIF, drag-to-reorder, and keep duplicates out with SHA-256 hashing.",
@@ -143,7 +145,7 @@ export default function ArticlePage() {
       <h1 className="text-4xl font-bold mb-3 text-slate-900 not-prose">
         How to organize and search your iMessage sticker library in MemePouch
       </h1>
-      <p className="text-sm text-ink-soft mb-8 not-prose">Last updated 2026-11-25 · iOS 16 – iOS 26</p>
+      <p className="text-sm text-ink-soft mb-8 not-prose"><time dateTime="2026-11-25">Last updated 2026-11-25</time> · iOS 16 – iOS 26</p>
 
       <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
         <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
@@ -326,15 +328,7 @@ export default function ArticlePage() {
         </a>
       </div>
 
-      <div className="mt-10 not-prose text-sm text-ink-soft">
-        <p>Related guides:</p>
-        <ul className="list-disc pl-5 space-y-1 mt-2">
-          <li><Link href="/blog/search-imessage-stickers-and-gifs-offline" className="text-blue-600 hover:underline">How to search 100+ iMessage stickers &amp; GIFs offline in your own words</Link></li>
-          <li><Link href="/blog/make-gif-stickers-for-imessage" className="text-blue-600 hover:underline">How to make GIF stickers for iMessage from any video</Link></li>
-          <li><Link href="/blog/trim-video-into-looping-gif-sticker" className="text-blue-600 hover:underline">Trim a video into a perfectly looping GIF sticker (Smart loop walkthrough)</Link></li>
-          <li><Link href="/blog/save-sticker-someone-sent-imessage" className="text-blue-600 hover:underline">How to save a sticker someone sent you in iMessage</Link></li>
-        </ul>
-      </div>
+        <RelatedGuides href="/blog/organize-imessage-sticker-library" />
       </article>
     </div>
   );

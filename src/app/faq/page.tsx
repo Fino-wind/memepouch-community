@@ -4,7 +4,7 @@ import { APP_STORE_URL } from "../site";
 export const metadata: Metadata = {
   title: "FAQ — iMessage Stickers, AI Search & Video to GIF",
   description:
-    "Answers on offline AI sticker & GIF search, custom/batch tags, saving friends' stickers, keeping full-frame memes, 50fps video-to-GIF, WhatsApp export, iCloud sync, and pricing.",
+    "Answers on offline AI sticker search, custom tags, saving friends' stickers, full-frame memes, 50fps video-to-GIF, WhatsApp export, iCloud, pricing.",
   alternates: { canonical: "/faq" },
 };
 

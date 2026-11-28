@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "Make GIF Stickers for iMessage (Video & Live Photo)",
@@ -15,6 +16,7 @@ export default function ArticlePage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
+    inLanguage: "en",
     headline: "How to make GIF stickers for iMessage in 2026",
     description:
       "Turn videos and Live Photos into animated GIF stickers for iMessage, up to 10 seconds long. Step-by-step with MemePouch.",
@@ -124,7 +126,7 @@ export default function ArticlePage() {
         <h1 className="text-4xl font-bold mb-6 text-slate-900">
           How to make GIF stickers for iMessage from any video or Live Photo
         </h1>
-        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-22 · iOS 16 – iOS 26</p>
+        <p className="text-sm text-slate-500 mb-8"><time dateTime="2026-11-22">Last updated 2026-11-22</time> · iOS 16 – iOS 26</p>
 
         <aside className="not-prose mb-12 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
@@ -332,6 +334,8 @@ export default function ArticlePage() {
             Get MemePouch →
           </a>
         </div>
+
+        <RelatedGuides href="/blog/make-gif-stickers-for-imessage" />
       </article>
     </div>
   );

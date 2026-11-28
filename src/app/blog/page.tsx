@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { siteUrl } from "../site";
 import { POSTS } from "./_lib/posts";
 
 export const metadata: Metadata = {
@@ -9,42 +10,119 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
 };
 
+/**
+ * 列表页的结构化数据。之前 /blog 是唯一没有 JSON-LD 可索引页 —— 26 篇文章的
+ * 聚合视图对 AI 检索（「有哪些教程」这类问题）和 Google 的集合页判定都有用。
+ * ItemList 的 position 顺序 = POSTS 顺序 = 页面展示顺序，别分开维护。
+ */
+const COLLECTION_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": siteUrl("/blog#collection"),
+      name: "MemePouch Blog & Guides",
+      description:
+        "iPhone guides for iMessage stickers, GIF stickers, sticker cutoff fixes, and WhatsApp sticker packs.",
+      url: siteUrl("/blog"),
+      inLanguage: ["en", "zh-Hans", "zh-Hant"],
+      mainEntity: { "@id": siteUrl("/blog#itemlist") },
+    },
+    {
+      "@type": "ItemList",
+      "@id": siteUrl("/blog#itemlist"),
+      numberOfItems: POSTS.length,
+      itemListElement: POSTS.map((post, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: siteUrl(post.href),
+        name: post.title,
+      })),
+    },
+  ],
+};
+
+/** 中文读者不该在 20 篇英文里翻找 —— 按语言分节，空组不渲染。 */
+const SECTIONS = [
+  {
+    id: "en",
+    heading: "English guides",
+    matches: (post: (typeof POSTS)[number]) => !post.lang,
+  },
+  {
+    id: "zh",
+    heading: "中文指南",
+    matches: (post: (typeof POSTS)[number]) => Boolean(post.lang),
+  },
+];
+
 export default function BlogIndexPage() {
   return (
     <div className="max-w-3xl mx-auto px-6 pt-36 pb-8">
-      <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-ink mb-6">Blog &amp; Tutorials</h1>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(COLLECTION_LD) }}
+      />
+      <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-ink mb-6">
+        Blog &amp; Tutorials
+      </h1>
       <p className="text-lg text-ink-soft mb-14">
-        Learn how to get the most out of your iPhone&apos;s iMessage experience, organize your memes, and create custom stickers from photos and videos.
+        Learn how to get the most out of your iPhone&apos;s iMessage experience,
+        organize your memes, and create custom stickers from photos and videos.
       </p>
 
-      <div className="space-y-6">
-        {POSTS.map((post) => (
-          <article
-            key={post.href}
-            data-reveal className="group pouch-card p-8 hover:shadow-lifted hover:-translate-y-0.5 transition-all"
-            lang={post.lang}
-          >
-            {post.badge && (
-              <p
-                className={`text-xs font-bold uppercase tracking-wide mb-3 ${
-                  post.badge.startsWith("New") ? "text-pouch" : "text-ink-faint"
-                }`}
-              >
-                {post.badge}
-              </p>
-            )}
-            <h2 className="text-2xl font-bold mb-3 leading-snug">
-              <Link href={post.href} className="text-ink hover:text-pouch transition-colors">
-                {post.title}
-              </Link>
+      {SECTIONS.map((section) => {
+        const posts = POSTS.filter(section.matches);
+        if (posts.length === 0) return null;
+        return (
+          <section key={section.id} className="mb-10" aria-labelledby={`guides-${section.id}`}>
+            <h2
+              id={`guides-${section.id}`}
+              className="text-sm font-bold uppercase tracking-wide text-ink-faint mb-5"
+            >
+              {section.heading}
             </h2>
-            <p className="text-ink-soft mb-4 line-clamp-2">{post.description}</p>
-            <Link href={post.href} className="font-semibold text-pouch hover:text-pouch-deep transition-colors">
-              {post.cta ?? "Read article"} <span className="inline-block group-hover:translate-x-1 transition-transform">&rarr;</span>
-            </Link>
-          </article>
-        ))}
-      </div>
+            <div className="space-y-6">
+              {posts.map((post) => (
+                <article
+                  key={post.href}
+                  data-reveal
+                  className="group pouch-card p-8 hover:shadow-lifted hover:-translate-y-0.5 transition-all"
+                  lang={post.lang}
+                >
+                  {post.badge && (
+                    <p
+                      className={`text-xs font-bold uppercase tracking-wide mb-3 ${
+                        post.badge.startsWith("New") ? "text-pouch-deep" : "text-ink-faint"
+                      }`}
+                    >
+                      {post.badge}
+                    </p>
+                  )}
+                  <h3 className="text-2xl font-bold mb-3 leading-snug">
+                    <Link
+                      href={post.href}
+                      className="text-ink hover:text-pouch transition-colors"
+                    >
+                      {post.title}
+                    </Link>
+                  </h3>
+                  <p className="text-ink-soft mb-4 line-clamp-2">{post.description}</p>
+                  <Link
+                    href={post.href}
+                    className="font-semibold text-pouch-deep hover:text-ink transition-colors"
+                  >
+                    {post.cta ?? "Read article"}{" "}
+                    <span className="inline-block group-hover:translate-x-1 transition-transform">
+                      &rarr;
+                    </span>
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }

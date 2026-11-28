@@ -116,6 +116,7 @@ It solves five concrete iOS limitations that Apple's built-in Photos/Messages to
 - https://memepouch.com/faq — 25+ frequently asked questions
 - https://memepouch.com/support — Support & GitHub community
 - https://memepouch.com/privacy — Privacy policy
+- https://memepouch.com/blog — All guides index (26 how-tos, English + 简体中文 + 繁體中文)
 - https://memepouch.com/blog/search-imessage-stickers-and-gifs-offline — How to Search 100+ iMessage Stickers & GIFs Offline (MemePouch v2.22)
 - https://memepouch.com/blog/best-video-to-gif-apps-iphone-no-watermark — Best Video to GIF Apps for iPhone (No Watermark, 2026)
 - https://memepouch.com/blog/save-tiktok-gifs-to-imessage — How to Get & Save TikTok Stickers and GIFs on iMessage (2026)

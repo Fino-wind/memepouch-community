@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "Search iMessage Stickers & GIFs Offline by Mood or Text (2026)",
@@ -17,6 +18,7 @@ export default function SearchStickersOfflinePage() {
     "@graph": [
       {
         "@type": "Article",
+        inLanguage: "en",
         "@id": siteUrl("/blog/search-imessage-stickers-and-gifs-offline#article"),
         headline:
           "How to Search 100+ iMessage Stickers & Reaction GIFs Offline (Without Scrolling)",
@@ -462,31 +464,7 @@ export default function SearchStickersOfflinePage() {
           </a>
         </div>
 
-        <div className="mt-10 not-prose text-sm text-ink-soft">
-          <p className="font-semibold text-ink">Related guides:</p>
-          <ul className="list-disc pl-5 space-y-1.5 mt-2">
-            <li>
-              <Link href="/blog/organize-imessage-sticker-library" className="text-pouch-deep hover:underline">
-                Organize your iMessage sticker library (Tags, Categories &amp; Pin)
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/save-sticker-someone-sent-imessage" className="text-pouch-deep hover:underline">
-                Save a friend&apos;s iMessage sticker when Save to Stickers hangs
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/best-video-to-gif-apps-iphone-no-watermark" className="text-pouch-deep hover:underline">
-                Best Video to GIF apps for iPhone (no watermark, 50 fps)
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/best-imessage-sticker-apps-compared" className="text-pouch-deep hover:underline">
-                Best iMessage sticker apps compared (2026)
-              </Link>
-            </li>
-          </ul>
-        </div>
+        <RelatedGuides href="/blog/search-imessage-stickers-and-gifs-offline" />
       </article>
     </div>
   );

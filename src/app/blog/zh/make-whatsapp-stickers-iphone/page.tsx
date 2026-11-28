@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../../site";
+import RelatedGuides from "../../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "iPhone 怎么自制 WhatsApp 贴纸？用自己的表情包做贴纸包 (2026)",
@@ -90,7 +91,7 @@ export default function ArticlePage() {
         <h1 className="text-4xl font-bold mb-6 text-slate-900">
           iPhone 怎么自制 WhatsApp 贴纸?用自己的表情包做贴纸包
         </h1>
-        <p className="text-sm text-slate-500 mb-8">最后更新 2026-11-22 · iOS 16 – iOS 26</p>
+        <p className="text-sm text-slate-500 mb-8"><time dateTime="2026-11-22">最后更新 2026-11-22</time> · iOS 16 – iOS 26</p>
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
           WhatsApp 在 iPhone 上没有内置「把自己的照片做成贴纸」的功能——贴纸抽屉里只有别人发布的贴纸包。
@@ -180,6 +181,8 @@ export default function ArticlePage() {
             </Link>
           </li>
         </ul>
+
+        <RelatedGuides href="/blog/zh/make-whatsapp-stickers-iphone" />
       </article>
     </div>
   );

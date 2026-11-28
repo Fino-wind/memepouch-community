@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "Best iMessage Sticker Apps (2026 Honest Comparison)",
@@ -15,6 +16,7 @@ export default function ArticlePage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
+    inLanguage: "en",
     headline: "Best iMessage sticker apps in 2026 (honest comparison)",
     description:
       "An honest comparison of the three real categories of iMessage sticker apps in 2026: Apple's built-in long-press cutout, generic cross-platform sticker makers, and iMessage-native sticker apps like MemePouch.",
@@ -88,7 +90,7 @@ export default function ArticlePage() {
         <h1 className="text-4xl font-bold mb-6 text-slate-900">
           Best iMessage sticker apps in 2026 — honest comparison
         </h1>
-        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-25 · iOS 16 – iOS 26</p>
+        <p className="text-sm text-slate-500 mb-8"><time dateTime="2026-11-25">Last updated 2026-11-25</time> · iOS 16 – iOS 26</p>
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
           Sticker apps for iPhone fall into three real categories. The right pick depends on
@@ -419,6 +421,8 @@ export default function ArticlePage() {
             Get MemePouch →
           </a>
         </div>
+
+        <RelatedGuides href="/blog/best-imessage-sticker-apps-compared" />
       </article>
     </div>
   );

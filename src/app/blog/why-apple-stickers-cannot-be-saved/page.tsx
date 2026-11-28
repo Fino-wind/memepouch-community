@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "Why Save to Stickers Hangs in iMessage (2026 Fix)",
@@ -15,6 +16,7 @@ export default function ArticlePage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
+    inLanguage: "en",
     headline: "Why you can't save stickers in iMessage (and what works instead)",
     description:
       "Explainer: iOS's Save to Stickers works on Apple native stickers, but stalls on third-party stickers because StickersUltraExtension and stickersd drop their XPC connection. Drag-importing into a sticker keyboard app like MemePouch is a reliable workaround.",
@@ -88,7 +90,7 @@ export default function ArticlePage() {
         <h1 className="text-4xl font-bold mb-6 text-slate-900">
           Why you can&apos;t save stickers in iMessage (and what works instead)
         </h1>
-        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-22 · iOS 16 – iOS 26</p>
+        <p className="text-sm text-slate-500 mb-8"><time dateTime="2026-11-22">Last updated 2026-11-22</time> · iOS 16 – iOS 26</p>
 
         <aside className="not-prose mb-8 rounded-2xl border border-blue-200 bg-blue-50/70 p-6 text-slate-800">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
@@ -389,6 +391,8 @@ export default function ArticlePage() {
             Get MemePouch →
           </a>
         </div>
+
+        <RelatedGuides href="/blog/why-apple-stickers-cannot-be-saved" />
       </article>
     </div>
   );

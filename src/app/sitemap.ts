@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/privacy", "yearly", 0.3),
     entry("/faq", "monthly", 0.8),
     entry("/compare", "monthly", 0.7),
-    entry("/blog", "weekly", 0.6),
+    entry("/blog", "weekly", 0.7),
     entry("/blog/search-imessage-stickers-and-gifs-offline", "monthly", 0.9),
     entry("/blog/best-video-to-gif-apps-iphone-no-watermark", "monthly", 0.9),
     entry("/blog/how-to-save-transparent-stickers-in-imessage", "monthly", 0.8),

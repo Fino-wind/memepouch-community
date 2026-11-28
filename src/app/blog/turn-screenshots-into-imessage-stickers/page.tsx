@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "Turn Screenshots into iMessage Stickers (No Auto-Cutout)",
@@ -15,6 +16,7 @@ export default function ArticlePage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
+    inLanguage: "en",
     headline: "Turn screenshots into iMessage stickers without Apple's auto-cutout (2026)",
     description:
       "How to make whole-image iMessage stickers from screenshots when Apple's built-in long-press auto-cutout breaks your meme. Step-by-step guide with MemePouch.",
@@ -116,7 +118,7 @@ export default function ArticlePage() {
         <h1 className="text-4xl font-bold mb-4 text-slate-900 leading-tight">
           Turn Screenshots into iMessage Stickers Without Auto-Cutout
         </h1>
-        <p className="text-sm text-ink-soft mb-8">Last updated 2026-11-25 · iOS 16 – iOS 26</p>
+        <p className="text-sm text-ink-soft mb-8"><time dateTime="2026-11-25">Last updated 2026-11-25</time> · iOS 16 – iOS 26</p>
 
         <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
@@ -348,6 +350,8 @@ export default function ArticlePage() {
             Get MemePouch →
           </a>
         </div>
+
+        <RelatedGuides href="/blog/turn-screenshots-into-imessage-stickers" />
       </article>
     </div>
   );

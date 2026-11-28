@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "Live Photo to Looping GIF Sticker on iPhone",
@@ -15,6 +16,7 @@ export default function ArticlePage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
+    inLanguage: "en",
     headline: "Turn a Live Photo into a looping GIF sticker for iMessage",
     description:
       "How MemePouch converts Live Photos into GIF stickers — one-tap or trim-then-save, iCloud-only Live Photo handling, Smart loop on the paired motion video, and how this compares to Apple's iOS 17 Live Stickers (cutout-forced vs full-frame).",
@@ -124,7 +126,7 @@ export default function ArticlePage() {
       <h1 className="text-4xl font-bold mb-3 text-slate-900 not-prose">
         Turn a Live Photo into a looping GIF sticker for iMessage
       </h1>
-      <p className="text-sm text-slate-500 mb-8 not-prose">Last updated 2026-11-22 · iOS 16 – iOS 26</p>
+      <p className="text-sm text-slate-500 mb-8 not-prose"><time dateTime="2026-11-22">Last updated 2026-11-22</time> · iOS 16 – iOS 26</p>
 
       <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
         <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
@@ -279,14 +281,7 @@ export default function ArticlePage() {
         </a>
       </div>
 
-      <div className="mt-10 not-prose text-sm text-slate-500">
-        <p>Related guides:</p>
-        <ul className="list-disc pl-5 space-y-1 mt-2">
-          <li><Link href="/blog/trim-video-into-looping-gif-sticker" className="text-blue-600 hover:underline">Trim a video into a perfectly looping GIF sticker</Link></li>
-          <li><Link href="/blog/make-gif-stickers-for-imessage" className="text-blue-600 hover:underline">How to make GIF stickers for iMessage from any video</Link></li>
-          <li><Link href="/blog/import-stickers-five-ways" className="text-blue-600 hover:underline">5 ways to add a sticker to MemePouch</Link></li>
-        </ul>
-      </div>
+        <RelatedGuides href="/blog/live-photo-to-gif-sticker" />
       </article>
     </div>
   );

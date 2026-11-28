@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../../site";
+import RelatedGuides from "../../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "朋友傳的 iMessage 貼圖怎麼存？(2026 完整教學)",
@@ -135,7 +136,7 @@ export default function ArticlePage() {
           朋友傳的 iMessage 貼圖,怎麼存到自己的貼圖庫?
         </h1>
         <p className="text-sm text-slate-500 mb-8">
-          更新於 2026-11-25 · iOS 16 – iOS 26 · iPhone 適用 ·{" "}
+          <time dateTime="2026-11-25">更新於 2026-11-25</time> · iOS 16 – iOS 26 · iPhone 適用 ·{" "}
           <Link
             href="/blog/save-sticker-someone-sent-imessage"
             hrefLang="en"
@@ -362,6 +363,8 @@ export default function ArticlePage() {
             下載 MemePouch
           </a>
         </div>
+
+        <RelatedGuides href="/blog/zh-Hant/save-imessage-sticker-friend" />
       </article>
     </div>
   );

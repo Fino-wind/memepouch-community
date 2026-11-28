@@ -15,6 +15,38 @@
   --color-mint: #2ec48e;
   --color-grape: #9d6bff;
 
+  /* ── Cool-palette remap (2026-11-29) ───────────────────────────────────
+     Long-form articles were written against Tailwind's default slate/blue
+     scale while every landing page uses the warm paper tokens above, so the
+     guides read as a different site. Remapping the utilities here — instead
+     of rewriting ~1,400 className strings across 26 pages — keeps one source
+     of truth: articles keep their semantic names, and the palette is warm by
+     construction. Values are the paper tokens plus their warm neighbours. */
+  --color-slate-50: #f7f2e8;
+  --color-slate-100: #efe8dd;
+  --color-slate-200: #e3dbcd;
+  --color-slate-300: #b6ada1;
+  --color-slate-400: #a9a096;
+  --color-slate-500: #6f675e;
+  --color-slate-600: #5c554d;
+  --color-slate-700: #4a453d;
+  --color-slate-800: #2e2a25;
+  --color-slate-900: #23201c;
+  --color-blue-50: #eef4fb;
+  --color-blue-100: #dde9f7;
+  --color-blue-200: #c6dbf3;
+  --color-blue-500: #0a84ff;
+  --color-blue-600: #0066d6;
+  --color-blue-700: #0056b3;
+  --color-blue-800: #00458f;
+  --color-emerald-700: #1b7d55;
+  --color-rose-700: #c43c67;
+  --color-rose-800: #a92e53;
+  --color-purple-50: #f6efff;
+  --color-purple-100: #ece0fb;
+  --color-purple-700: #7a4fd0;
+  --color-amber-300: #ffc531;
+
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, -apple-system,
     "PingFang SC", "PingFang TC", sans-serif;
   --font-display: var(--font-bricolage), var(--font-instrument), ui-sans-serif,
@@ -119,6 +151,22 @@ h3 {
   .rise {
     animation: var(--animate-rise);
     animation-delay: var(--rise-delay, 0s);
+  }
+
+  /* Comparison tables on a phone. The guides ship 6–7 column tables whose
+     first column identifies the row; at 390 px the other columns only fit by
+     scrolling sideways, and once you scroll, the row you are reading slides
+     out of view. Pinning the first cell keeps the row's identity on screen
+     while the rest scrolls — no per-article markup change, one rule. */
+  @media (max-width: 768px) {
+    table thead th:first-child,
+    table tbody td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: #fff;
+      box-shadow: 1px 0 0 var(--color-line);
+    }
   }
 }
 

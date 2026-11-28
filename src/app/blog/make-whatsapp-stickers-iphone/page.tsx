@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "Make WhatsApp Stickers on iPhone (Static & GIF)",
@@ -23,6 +24,7 @@ export default function ArticlePage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
+    inLanguage: "en",
     headline: "How to make WhatsApp stickers on iPhone from your own memes",
     description:
       "Turn photos, memes, and GIFs into WhatsApp sticker packs with MemePouch — pick 3–30 stickers, tap Add, confirm in WhatsApp. GIFs become animated stickers.",
@@ -134,7 +136,7 @@ export default function ArticlePage() {
           How to make WhatsApp stickers on iPhone from your own memes
         </h1>
         <p className="text-sm text-slate-500 mb-8">
-          Last updated 2026-11-22 · iOS 16 – iOS 26 ·{" "}
+          <time dateTime="2026-11-22">Last updated 2026-11-22</time> · iOS 16 – iOS 26 ·{" "}
           <Link href="/blog/zh/make-whatsapp-stickers-iphone" hrefLang="zh-Hans" className="text-blue-600 hover:underline">
             简体中文
           </Link>{" "}
@@ -250,24 +252,7 @@ export default function ArticlePage() {
           </a>
         </div>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">Related guides</h2>
-        <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
-          <li>
-            <Link href="/blog/save-tiktok-gifs-to-imessage" className="text-blue-600 underline">
-              How to save TikTok GIFs and stickers to iMessage
-            </Link>
-          </li>
-          <li>
-            <Link href="/blog/make-gif-stickers-for-imessage" className="text-blue-600 underline">
-              How to make GIF stickers for iMessage from any video or Live Photo
-            </Link>
-          </li>
-          <li>
-            <Link href="/blog/import-stickers-five-ways" className="text-blue-600 underline">
-              5 ways to add a sticker to MemePouch
-            </Link>
-          </li>
-        </ul>
+        <RelatedGuides href="/blog/make-whatsapp-stickers-iphone" />
       </article>
     </div>
   );

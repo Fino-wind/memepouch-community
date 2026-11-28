@@ -1,0 +1,33 @@
+import Link from "next/link";
+import { relatedGuides } from "../blog/_lib/related";
+
+/**
+ * 文章页底部的相关推荐卡片。
+ * 列表由 `blog/_lib/related.ts` 的环形邻接生成，各篇不再手写 href —— 手写会让
+ * 新文章永远吃不到内链投票（2026-11-29 审计：13 篇零出链、6 篇中文零入链）。
+ */
+export default function RelatedGuides({ href }: { href: string }) {
+  const posts = relatedGuides(href);
+  if (posts.length === 0) return null;
+
+  return (
+    <aside className="mt-10 not-prose" aria-label="Related guides">
+      <p className="text-sm font-semibold text-ink">Related guides</p>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <Link
+            key={post.href}
+            href={post.href}
+            lang={post.lang}
+            className="pouch-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-lifted"
+          >
+            <p className="text-sm font-bold leading-snug text-ink">{post.title}</p>
+            <p className="mt-1.5 line-clamp-2 text-xs text-ink-soft">
+              {post.description}
+            </p>
+          </Link>
+        ))}
+      </div>
+    </aside>
+  );
+}

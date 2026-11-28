@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "How to Save TikTok Stickers & GIFs to iMessage",
@@ -15,6 +16,7 @@ export default function ArticlePage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
+    inLanguage: "en",
     headline: "How to Get & Save TikTok Stickers and GIFs on iMessage (2026)",
     description:
       "Turn TikTok comment stickers, GIFs, and short video clips into reusable iMessage stickers with MemePouch — watermark-free, full frame, up to 50 fps.",
@@ -135,7 +137,7 @@ export default function ArticlePage() {
           How to Get &amp; Save TikTok Stickers and GIFs on iMessage (2026)
         </h1>
         <p className="text-sm text-ink-soft mb-8">
-          Last updated 2026-11-25 · iPhone (iOS 16 – iOS 26) · 2 min read
+          <time dateTime="2026-11-25">Last updated 2026-11-25</time> · iPhone (iOS 16 – iOS 26) · 2 min read
         </p>
 
         {/* Direct Answer Box */}
@@ -406,41 +408,7 @@ export default function ArticlePage() {
           </a>
         </div>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">Related guides</h2>
-        <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
-          <li>
-            <Link
-              href="/blog/save-stickers-to-camera-roll"
-              className="text-pouch-deep underline"
-            >
-              How to save TikTok stickers to camera roll on iPhone (2026)
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/blog/best-video-to-gif-apps-iphone-no-watermark"
-              className="text-pouch-deep underline"
-            >
-              Best video to GIF apps for iPhone without a watermark (2026 comparison)
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/blog/save-sticker-someone-sent-imessage"
-              className="text-pouch-deep underline"
-            >
-              How to save an iMessage sticker someone sent you
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/blog/imessage-stickers-without-auto-cutout"
-              className="text-pouch-deep underline"
-            >
-              Make iMessage stickers without Apple&apos;s auto-cutout
-            </Link>
-          </li>
-        </ul>
+        <RelatedGuides href="/blog/save-tiktok-gifs-to-imessage" />
       </article>
     </div>
   );

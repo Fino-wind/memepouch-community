@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "Turn a Video into a Moving Sticker on iPhone (iOS 26)",
@@ -15,6 +15,7 @@ export default function VideoToGifStickerPage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
+    inLanguage: "en",
     headline: "How to turn videos into animated GIF stickers on iPhone (iOS 18 & iOS 26)",
     description:
       "A complete guide to turning short videos, screen recordings, and TikTok clips into looping animated stickers on iPhone (iOS 18 & iOS 26) without Live Photo limitations.",
@@ -126,7 +127,7 @@ export default function VideoToGifStickerPage() {
         <h1 className="text-4xl font-bold tracking-tight text-slate-900 mb-4 leading-tight">
           How to Turn a Video into a Moving GIF Sticker on iPhone (iOS 18 &amp; 26)
         </h1>
-        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-22 · Works on iOS 16 – iOS 26</p>
+        <p className="text-sm text-slate-500 mb-8"><time dateTime="2026-11-22">Last updated 2026-11-22</time> · Works on iOS 16 – iOS 26</p>
 
         <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
@@ -283,29 +284,7 @@ export default function VideoToGifStickerPage() {
           </a>
         </div>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">Related guides</h2>
-        <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
-          <li>
-            <Link href="/blog/imessage-stickers-without-auto-cutout" className="text-blue-600 underline">
-              How to stop Apple from cutting off meme text and stickers (No Auto-Cutout)
-            </Link>
-          </li>
-          <li>
-            <Link href="/blog/save-tiktok-gifs-to-imessage" className="text-blue-600 underline">
-              How to save TikTok GIFs to iMessage
-            </Link>
-          </li>
-          <li>
-            <Link href="/blog/trim-video-into-looping-gif-sticker" className="text-blue-600 underline">
-              How to trim videos into looping GIF stickers
-            </Link>
-          </li>
-          <li>
-            <Link href="/blog/make-whatsapp-stickers-iphone" className="text-blue-600 underline">
-              How to make WhatsApp animated stickers on iPhone
-            </Link>
-          </li>
-        </ul>
+        <RelatedGuides href="/blog/turn-video-into-animated-gif-stickers-ios-18" />
       </article>
     </div>
   );

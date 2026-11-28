@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "Fix Missing or Blank iMessage Stickers (iOS 18 & 26)",
@@ -15,6 +16,7 @@ export default function FixStickersMissingPage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
+    inLanguage: "en",
     headline: "Fix Missing or Blank iMessage Stickers on iPhone (iOS 18 & 26)",
     description:
       "A technical troubleshooting guide for missing iMessage stickers, all stickers disappeared on iPhone, blank drawer bugs, and endless loading spinners on iOS 18 and iOS 26.",
@@ -117,7 +119,7 @@ export default function FixStickersMissingPage() {
         <h1 className="text-4xl font-bold tracking-tight text-slate-900 mb-4 leading-tight">
           All My Stickers Are Gone on iPhone? How to Fix Missing or Blank iMessage Stickers (iOS 18 &amp; 26)
         </h1>
-        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-22 · Diagnostic guide for iOS 17 – iOS 26</p>
+        <p className="text-sm text-slate-500 mb-8"><time dateTime="2026-11-22">Last updated 2026-11-22</time> · Diagnostic guide for iOS 17 – iOS 26</p>
 
         <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
@@ -280,29 +282,7 @@ export default function FixStickersMissingPage() {
           </a>
         </div>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">Related guides</h2>
-        <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
-          <li>
-            <Link href="/blog/imessage-stickers-without-auto-cutout" className="text-blue-600 underline">
-              How to stop Apple cutting off text and make iMessage stickers without auto-cutout
-            </Link>
-          </li>
-          <li>
-            <Link href="/blog/organize-imessage-sticker-library" className="text-blue-600 underline">
-              How to organize your iMessage sticker library
-            </Link>
-          </li>
-          <li>
-            <Link href="/blog/save-sticker-someone-sent-imessage" className="text-blue-600 underline">
-              How to save a sticker someone sent you in iMessage
-            </Link>
-          </li>
-          <li>
-            <Link href="/blog/why-apple-stickers-cannot-be-saved" className="text-blue-600 underline">
-              Why Apple stickers cannot be saved to Photos
-            </Link>
-          </li>
-        </ul>
+        <RelatedGuides href="/blog/fix-stickers-missing-in-imessage-drawer-bug" />
       </article>
     </div>
   );

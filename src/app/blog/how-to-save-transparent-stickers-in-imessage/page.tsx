@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "Save Transparent iMessage Stickers (No White Box)",
@@ -15,6 +16,7 @@ export default function TransparentStickersPage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
+    inLanguage: "en",
     headline: "How to save transparent stickers in iMessage without a white background box",
     description:
       "A complete guide to keeping transparent PNG stickers clean in iMessage on iPhone (iOS 16–26) without Apple's forced white canvas fill or bad auto-cutout borders.",
@@ -126,7 +128,7 @@ export default function TransparentStickersPage() {
         <h1 className="text-4xl font-bold tracking-tight text-slate-900 mb-4 leading-tight">
           How to save transparent stickers in iMessage (without the white background box)
         </h1>
-        <p className="text-sm text-slate-500 mb-8">Last updated 2026-11-22 · Works on iOS 16 – iOS 26</p>
+        <p className="text-sm text-slate-500 mb-8"><time dateTime="2026-11-22">Last updated 2026-11-22</time> · Works on iOS 16 – iOS 26</p>
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
           You spent time clipping an image or downloaded a transparent PNG meme from Discord, but
@@ -274,24 +276,7 @@ export default function TransparentStickersPage() {
           </a>
         </div>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">Related guides</h2>
-        <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
-          <li>
-            <Link href="/blog/imessage-stickers-without-auto-cutout" className="text-blue-600 underline">
-              How to stop Apple cutting off text and make iMessage stickers without auto-cutout
-            </Link>
-          </li>
-          <li>
-            <Link href="/blog/save-tiktok-gifs-to-imessage" className="text-blue-600 underline">
-              How to save TikTok GIFs to iMessage
-            </Link>
-          </li>
-          <li>
-            <Link href="/blog/import-stickers-five-ways" className="text-blue-600 underline">
-              5 ways to import stickers into MemePouch
-            </Link>
-          </li>
-        </ul>
+        <RelatedGuides href="/blog/how-to-save-transparent-stickers-in-imessage" />
       </article>
     </div>
   );

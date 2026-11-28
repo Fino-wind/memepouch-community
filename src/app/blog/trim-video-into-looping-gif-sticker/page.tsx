@@ -3,6 +3,7 @@ import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
+import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "Turn a Video into a Looping GIF on iPhone (50 fps)",
@@ -15,6 +16,7 @@ export default function ArticlePage() {
   const ARTICLE_LD = {
     "@context": "https://schema.org",
     "@type": "Article",
+    inLanguage: "en",
     headline: "How to turn a video or screen recording into a looping GIF on iPhone without watermark",
     description:
       "Walkthrough of MemePouch's video trim view, Smart loop endpoint detection (dHash), Boomerang fallback, and the encoder cascade that keeps the file under iMessage's 10 MB limit at up to 50 fps.",
@@ -145,7 +147,7 @@ export default function ArticlePage() {
       <h1 className="text-4xl font-bold mb-3 text-slate-900 not-prose">
         Turn a video or screen recording into a looping GIF on iPhone (no watermark)
       </h1>
-      <p className="text-sm text-ink-soft mb-8 not-prose">Last updated 2026-11-25 · iOS 16+ · 3 min read</p>
+      <p className="text-sm text-ink-soft mb-8 not-prose"><time dateTime="2026-11-25">Last updated 2026-11-25</time> · iOS 16+ · 3 min read</p>
 
       <aside className="not-prose mb-12 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
         <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
@@ -389,15 +391,7 @@ export default function ArticlePage() {
         </a>
       </div>
 
-      <div className="mt-10 not-prose text-sm text-ink-soft">
-        <p>Related guides:</p>
-        <ul className="list-disc pl-5 space-y-1 mt-2">
-          <li><Link href="/blog/best-video-to-gif-apps-iphone-no-watermark" className="text-pouch-deep underline">Best video to GIF apps for iPhone (no watermark, 2026 comparison)</Link></li>
-          <li><Link href="/blog/make-gif-stickers-for-imessage" className="text-pouch-deep underline">How to make GIF stickers for iMessage from any video</Link></li>
-          <li><Link href="/blog/organize-imessage-sticker-library" className="text-pouch-deep underline">How to organize your iMessage sticker library</Link></li>
-          <li><Link href="/blog/imessage-stickers-without-auto-cutout" className="text-pouch-deep underline">Make iMessage stickers without auto-cutout</Link></li>
-        </ul>
-      </div>
+        <RelatedGuides href="/blog/trim-video-into-looping-gif-sticker" />
       </article>
     </div>
   );
