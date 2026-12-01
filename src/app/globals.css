@@ -164,7 +164,7 @@ h3 {
       position: sticky;
       left: 0;
       z-index: 1;
-      background: #fff;
+      background: var(--color-cream);
       box-shadow: 1px 0 0 var(--color-line);
     }
   }

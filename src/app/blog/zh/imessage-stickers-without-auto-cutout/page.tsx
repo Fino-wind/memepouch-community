@@ -475,27 +475,6 @@ export default function ArticlePage() {
           </a>
         </div>
 
-        <div className="border-t border-slate-200 pt-8 mt-12">
-          <h3 className="text-base font-semibold text-slate-900 mb-3">相关教学</h3>
-          <ul className="space-y-2 text-slate-700">
-            <li>
-              <Link href="/blog/zh/save-imessage-sticker-friend" className="text-blue-600 hover:underline">
-                朋友传的 iMessage 贴纸怎么存
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/why-apple-stickers-cannot-be-saved" className="text-blue-600 hover:underline">
-                为什么 iMessage 的「保存至贴纸」会卡住（技术版）
-              </Link>
-            </li>
-            <li>
-              <Link href="/blog/imessage-stickers-without-auto-cutout" hrefLang="en" className="text-blue-600 hover:underline">
-                English version
-              </Link>
-            </li>
-          </ul>
-        </div>
-
         <RelatedGuides href="/blog/zh/imessage-stickers-without-auto-cutout" />
       </article>
     </div>

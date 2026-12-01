@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../../site";
@@ -167,20 +166,6 @@ export default function ArticlePage() {
             下载 MemePouch →
           </a>
         </div>
-
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">相关教程</h2>
-        <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
-          <li>
-            <Link href="/blog/zh/save-imessage-sticker-friend" className="text-blue-600 underline">
-              朋友发的 iMessage 贴纸怎么保存?
-            </Link>
-          </li>
-          <li>
-            <Link href="/blog/zh/imessage-stickers-without-auto-cutout" className="text-blue-600 underline">
-              不自动去背的 iMessage 贴纸:保留整张原图
-            </Link>
-          </li>
-        </ul>
 
         <RelatedGuides href="/blog/zh/make-whatsapp-stickers-iphone" />
       </article>
