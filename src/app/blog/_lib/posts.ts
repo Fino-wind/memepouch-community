@@ -27,6 +27,27 @@ export const POSTS: Post[] = [
     badge: "Updated · 2026-11-22",
   },
   {
+    href: "/blog/save-gif-from-x-twitter-to-iphone",
+    title: "How to Save a GIF from X (Twitter) on iPhone (2026)",
+    description:
+      "X converts every GIF to a looping MP4 with no Save GIF button. Screen-record once, share to MemePouch for a 50 fps Smart Loop GIF in iMessage or Camera Roll — no downloader sites or bots.",
+    badge: "New · 2026-12-02",
+  },
+  {
+    href: "/blog/save-stickers-and-gifs-from-instagram-to-imessage",
+    title: "How to Save Instagram Stickers & GIFs on iPhone (2026)",
+    description:
+      "Save Instagram Reels comment stickers & DM GIFs to iMessage or Camera Roll in 10s — full frame with no Apple auto-cutout and 50 fps Smart Loop GIFs.",
+    badge: "New · 2026-12-02",
+  },
+  {
+    href: "/blog/save-gifs-from-youtube-comments-to-imessage",
+    title: "How to Save GIFs from YouTube Comments on iPhone (2026)",
+    description:
+      "Capture moving GIFs from YouTube comment threads or Shorts moments as 50 fps Smart Loop GIFs for iMessage and Camera Roll — no web converters or watermarks.",
+    badge: "New · 2026-12-02",
+  },
+  {
     href: "/blog/how-to-save-transparent-stickers-in-imessage",
     title: "Save Transparent iMessage Stickers (No White Box)",
     description:

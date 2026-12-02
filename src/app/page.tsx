@@ -40,11 +40,14 @@ const HOME_FAQ = [
   },
 ] as const;
 
-/** 首页「指南」区链到的 16 篇核心文章（偶数 2 列对齐，覆盖全部 SEO/GEO 现金牛、高转化截图指南、朋友贴纸拖放护城河与 v2.22 端侧 AI 搜图）。 */
+/** 首页「指南」区链到的 18 篇核心文章（偶数 2 列对齐，覆盖全部 SEO/GEO 现金牛、X/IG/YT 跨平台蓝海、高转化截图与朋友贴纸拖放护城河）。 */
 const HOME_GUIDES = [
   "/blog/search-imessage-stickers-and-gifs-offline",
   "/blog/save-tiktok-gifs-to-imessage",
   "/blog/save-stickers-to-camera-roll",
+  "/blog/save-gif-from-x-twitter-to-iphone",
+  "/blog/save-stickers-and-gifs-from-instagram-to-imessage",
+  "/blog/save-gifs-from-youtube-comments-to-imessage",
   "/blog/turn-screenshots-into-imessage-stickers",
   "/blog/save-sticker-someone-sent-imessage",
   "/blog/best-video-to-gif-apps-iphone-no-watermark",
@@ -56,7 +59,6 @@ const HOME_GUIDES = [
   "/blog/fix-stickers-missing-in-imessage-drawer-bug",
   "/blog/how-to-save-transparent-stickers-in-imessage",
   "/blog/make-whatsapp-stickers-iphone",
-  "/blog/live-photo-to-gif-sticker",
   "/blog/organize-imessage-sticker-library",
 ].map(postByHref);
 
