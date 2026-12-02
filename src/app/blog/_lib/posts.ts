@@ -48,6 +48,27 @@ export const POSTS: Post[] = [
     badge: "New · 2026-12-02",
   },
   {
+    href: "/blog/save-gifs-and-memes-from-reddit-to-iphone",
+    title: "How to Save a GIF from Reddit on iPhone (2026)",
+    description:
+      "Reddit hosts post GIFs as v.redd.it MP4s and has no Save button for comment GIFs. Save any Reddit GIF or meme cleanly to iMessage & Camera Roll — up to 50 fps, no watermark.",
+    badge: "New · 2026-12-02",
+  },
+  {
+    href: "/blog/save-discord-gifs-and-stickers-to-imessage",
+    title: "How to Save Discord GIFs & Stickers to iMessage (2026)",
+    description:
+      "Discord favorites and server stickers stay trapped inside Discord. Bring animated Discord GIFs, Nitro stickers & transparent emotes to iMessage with custom tags & offline search.",
+    badge: "New · 2026-12-02",
+  },
+  {
+    href: "/blog/save-gifs-from-pinterest-to-iphone",
+    title: "How to Save a GIF from Pinterest on iPhone (2026)",
+    description:
+      "Pinterest turns animated GIF Pins into frozen photos or video Pins. Save real 50 fps looping Pinterest GIFs to Camera Roll & iMessage on iPhone — no downloader sites.",
+    badge: "New · 2026-12-02",
+  },
+  {
     href: "/blog/how-to-save-transparent-stickers-in-imessage",
     title: "Save Transparent iMessage Stickers (No White Box)",
     description:
