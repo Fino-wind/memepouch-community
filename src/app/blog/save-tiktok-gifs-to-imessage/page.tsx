@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
-  title: "How to Save TikTok Stickers & GIFs to iMessage",
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/save-tiktok-gifs-to-imessage",
+  title: "How to Save TikTok Stickers & GIFs to iMessage (2026)",
   description:
     "Save any TikTok comment sticker, GIF, or clip to iMessage in 10 seconds: screenshot or screen-record watermark-free, share to MemePouch, trim up to 50 fps.",
-  alternates: { canonical: "/blog/save-tiktok-gifs-to-imessage" },
-};
+  publishedTime: "2026-07-09",
+  modifiedTime: "2026-11-25",
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {

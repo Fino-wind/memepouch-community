@@ -1,24 +1,26 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../../site";
 import RelatedGuides from "../../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/zh-Hant/imessage-stickers-without-auto-cutout",
   title: "不自動去背的 iMessage 貼圖怎麼做？保留整張原圖（2026 教學）",
   description:
-    "Apple 的「加入貼圖」會用 Vision 框架自動把背景摳掉，常常把迷因的字、手、反應圖都一起切掉。為什麼 iOS 一定要去背、為什麼沒有設定可關，以及保留整張原圖的 iMessage 貼圖做法——靠第三方貼圖包 App。",
-  alternates: {
-    canonical: "/blog/zh-Hant/imessage-stickers-without-auto-cutout",
-    languages: {
-      en: "/blog/imessage-stickers-without-auto-cutout",
-      "zh-Hans": "/blog/zh/imessage-stickers-without-auto-cutout",
-      "zh-Hant": "/blog/zh-Hant/imessage-stickers-without-auto-cutout",
-      "x-default": "/blog/imessage-stickers-without-auto-cutout",
-    },
+    "Apple「加入貼圖」會用 Vision 自動去背，常把迷因文字和邊框切掉。拆解為何系統無法關閉，以及用 MemePouch 保留整張原圖製作 iMessage 貼圖的方法。",
+  publishedTime: "2026-05-16",
+  modifiedTime: "2026-11-22",
+  locale: "zh_TW",
+  languages: {
+    en: "/blog/imessage-stickers-without-auto-cutout",
+    "zh-Hans": "/blog/zh/imessage-stickers-without-auto-cutout",
+    "zh-Hant": "/blog/zh-Hant/imessage-stickers-without-auto-cutout",
+    "x-default": "/blog/imessage-stickers-without-auto-cutout",
   },
-};
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {

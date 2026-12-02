@@ -1,43 +1,19 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-const PAGE_TITLE = "Why Can't I Save Third-Party iMessage Stickers? (Fix)";
-const PAGE_DESCRIPTION =
-  "Apple's native cutout stickers save fine, but third-party iMessage stickers hang on Save to Stickers (iOS 17–26 stickersd bug). Why + the 10s drag fix.";
-
-export const metadata: Metadata = {
-  title: { absolute: PAGE_TITLE },
-  description: PAGE_DESCRIPTION,
-  alternates: { canonical: "/blog/why-apple-stickers-cannot-be-saved" },
-  openGraph: {
-    type: "article",
-    url: siteUrl("/blog/why-apple-stickers-cannot-be-saved"),
-    siteName: "MemePouch",
-    locale: "en_US",
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    publishedTime: "2026-05-15",
-    modifiedTime: "2026-11-22",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "MemePouch keeps the whole meme intact — Apple's sticker tool cuts it apart",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: ["/twitter-image"],
-  },
-};
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/why-apple-stickers-cannot-be-saved",
+  title: "Why Can't I Save Third-Party iMessage Stickers? (Fix)",
+  description:
+    "Apple's native cutout stickers save fine, but third-party iMessage stickers hang on Save to Stickers (iOS 17–26 stickersd bug). Why + the 10s drag fix.",
+  publishedTime: "2026-05-15",
+  modifiedTime: "2026-11-22",
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {

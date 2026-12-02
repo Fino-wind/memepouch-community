@@ -62,11 +62,13 @@ BANNED = {
     r"no\s+cloud\s+sync": "2.15 起有 CloudKit，且 defaultICloudSyncEnabled = true",
     # "no servers" 单独放行：加了 "of ours" 限定就成立（iCloud 是用户自己的）
     r"no\s+servers?(?!\s+of\s+ours)": '要说请说 "no server of ours"——iCloud 是用户自己的',
+    r"works\s+only\s+in(?:side)?\s+iMessage": "现已免费支持 WhatsApp 贴纸包导出（3–30 张静态/动态 WebP），应写 iMessage-first with free WhatsApp export",
     # 中文站防过时断言
     r"没有\s*订阅|沒有\s*訂閱|无\s*订阅|無\s*訂閱": "2.15 起已同时支持订阅与买断，不要写无订阅",
     r"没有\s*分析追踪|沒有\s*分析追蹤": "PostHog 匿名使用分析在运行；只可写无第三方广告追踪",
     r"不能用在[^\n。]{0,20}WhatsApp": "现已免费支持 WhatsApp 贴纸包导出（3–30 张静态/动态 WebP）",
     r"(?:保存|儲存)\s*上限\s*5\s*[张張]": "2.18 起新用户免费额度已收紧为 3 次导入，不要写死 5 张",
+    r"全网唯一[^\n。]{0,20}解法|iOS\s*唯一开放": "事实闸门禁用无法证明的全称「唯一」，改写具体机制或「实测可用解法」",
 }
 
 
@@ -217,6 +219,31 @@ def check_languages(files) -> list[str]:
     return bad
 
 
+# ── 6. 子页 SEO/OG 元信息卫生（防首页 OG 泄露与 SERP 标题截断）──────────────
+def check_metadata_hygiene() -> list[str]:
+    bad = []
+    app_dir = SITE / "src/app"
+    for p in sorted(app_dir.rglob("page.tsx")):
+        if p == app_dir / "page.tsx":
+            continue
+        rel = p.relative_to(SITE)
+        text = strip_comments(p.read_text(encoding="utf-8"))
+        uses_helper = bool(re.search(r"build(?:Article|Page)Metadata\s*\(", text))
+        has_og_tw = ("openGraph:" in text and "twitter:" in text) or uses_helper
+        if not has_og_tw:
+            bad.append(f"{rel}  缺少独立 openGraph / twitter（请使用 buildArticleMetadata / buildPageMetadata）")
+        # 校验 title 长度（英文 ≤60 字符，中文视觉字符 ≤45）
+        m_title = re.search(r'\btitle:\s*"((?:[^"\\]|\\.)*)"', text)
+        if m_title:
+            raw_t = json.loads(f'"{m_title.group(1)}"')
+            has_cjk = bool(re.search(r"[\u4e00-\u9fff]", raw_t))
+            effective = raw_t if (uses_helper or "absolute:" in text) else f"{raw_t} · MemePouch"
+            limit = 45 if has_cjk else 60
+            if len(effective) > limit:
+                bad.append(f"{rel}  渲染 <title> 长 {len(effective)}（上限 {limit}）：{effective}")
+    return bad
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--self-test", action="store_true",
@@ -231,6 +258,7 @@ def main() -> int:
             ("中文过时断言（订阅）", "一次性解锁，没有订阅，无订阅无广告。"),
             ("中文过时断言（分析）", "不上传云端、没有分析追踪。"),
             ("中文过时断言（旧额度5张）", "可以免费试用（保存上限 5 张）。"),
+            ("英文过时断言（仅 iMessage）", "MemePouch keeps the whole image, works only in iMessage."),
             ("旧 fps 档位", "<li><strong>15 fps</strong>, max 300 px on the longest edge</li>"),
         ]
         failed = []
@@ -255,6 +283,7 @@ def main() -> int:
     dead, missing = check_links_and_images(files)
     problems.append(("死链", dead))
     problems.append(("缺图", missing))
+    problems.append(("SEO/OG 元信息", check_metadata_hygiene()))
 
     specs = app_specs()
     skipped = []
@@ -266,7 +295,7 @@ def main() -> int:
 
     total = sum(len(v) for _, v in problems)
     if total == 0:
-        checked = "排他断言 / 死链 / 缺图" + ("" if skipped else " / 规格数字 / 语种数")
+        checked = "排他断言 / 死链 / 缺图 / SEO-OG" + ("" if skipped else " / 规格数字 / 语种数")
         print(f"PASS  {checked} 全部对得上。")
         for s in skipped:
             print(f"      跳过：{s}")

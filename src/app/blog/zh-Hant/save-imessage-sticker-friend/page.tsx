@@ -1,24 +1,26 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../../site";
 import RelatedGuides from "../../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/zh-Hant/save-imessage-sticker-friend",
   title: "朋友傳的 iMessage 貼圖怎麼存？(2026 完整教學)",
   description:
-    "iMessage 收到一張超好笑的貼圖，想存下來自己用？長按貼圖點「儲存至貼圖」會卡住沒反應。這是為什麼，以及真正能用的「先點開抽屜，直接拖入」步驟——iOS 唯一開放給第三方貼圖 App 的儲存路徑。",
-  alternates: {
-    canonical: "/blog/zh-Hant/save-imessage-sticker-friend",
-    languages: {
-      en: "/blog/save-sticker-someone-sent-imessage",
-      "zh-Hans": "/blog/zh/save-imessage-sticker-friend",
-      "zh-Hant": "/blog/zh-Hant/save-imessage-sticker-friend",
-      "x-default": "/blog/save-sticker-someone-sent-imessage",
-    },
+    "iMessage 收到朋友傳來的第三方或動態貼圖，點「儲存至貼圖」會卡住？拆解 iOS 系統限制，教你先開抽屜再直接拖入的 10 秒儲存法，動圖畫質無損保留。",
+  publishedTime: "2026-05-15",
+  modifiedTime: "2026-11-25",
+  locale: "zh_TW",
+  languages: {
+    en: "/blog/save-sticker-someone-sent-imessage",
+    "zh-Hans": "/blog/zh/save-imessage-sticker-friend",
+    "zh-Hant": "/blog/zh-Hant/save-imessage-sticker-friend",
+    "x-default": "/blog/save-sticker-someone-sent-imessage",
   },
-};
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {

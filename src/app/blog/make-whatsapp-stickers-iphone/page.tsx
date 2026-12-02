@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/make-whatsapp-stickers-iphone",
   title: "Make WhatsApp Stickers on iPhone (Static & GIF)",
   description:
     "Turn photos, memes, and GIFs into WhatsApp sticker packs on iPhone — free export, full frame, no watermarks, works in iMessage too. iOS 16–26.",
-  alternates: {
-    canonical: "/blog/make-whatsapp-stickers-iphone",
-    languages: {
-      en: "/blog/make-whatsapp-stickers-iphone",
-      "zh-Hans": "/blog/zh/make-whatsapp-stickers-iphone",
-      "zh-Hant": "/blog/zh-Hant/make-whatsapp-stickers-iphone",
-      "x-default": "/blog/make-whatsapp-stickers-iphone",
-    },
+  publishedTime: "2026-07-11",
+  modifiedTime: "2026-11-22",
+  languages: {
+    en: "/blog/make-whatsapp-stickers-iphone",
+    "zh-Hans": "/blog/zh/make-whatsapp-stickers-iphone",
+    "zh-Hant": "/blog/zh-Hant/make-whatsapp-stickers-iphone",
+    "x-default": "/blog/make-whatsapp-stickers-iphone",
   },
-};
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {

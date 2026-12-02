@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/imessage-stickers-without-auto-cutout",
   title: "iMessage Stickers Without Auto-Cutout (Fix Cutoff)",
   description:
     "Why does Apple's Add Sticker cause sticker cutoff? Stop iOS from cutting off text and create uncropped iMessage stickers with MemePouch.",
-  alternates: {
-    canonical: "/blog/imessage-stickers-without-auto-cutout",
-    languages: {
-      en: "/blog/imessage-stickers-without-auto-cutout",
-      "zh-Hans": "/blog/zh/imessage-stickers-without-auto-cutout",
-      "zh-Hant": "/blog/zh-Hant/imessage-stickers-without-auto-cutout",
-      "x-default": "/blog/imessage-stickers-without-auto-cutout",
-    },
+  publishedTime: "2026-05-16",
+  modifiedTime: "2026-11-22",
+  languages: {
+    en: "/blog/imessage-stickers-without-auto-cutout",
+    "zh-Hans": "/blog/zh/imessage-stickers-without-auto-cutout",
+    "zh-Hant": "/blog/zh-Hant/imessage-stickers-without-auto-cutout",
+    "x-default": "/blog/imessage-stickers-without-auto-cutout",
   },
-};
+});
 
 export default function ArticlePage() {
   const SCHEMA_GRAPH = {

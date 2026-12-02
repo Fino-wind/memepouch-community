@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/how-to-save-transparent-stickers-in-imessage",
   title: "Save Transparent iMessage Stickers (No White Box)",
   description:
     "Keep transparent PNG stickers clean in iMessage without Apple's white background box or ragged cutouts. Preserves 32-bit RGBA alpha on iOS 16–26.",
-  alternates: { canonical: "/blog/how-to-save-transparent-stickers-in-imessage" },
-};
+  publishedTime: "2026-11-03",
+  modifiedTime: "2026-11-22",
+});
 
 export default function TransparentStickersPage() {
   const ARTICLE_LD = {

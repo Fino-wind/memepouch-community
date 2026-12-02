@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/make-gif-stickers-for-imessage",
   title: "Make GIF Stickers for iMessage (Video & Live Photo)",
   description:
     "Turn any Live Photo or short video into a looping iMessage GIF sticker — up to 10s, 50 fps, zero watermarks. Free to try on iPhone (iOS 16–26).",
-  alternates: { canonical: "/blog/make-gif-stickers-for-imessage" },
-};
+  publishedTime: "2026-05-14",
+  modifiedTime: "2026-11-22",
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {

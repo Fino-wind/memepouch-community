@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, SITE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/best-video-to-gif-apps-iphone-no-watermark",
   title: "Best Video to GIF Apps for iPhone (No Watermark)",
   description:
     "2026 comparison of no-watermark iPhone video-to-GIF apps: MemePouch (50 fps + Smart Loop), GIFit, Apple Shortcuts, ImgPlay Pro, and web tools.",
-  alternates: {
-    canonical: "/blog/best-video-to-gif-apps-iphone-no-watermark",
-  },
-};
+  publishedTime: "2026-11-19",
+  modifiedTime: "2026-11-25",
+});
 
 export default function BestVideoToGifAppsPage() {
   const SCHEMA_GRAPH = {

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "../_lib/metadata";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
+export const metadata: Metadata = buildPageMetadata({
+  path: "/privacy",
+  title: "Privacy Policy · MemePouch",
   description:
     "MemePouch Privacy Policy. Stickers, tags, and on-device AI search stay local on your iPhone (and your own iCloud if enabled) with zero server uploads.",
-  alternates: { canonical: "/privacy" },
-};
+});
 
 export default function PrivacyPolicy() {
   return (

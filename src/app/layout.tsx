@@ -22,11 +22,11 @@ const instrument = Instrument_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "MemePouch — Video to GIF & iMessage Stickers Without Auto-Cutout",
+    default: "MemePouch: Video to GIF & iMessage Stickers (No Cutout)",
     template: "%s · MemePouch",
   },
   description:
-    "Your private meme & sticker vault for iPhone (iOS 16+): search 100+ stickers & GIFs in your own words 100% offline, turn videos into 50fps looping GIFs with no watermark, keep full-frame memes without auto-cutout, and save third-party stickers friends send you.",
+    "Private iPhone meme & sticker vault: 50fps video-to-GIF (no watermark), full-frame iMessage stickers without auto-cutout, drag-save, & offline AI search.",
   applicationName: "MemePouch",
   keywords: [
     "iMessage stickers without auto-cutout",
@@ -51,16 +51,16 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "MemePouch",
-    title: "MemePouch — Video to GIF & iMessage Stickers Without Auto-Cutout",
+    title: "MemePouch: Video to GIF & iMessage Stickers (No Cutout)",
     description:
-      "Private meme & sticker vault for iPhone: offline AI search for memes and GIFs, 50fps looping GIFs with no watermark, full-frame stickers without auto-cutout, and saving friends' iMessage stickers.",
+      "Private iPhone meme & sticker vault: 50fps video-to-GIF (no watermark), full-frame iMessage stickers without auto-cutout, drag-save, & offline AI search.",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "MemePouch — Video to GIF & iMessage Stickers Without Auto-Cutout",
+    title: "MemePouch: Video to GIF & iMessage Stickers (No Cutout)",
     description:
-      "Private meme vault for iPhone: search stickers & GIFs offline in your own words, make 50fps looping GIFs with no watermark, keep full meme frames intact, and save friends' iMessage stickers.",
+      "Private iPhone meme & sticker vault: 50fps video-to-GIF (no watermark), full-frame iMessage stickers without auto-cutout, drag-save, & offline AI search.",
   },
   category: "utilities",
   appleWebApp: {

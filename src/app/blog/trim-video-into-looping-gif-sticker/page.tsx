@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/trim-video-into-looping-gif-sticker",
   title: "Turn a Video into a Looping GIF on iPhone (50 fps)",
   description:
     "Turn any video or screen recording into a smooth 50 fps looping GIF on iPhone — dHash Smart Loop matching, 10 MB iMessage sizing, zero watermarks.",
-  alternates: { canonical: "/blog/trim-video-into-looping-gif-sticker" },
-};
+  publishedTime: "2026-05-20",
+  modifiedTime: "2026-11-25",
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {

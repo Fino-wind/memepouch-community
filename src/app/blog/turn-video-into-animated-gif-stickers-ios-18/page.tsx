@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/turn-video-into-animated-gif-stickers-ios-18",
   title: "Turn a Video into a Moving Sticker on iPhone (iOS 26)",
   description:
     "Turn any MP4, TikTok clip, or screen recording into a 50fps looping iMessage GIF sticker on iPhone (iOS 18 & 26). Bypass Live Photo limits — no watermark.",
-  alternates: { canonical: "/blog/turn-video-into-animated-gif-stickers-ios-18" },
-};
+  publishedTime: "2026-11-03",
+  modifiedTime: "2026-11-22",
+});
 
 export default function VideoToGifStickerPage() {
   const ARTICLE_LD = {

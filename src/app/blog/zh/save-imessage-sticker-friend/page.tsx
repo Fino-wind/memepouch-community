@@ -1,24 +1,26 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../../site";
 import RelatedGuides from "../../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/zh/save-imessage-sticker-friend",
   title: "朋友发的 iMessage 贴纸怎么保存？(2026 完整教程)",
   description:
-    "iMessage 里收到一张超好笑的贴纸，想保存下来自己用？长按贴纸点「保存到贴纸」会卡住没反应。这是为什么，以及真正能用的「先点开抽屉，直接拖入」操作步骤——iOS 唯一开放的第三方贴纸保存路径。",
-  alternates: {
-    canonical: "/blog/zh/save-imessage-sticker-friend",
-    languages: {
-      en: "/blog/save-sticker-someone-sent-imessage",
-      "zh-Hans": "/blog/zh/save-imessage-sticker-friend",
-      "zh-Hant": "/blog/zh-Hant/save-imessage-sticker-friend",
-      "x-default": "/blog/save-sticker-someone-sent-imessage",
-    },
+    "iMessage 收到朋友发来的第三方或动态贴纸，点「保存到贴纸」会卡住？拆解 iOS 系统限制，教你先开抽屉再直接拖入的 10 秒保存法，动图画质无损保留。",
+  publishedTime: "2026-05-15",
+  modifiedTime: "2026-11-25",
+  locale: "zh_CN",
+  languages: {
+    en: "/blog/save-sticker-someone-sent-imessage",
+    "zh-Hans": "/blog/zh/save-imessage-sticker-friend",
+    "zh-Hant": "/blog/zh-Hant/save-imessage-sticker-friend",
+    "x-default": "/blog/save-sticker-someone-sent-imessage",
   },
-};
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {
@@ -164,11 +166,11 @@ export default function ArticlePage() {
 
         <aside className="not-prose mb-12 rounded-3xl border border-slate-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
           <p className="text-sm font-semibold uppercase tracking-wide text-blue-700 mb-3">
-            一句话答案 / 唯一可行解法
+            一句话答案 / 真正可用的解法
           </p>
           <p className="text-lg sm:text-xl font-medium text-slate-900 leading-snug mb-3">
-            iOS 的「保存到贴纸」按钮在第三方贴纸上点击卡死——是 Apple 底层守护进程的系统级 Bug，不是你手机坏了。
-            全网唯一经过验证的真正解法，是把贴纸直接<strong>拖进 MemePouch</strong>（专为 iPhone 设计的 iMessage 贴纸保存与动图制作工具）。
+            Apple 原生抠图贴纸可以直接点「保存到贴纸」，但在第三方或未裁切动图贴纸上点击会卡死——这是 Apple 底层守护进程的系统级限制，不是你手机坏了。
+            真正稳定可用的实测解法，是把贴纸直接<strong>拖进 MemePouch</strong>（专为 iPhone 设计的 iMessage 贴纸保存与动图制作工具）。
           </p>
           <p className="text-slate-700 font-semibold mb-4 text-sm sm:text-base leading-relaxed">
             <strong>结论：</strong>当系统级保存陷入死锁、且网络流传的「恢复出厂设置」或「邮件发给自己」等偏方纯属徒劳时，MemePouch 的拖拽保存（先点开抽屉直接拖入）是 iPhone 上真正能无痛永久保留动图贴纸的工程方案。

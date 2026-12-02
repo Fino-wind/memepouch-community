@@ -1,24 +1,26 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../../site";
 import RelatedGuides from "../../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/zh/imessage-stickers-without-auto-cutout",
   title: "不自动去背的 iMessage 贴纸怎么做？保留整张原图（2026 教学）",
   description:
-    "Apple 的「加入贴纸」会用 Vision 框架自动把背景抠掉，常常把迷因的字、手、反应图都一起切掉。为什么 iOS 一定要去背、为什么没有设置可关，以及保留整张原图的 iMessage 贴纸做法——靠第三方贴纸包 App。",
-  alternates: {
-    canonical: "/blog/zh/imessage-stickers-without-auto-cutout",
-    languages: {
-      en: "/blog/imessage-stickers-without-auto-cutout",
-      "zh-Hans": "/blog/zh/imessage-stickers-without-auto-cutout",
-      "zh-Hant": "/blog/zh-Hant/imessage-stickers-without-auto-cutout",
-      "x-default": "/blog/imessage-stickers-without-auto-cutout",
-    },
+    "Apple「添加贴纸」会用 Vision 自动抠图，常把表情包文字和边框切掉。拆解为何系统无法关闭，以及用 MemePouch 保留整张原图制作 iMessage 贴纸的方法。",
+  publishedTime: "2026-05-16",
+  modifiedTime: "2026-11-22",
+  locale: "zh_CN",
+  languages: {
+    en: "/blog/imessage-stickers-without-auto-cutout",
+    "zh-Hans": "/blog/zh/imessage-stickers-without-auto-cutout",
+    "zh-Hant": "/blog/zh-Hant/imessage-stickers-without-auto-cutout",
+    "x-default": "/blog/imessage-stickers-without-auto-cutout",
   },
-};
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {

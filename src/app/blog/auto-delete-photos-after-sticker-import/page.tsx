@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/auto-delete-photos-after-sticker-import",
   title: "Auto-Delete Original Photos After Sticker Import",
   description:
     "MemePouch's optional Auto-delete moves imported source memes to Photos' Recently Deleted (30-day undo) so your camera roll stays clutter-free.",
-  alternates: { canonical: "/blog/auto-delete-photos-after-sticker-import" },
-};
+  publishedTime: "2026-05-20",
+  modifiedTime: "2026-11-22",
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {

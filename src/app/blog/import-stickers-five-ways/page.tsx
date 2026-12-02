@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/import-stickers-five-ways",
   title: "5 Ways to Import iMessage Stickers on iPhone",
   description:
     "Import photos, GIFs, and videos into MemePouch 5 ways: Photos multi-select (up to 30), clipboard paste, Share Sheet, main-app drag, or iMessage chat drag.",
-  alternates: { canonical: "/blog/import-stickers-five-ways" },
-};
+  publishedTime: "2026-05-20",
+  modifiedTime: "2026-11-22",
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {

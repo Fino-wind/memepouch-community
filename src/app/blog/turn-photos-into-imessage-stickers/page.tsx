@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/turn-photos-into-imessage-stickers",
   title: "Turn Photos into iMessage Stickers (2026 Guide)",
   description:
     "Make custom iMessage stickers from photos, GIFs, Live Photos, and videos on iPhone — full frame without cutout, plus save friends' stickers.",
-  alternates: { canonical: "/blog/turn-photos-into-imessage-stickers" },
-};
+  publishedTime: "2026-05-06",
+  modifiedTime: "2026-11-22",
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {

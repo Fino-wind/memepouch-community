@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/live-photo-to-gif-sticker",
   title: "Live Photo to Looping GIF Sticker on iPhone",
   description:
     "Convert any Live Photo (even iCloud-only) into a full-frame looping iMessage GIF sticker in one tap — Smart Loop, up to 50 fps, zero Apple auto-cutout.",
-  alternates: { canonical: "/blog/live-photo-to-gif-sticker" },
-};
+  publishedTime: "2026-05-20",
+  modifiedTime: "2026-11-22",
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {

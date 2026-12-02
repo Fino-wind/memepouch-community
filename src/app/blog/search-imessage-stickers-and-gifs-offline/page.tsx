@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
-  title: "Search iMessage Stickers & GIFs Offline by Mood or Text (2026)",
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/search-imessage-stickers-and-gifs-offline",
+  title: "Search iMessage Stickers & GIFs Offline by Mood (2026)",
   description:
-    "Saved 100+ memes and can't find the right sticker mid-chat? Search iMessage stickers & animated GIFs in your own words 100% offline with MemePouch v2.22.",
-  alternates: { canonical: "/blog/search-imessage-stickers-and-gifs-offline" },
-};
+    "Saved 100+ memes and can't find the right sticker mid-chat? Search iMessage stickers & animated GIFs in your own words 100% offline with MemePouch.",
+  publishedTime: "2026-11-25",
+  modifiedTime: "2026-11-25",
+});
 
 export default function SearchStickersOfflinePage() {
   const SCHEMA_GRAPH = {

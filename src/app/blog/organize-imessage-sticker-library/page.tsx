@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
-  title: "Organize Your iMessage Sticker Library (AI Search, Tags & Pin)",
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/organize-imessage-sticker-library",
+  title: "Organize iMessage Stickers: AI Search, Tags & Pin (2026)",
   description:
     "Find 100+ iMessage stickers fast: 100% offline AI search, custom & batch tags, usage sorting, 30 categories, pin to top, SHA-256 dedup.",
-  alternates: { canonical: "/blog/organize-imessage-sticker-library" },
-};
+  publishedTime: "2026-05-20",
+  modifiedTime: "2026-11-25",
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {

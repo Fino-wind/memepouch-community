@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "../_lib/metadata";
 import Link from "next/link";
 import { siteUrl } from "../site";
 import { POSTS } from "./_lib/posts";
 
-export const metadata: Metadata = {
-  title: "Blog & Guides — iMessage Stickers & GIFs",
+export const metadata: Metadata = buildPageMetadata({
+  path: "/blog",
+  title: "MemePouch Guides: iMessage Stickers & Video to GIF",
   description:
     "Step-by-step iPhone guides on saving TikTok and iMessage stickers, making 50fps looping GIFs without watermarks, fixing sticker cutoff, and WhatsApp packs.",
-  alternates: { canonical: "/blog" },
-};
+});
 
 /**
  * 列表页的结构化数据。之前 /blog 是唯一没有 JSON-LD 可索引页 —— 26 篇文章的

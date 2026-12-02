@@ -40,11 +40,13 @@ const HOME_FAQ = [
   },
 ] as const;
 
-/** 首页「指南」区链到的 14 篇核心文章（消灭孤岛页 + 覆盖全部 SEO/GEO 现金牛、v2.22 端侧 AI 搜图与核心考题）。 */
+/** 首页「指南」区链到的 16 篇核心文章（偶数 2 列对齐，覆盖全部 SEO/GEO 现金牛、高转化截图指南、朋友贴纸拖放护城河与 v2.22 端侧 AI 搜图）。 */
 const HOME_GUIDES = [
   "/blog/search-imessage-stickers-and-gifs-offline",
   "/blog/save-tiktok-gifs-to-imessage",
   "/blog/save-stickers-to-camera-roll",
+  "/blog/turn-screenshots-into-imessage-stickers",
+  "/blog/save-sticker-someone-sent-imessage",
   "/blog/best-video-to-gif-apps-iphone-no-watermark",
   "/blog/trim-video-into-looping-gif-sticker",
   "/blog/why-apple-stickers-cannot-be-saved",

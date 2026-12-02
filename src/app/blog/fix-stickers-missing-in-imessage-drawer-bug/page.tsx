@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/fix-stickers-missing-in-imessage-drawer-bug",
   title: "Fix Missing or Blank iMessage Stickers (iOS 18 & 26)",
   description:
     "All iMessage stickers gone or showing a blank gray tray on iOS 18 & 26? Fix com.apple.stickers CloudKit lockups in 3 steps and back up your memes.",
-  alternates: { canonical: "/blog/fix-stickers-missing-in-imessage-drawer-bug" },
-};
+  publishedTime: "2026-11-03",
+  modifiedTime: "2026-11-22",
+});
 
 export default function FixStickersMissingPage() {
   const ARTICLE_LD = {

@@ -1,43 +1,19 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-const PAGE_TITLE = "How to Save TikTok Stickers to Camera Roll (GIFs, 2026)";
-const PAGE_DESCRIPTION =
-  "No Save button on TikTok? Save comment stickers as crisp photos or real looping GIFs in your iPhone Camera Roll in 10s — full frame, no watermark.";
-
-export const metadata: Metadata = {
-  title: { absolute: PAGE_TITLE },
-  description: PAGE_DESCRIPTION,
-  alternates: { canonical: "/blog/save-stickers-to-camera-roll" },
-  openGraph: {
-    type: "article",
-    url: siteUrl("/blog/save-stickers-to-camera-roll"),
-    siteName: "MemePouch",
-    locale: "en_US",
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    publishedTime: "2026-06-10",
-    modifiedTime: "2026-11-25",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "MemePouch keeps the whole meme intact — Apple's sticker tool cuts it apart",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: ["/twitter-image"],
-  },
-};
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/save-stickers-to-camera-roll",
+  title: "How to Save TikTok Stickers to Camera Roll (GIFs, 2026)",
+  description:
+    "No Save button on TikTok? Save comment stickers as crisp photos or real looping GIFs in your iPhone Camera Roll in 10s — full frame, no watermark.",
+  publishedTime: "2026-06-10",
+  modifiedTime: "2026-11-25",
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {

@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/best-imessage-sticker-apps-compared",
   title: "Best iMessage Sticker Apps (2026 Honest Comparison)",
   description:
     "Compare Apple's built-in cutout, Sticker.ly, Sticker Maker Studio, and MemePouch — whole-frame memes, saving friends' stickers, 50fps GIFs, and pricing.",
-  alternates: { canonical: "/blog/best-imessage-sticker-apps-compared" },
-};
+  publishedTime: "2026-05-15",
+  modifiedTime: "2026-11-25",
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {
@@ -38,7 +41,7 @@ export default function ArticlePage() {
         name: "What's the difference between Apple's built-in sticker maker and a third-party app?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Apple's built-in tool (long-press a photo to lift the subject) is free, auto-removes the background using on-device AI, and lives in the iOS Stickers drawer. It's great for clean subject photos but often clips away meme captions, half of multi-subject reactions, or context that makes the joke land. Third-party apps either replicate this (cross-platform Sticker.ly / similar) or take a different approach (MemePouch keeps the whole image without auto-cutout, and works only inside iMessage).",
+          text: "Apple's built-in tool (long-press a photo to lift the subject) is free, auto-removes the background using on-device AI, and lives in the iOS Stickers drawer. It's great for clean subject photos but often clips away meme captions, half of multi-subject reactions, or context that makes the joke land. Third-party apps either replicate this (cross-platform Sticker.ly / similar) or take a different approach (MemePouch keeps the whole image without auto-cutout, is iMessage-first, and includes free WhatsApp sticker pack export).",
         },
       },
       {
@@ -364,7 +367,8 @@ export default function ArticlePage() {
               Apple&apos;s tool is free, fast, and auto-cuts the subject — great for selfies and
               pets, bad for memes with text or context. Third-party apps either replicate this
               with subscription (Category 2) or take a different approach (MemePouch keeps the
-              whole image, works only in iMessage, one-time price).
+              whole image, is iMessage-first with free WhatsApp export, and offers a one-time
+              unlock or subscription).
             </p>
           </div>
           <div>
@@ -389,8 +393,9 @@ export default function ArticlePage() {
           <div>
             <h3 className="text-lg font-semibold text-slate-900 mb-2">Any free sticker apps?</h3>
             <p className="text-slate-700 leading-relaxed">
-              Apple Photos is free. MemePouch is free to try, one-time unlock
-              for unlimited. Among Category 2: Sticker Maker Studio is free; Sticker.ly is
+              Apple Photos is free. MemePouch is free to try, with a one-time unlock for
+              unlimited or a monthly/yearly subscription — all three unlock the same app. Among
+              Category 2: Sticker Maker Studio is free; Sticker.ly is
               subscription-billed for its premium features (after a
               card-on-file trial).
             </p>
@@ -411,7 +416,8 @@ export default function ArticlePage() {
             Try MemePouch
           </h3>
           <p className="text-slate-700 mb-4">
-            iMessage-native, whole-image stickers, saves friends&apos; stickers, one-time unlock.
+            iMessage-first, whole-image stickers, saves friends&apos; stickers, free WhatsApp
+            export, one-time unlock or subscription.
           </p>
           <a
             href={APP_STORE_URL}

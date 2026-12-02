@@ -1,0 +1,102 @@
+import type { Metadata } from "next";
+import { siteUrl } from "../site";
+
+export type PageLocale = "en_US" | "zh_CN" | "zh_TW";
+
+const DEFAULT_OG_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "MemePouch keeps the whole meme intact — Apple's sticker tool cuts it apart",
+} as const;
+
+type CommonMetadataOptions = {
+  path: string;
+  title: string;
+  description: string;
+  locale?: PageLocale;
+  languages?: Record<string, string>;
+};
+
+export type ArticleMetadataOptions = CommonMetadataOptions & {
+  publishedTime: string;
+  modifiedTime: string;
+};
+
+/**
+ * Single source of truth for non-article subpages (/blog, /compare, /faq, /privacy, /support).
+ * Emits an absolute <title> (preventing silent 12-char ` · MemePouch` SERP truncation) plus
+ * page-specific OpenGraph and Twitter metadata so link previews never leak the homepage copy.
+ */
+export function buildPageMetadata({
+  path,
+  title,
+  description,
+  locale = "en_US",
+  languages,
+}: CommonMetadataOptions): Metadata {
+  return {
+    title: { absolute: title },
+    description,
+    alternates: {
+      canonical: path,
+      ...(languages ? { languages } : {}),
+    },
+    openGraph: {
+      type: "website",
+      url: siteUrl(path),
+      siteName: "MemePouch",
+      locale,
+      title,
+      description,
+      images: [{ ...DEFAULT_OG_IMAGE }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/twitter-image"],
+    },
+  };
+}
+
+/**
+ * Single source of truth for blog guide pages.
+ * Keeps SERP title/description, canonical + hreflang, OpenGraph article timestamps, and Twitter
+ * cards aligned in one place.
+ */
+export function buildArticleMetadata({
+  path,
+  title,
+  description,
+  publishedTime,
+  modifiedTime,
+  locale = "en_US",
+  languages,
+}: ArticleMetadataOptions): Metadata {
+  return {
+    title: { absolute: title },
+    description,
+    alternates: {
+      canonical: path,
+      ...(languages ? { languages } : {}),
+    },
+    openGraph: {
+      type: "article",
+      url: siteUrl(path),
+      siteName: "MemePouch",
+      locale,
+      title,
+      description,
+      publishedTime,
+      modifiedTime,
+      images: [{ ...DEFAULT_OG_IMAGE }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/twitter-image"],
+    },
+  };
+}

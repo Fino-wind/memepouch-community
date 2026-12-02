@@ -1,51 +1,25 @@
 import type { Metadata } from "next";
+import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import RelatedGuides from "../../_components/RelatedGuides";
 
-const PAGE_TITLE = "Save Third-Party iMessage Stickers & GIFs (No Cutout)";
-const PAGE_DESCRIPTION =
-  "Apple's Save to Stickers only keeps native cutouts. Save third-party iMessage stickers & animated GIFs someone sent — full frame, no auto-cutout.";
-
-export const metadata: Metadata = {
-  title: { absolute: PAGE_TITLE },
-  description: PAGE_DESCRIPTION,
-  alternates: {
-    canonical: "/blog/save-sticker-someone-sent-imessage",
-    languages: {
-      en: "/blog/save-sticker-someone-sent-imessage",
-      "zh-Hans": "/blog/zh/save-imessage-sticker-friend",
-      "zh-Hant": "/blog/zh-Hant/save-imessage-sticker-friend",
-      "x-default": "/blog/save-sticker-someone-sent-imessage",
-    },
+export const metadata: Metadata = buildArticleMetadata({
+  path: "/blog/save-sticker-someone-sent-imessage",
+  title: "Save Third-Party iMessage Stickers & GIFs (No Cutout)",
+  description:
+    "Apple's Save to Stickers only keeps native cutouts. Save third-party iMessage stickers & animated GIFs someone sent — full frame, no auto-cutout.",
+  publishedTime: "2026-05-07",
+  modifiedTime: "2026-11-25",
+  languages: {
+    en: "/blog/save-sticker-someone-sent-imessage",
+    "zh-Hans": "/blog/zh/save-imessage-sticker-friend",
+    "zh-Hant": "/blog/zh-Hant/save-imessage-sticker-friend",
+    "x-default": "/blog/save-sticker-someone-sent-imessage",
   },
-  openGraph: {
-    type: "article",
-    url: siteUrl("/blog/save-sticker-someone-sent-imessage"),
-    siteName: "MemePouch",
-    locale: "en_US",
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    publishedTime: "2026-05-07",
-    modifiedTime: "2026-11-25",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "MemePouch keeps the whole meme intact — Apple's sticker tool cuts it apart",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: ["/twitter-image"],
-  },
-};
+});
 
 export default function ArticlePage() {
   const ARTICLE_LD = {

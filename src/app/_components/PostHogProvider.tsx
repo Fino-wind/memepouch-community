@@ -88,7 +88,18 @@ export default function PostHogProvider() {
     }
 
     // ── 2. 来源归因改写 App Store 链接与注入 Super Property ──
+    const readStoredCt = (): string | null => {
+      try {
+        return sessionStorage.getItem(CT_SESSION_KEY);
+      } catch {
+        return null;
+      }
+    };
+
+    let storedCt: string | null = readStoredCt();
+
     const applyCt = (ct: string) => {
+      storedCt = ct;
       try {
         sessionStorage.setItem(CT_SESSION_KEY, ct);
       } catch {
@@ -104,13 +115,6 @@ export default function PostHogProvider() {
       };
       all();
     };
-
-    let storedCt: string | null = null;
-    try {
-      storedCt = sessionStorage.getItem(CT_SESSION_KEY);
-    } catch {
-      // safe
-    }
 
     const q = new URLSearchParams(window.location.search);
     const src = (q.get("utm_source") || "").toLowerCase();
@@ -164,11 +168,12 @@ export default function PostHogProvider() {
 
       // 1. App Store 下载点击拦截
       if (anchor.href.includes("apps.apple.com")) {
-        const ct = storedCt || (ai.isAi ? "ai" : "direct");
+        const ct = storedCt || readStoredCt() || (ai.isAi ? "ai" : "direct");
         tagAnchor(anchor, ct);
         const location = inferButtonLocation(anchor);
         trackAppStoreClick({
           location,
+          ct,
           target_url: anchor.href,
         });
         return;
@@ -232,20 +237,22 @@ export default function PostHogProvider() {
     };
   }, []);
 
-  // 2. 客户端路由切换时准确捕获 $pageview（SPA 软路由支持）
+  // 2. SPA 路由切换时同步新页面上的 App Store 归因链接（$pageview 由 analytics.ts capture_pageview: "history_change" 单点自动上报，避免双计）
   useEffect(() => {
     if (!initialPathRef.current) {
       initialPathRef.current = pathname;
       return;
     }
 
-    if (isProductionHost()) {
-      posthog.capture("$pageview", {
-        $current_url: window.location.href,
-        pathname,
-      });
-    } else {
-      console.debug("[PostHog SPA Pageview]", pathname);
+    try {
+      const ct = sessionStorage.getItem(CT_SESSION_KEY);
+      if (ct) {
+        document
+          .querySelectorAll<HTMLAnchorElement>('a[href*="apps.apple.com"]')
+          .forEach((a) => tagAnchor(a, ct));
+      }
+    } catch {
+      // safe
     }
   }, [pathname]);
 
