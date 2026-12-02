@@ -117,9 +117,9 @@ export const POSTS: Post[] = [
   },
   {
     href: "/blog/save-stickers-to-camera-roll",
-    title: "How to Save TikTok Stickers to Camera Roll (Static & GIF)",
+    title: "How to Save TikTok Stickers to Camera Roll (GIFs, 2026)",
     description:
-      "TikTok has no Save button for stickers. Save static stickers or turn moving TikTok stickers into real Camera Roll GIFs (and iMessage) in 10s — no watermark.",
+      "No Save button on TikTok? Save comment stickers as crisp photos or real looping GIFs in your iPhone Camera Roll in 10s — full frame, no watermark.",
     badge: "Updated · 2026-11-22",
   },
   {
@@ -166,9 +166,9 @@ export const POSTS: Post[] = [
   },
   {
     href: "/blog/save-sticker-someone-sent-imessage",
-    title: "Save a Friend's iMessage Sticker (Even When Save Hangs)",
+    title: "Save Third-Party iMessage Stickers & GIFs (No Cutout)",
     description:
-      "iOS shows a Save to Stickers button on third-party iMessage stickers, but tapping it hangs. Here is the one supported gesture for keeping a sticker your friend sent you, animation and all, plus why every common workaround fails.",
+      "Apple's Save to Stickers only keeps native cutouts. Save third-party iMessage stickers & animated GIFs someone sent — full frame, no auto-cutout.",
     badge: "Updated · 2026-11-22",
   },
   {
@@ -180,9 +180,9 @@ export const POSTS: Post[] = [
   },
   {
     href: "/blog/why-apple-stickers-cannot-be-saved",
-    title: "Why Save to Stickers Hangs in iMessage (2026 Fix)",
+    title: "Why Can't I Save Third-Party iMessage Stickers? (Fix)",
     description:
-      "iOS shows a Save to Stickers button on third-party iMessage stickers but tapping it stalls. What's actually happening inside iOS (StickersUltraExtension, stickersd), why Apple can't easily fix it, and the drag-import workaround that bypasses the broken system flow.",
+      "Apple's native cutout stickers save fine, but third-party iMessage stickers hang on Save to Stickers (iOS 17–26 stickersd bug). Why + the 10s drag fix.",
     badge: "Updated · 2026-11-22",
   },
   {
