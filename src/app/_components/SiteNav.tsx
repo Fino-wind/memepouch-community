@@ -7,6 +7,7 @@ import { APP_STORE_URL } from "../site";
 import { trackNavClick } from "../../lib/analytics";
 
 const LINKS = [
+  { href: "/tools/imessage-sticker-checker", label: "GIF Checker" },
   { href: "/faq", label: "FAQ" },
   { href: "/compare", label: "Compare" },
   { href: "/blog", label: "Blog" },

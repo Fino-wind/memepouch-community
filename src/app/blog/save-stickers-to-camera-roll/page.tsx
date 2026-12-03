@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildArticleMetadata } from "../../_lib/metadata";
+import { cashCowLanguages } from "../_lib/i18n/hreflang";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
@@ -12,7 +13,8 @@ export const metadata: Metadata = buildArticleMetadata({
   description:
     "No Save button on TikTok? Save comment stickers as crisp photos or real looping GIFs in your iPhone Camera Roll in 10s — full frame, no watermark.",
   publishedTime: "2026-06-10",
-  modifiedTime: "2026-11-25",
+  modifiedTime: "2026-12-03",
+  languages: cashCowLanguages("save-stickers-to-camera-roll"),
 });
 
 export default function ArticlePage() {
@@ -24,7 +26,7 @@ export default function ArticlePage() {
     description:
       "How to save static and animated TikTok, Instagram, and iMessage stickers to your iPhone Camera Roll as clean images or real looping GIFs — or keep them straight in your iMessage keyboard without cluttering Photos.",
     datePublished: "2026-06-10",
-    dateModified: "2026-11-25",
+    dateModified: "2026-12-03",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -73,10 +75,10 @@ export default function ArticlePage() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "Can you save TikTok stickers to your camera roll on iPhone?",
+        name: "Can you save TikTok stickers to your phone or camera roll on iPhone?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "TikTok has no native Save button for comment stickers or overlay stickers. For a static sticker, you can take a screenshot (Side + Volume Up) and crop it. For an animated sticker, screenshots freeze it and screen recordings only save as clunky .MOV videos — share the clip into MemePouch to convert it into a 50 fps looping GIF, then long-press → Save to Photos to put a real animated GIF in your Camera Roll.",
+          text: "TikTok has no native Save button for comment stickers or overlay stickers. To save a static TikTok sticker to your phone, take a screenshot (Side + Volume Up) and crop it. For an animated sticker, screenshots freeze it and screen recordings only save as clunky .MOV videos — share the clip into MemePouch to convert it into a 50 fps looping GIF, then long-press → Save to Photos to put a real animated GIF in your iPhone Camera Roll.",
         },
       },
       {
@@ -144,10 +146,10 @@ export default function ArticlePage() {
 
       <article>
         <h1 className="text-4xl font-bold mb-4 text-slate-900 leading-tight">
-          How to Save TikTok Stickers to Camera Roll on iPhone (Static &amp; GIF)
+          How to Save TikTok Stickers to Your Phone &amp; Camera Roll (Static &amp; GIF)
         </h1>
         <p className="text-sm text-ink-soft mb-8">
-          <time dateTime="2026-11-25">Last updated 2026-11-25</time> · iPhone (iOS 16 – iOS 26) · 2 min read
+          <time dateTime="2026-12-03">Last updated 2026-12-03</time> · iPhone (iOS 16 – iOS 26) · 2 min read
         </p>
 
         {/* Direct Answer + Decision Table */}

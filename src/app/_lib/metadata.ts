@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import { siteUrl } from "../site";
 
-export type PageLocale = "en_US" | "zh_CN" | "zh_TW";
+export type PageLocale =
+  | "en_US"
+  | "es_ES"
+  | "pt_BR"
+  | "ja_JP"
+  | "ko_KR"
+  | "zh_CN"
+  | "zh_TW";
 
 const DEFAULT_OG_IMAGE = {
   url: "/opengraph-image",

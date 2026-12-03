@@ -26,7 +26,7 @@ const COLLECTION_LD = {
       description:
         "iPhone guides for iMessage stickers, GIF stickers, sticker cutoff fixes, and WhatsApp sticker packs.",
       url: siteUrl("/blog"),
-      inLanguage: ["en", "zh-Hans", "zh-Hant"],
+      inLanguage: ["en", "es", "pt-BR", "ja", "ko", "zh-Hans", "zh-Hant"],
       mainEntity: { "@id": siteUrl("/blog#itemlist") },
     },
     {
@@ -43,7 +43,7 @@ const COLLECTION_LD = {
   ],
 };
 
-/** 中文读者不该在 20 篇英文里翻找 —— 按语言分节，空组不渲染。 */
+/** 按语言分节，空组不渲染 —— 各语种读者不必在长英文列表里翻找。 */
 const SECTIONS = [
   {
     id: "en",
@@ -51,9 +51,30 @@ const SECTIONS = [
     matches: (post: (typeof POSTS)[number]) => !post.lang,
   },
   {
+    id: "es",
+    heading: "Español",
+    matches: (post: (typeof POSTS)[number]) => post.lang === "es",
+  },
+  {
+    id: "pt-BR",
+    heading: "Português (Brasil)",
+    matches: (post: (typeof POSTS)[number]) => post.lang === "pt-BR",
+  },
+  {
+    id: "ja",
+    heading: "日本語",
+    matches: (post: (typeof POSTS)[number]) => post.lang === "ja",
+  },
+  {
+    id: "ko",
+    heading: "한국어",
+    matches: (post: (typeof POSTS)[number]) => post.lang === "ko",
+  },
+  {
     id: "zh",
-    heading: "中文指南",
-    matches: (post: (typeof POSTS)[number]) => Boolean(post.lang),
+    heading: "中文指南（简体 / 繁體）",
+    matches: (post: (typeof POSTS)[number]) =>
+      post.lang === "zh-Hans" || post.lang === "zh-Hant",
   },
 ];
 
@@ -67,10 +88,27 @@ export default function BlogIndexPage() {
       <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-ink mb-6">
         Blog &amp; Tutorials
       </h1>
-      <p className="text-lg text-ink-soft mb-14">
+      <p className="text-lg text-ink-soft mb-8">
         Learn how to get the most out of your iPhone&apos;s iMessage experience,
         organize your memes, and create custom stickers from photos and videos.
       </p>
+
+      <div className="mb-12 rounded-2xl border border-blue-200 bg-blue-50/60 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">
+            Free Browser Tool · Zero Uploads
+          </p>
+          <p className="text-sm sm:text-base font-semibold text-ink">
+            Check if your sticker or GIF fits iMessage&apos;s 500 KB / 10 MB &amp; 50 fps limits
+          </p>
+        </div>
+        <Link
+          href="/tools/imessage-sticker-checker"
+          className="inline-flex items-center justify-center rounded-full bg-ink text-paper px-5 py-2.5 text-sm font-semibold hover:bg-pouch transition-colors whitespace-nowrap self-start sm:self-auto"
+        >
+          Open Free Checker →
+        </Link>
+      </div>
 
       {SECTIONS.map((section) => {
         const posts = POSTS.filter(section.matches);

@@ -27,6 +27,27 @@ export const POSTS: Post[] = [
     badge: "Updated · 2026-11-22",
   },
   {
+    href: "/blog/sticker-ly-alternative-for-imessage",
+    title: "Best Sticker.ly Alternative for iMessage (2026)",
+    description:
+      "Honest comparison of Sticker.ly vs MemePouch for iPhone iMessage users: private ad-free vault, full-frame screenshots, drag-saving friends' stickers, 50 fps GIFs, and free WhatsApp export.",
+    badge: "New · 2026-12-03",
+  },
+  {
+    href: "/blog/gifit-alternative-iphone-imessage",
+    title: "Best GIFit Alternative for iPhone & iMessage (2026)",
+    description:
+      "Love GIFit's no-watermark exports, but want an iMessage keyboard drawer, perceptual Smart Loop, 50 fps auto-sizing under 10 MB, and offline AI search? Compare MemePouch vs GIFit.",
+    badge: "New · 2026-12-03",
+  },
+  {
+    href: "/blog/giphy-alternative-save-own-gifs-imessage",
+    title: "Best GIPHY Alternative for Personal iMessage GIFs",
+    description:
+      "Stop re-searching GIPHY or losing favorite GIFs to takedowns. Paste from GIPHY, turn clips into 50 fps GIFs, and search your private vault 100% offline inside iMessage.",
+    badge: "New · 2026-12-03",
+  },
+  {
     href: "/blog/save-gif-from-x-twitter-to-iphone",
     title: "How to Save a GIF from X (Twitter) on iPhone (2026)",
     description:
@@ -208,10 +229,10 @@ export const POSTS: Post[] = [
   },
   {
     href: "/blog/save-sticker-someone-sent-imessage",
-    title: "Save Third-Party iMessage Stickers & GIFs (No Cutout)",
+    title: "How to Save a Sticker from iMessage (Someone Sent You)",
     description:
-      "Apple's Save to Stickers only keeps native cutouts. Save third-party iMessage stickers & animated GIFs someone sent — full frame, no auto-cutout.",
-    badge: "Updated · 2026-11-22",
+      "Apple's Save button works on native cutouts, but hangs on third-party or animated stickers. Drag any friend's sticker into MemePouch in 10 seconds — full quality.",
+    badge: "Updated · 2026-12-03",
   },
   {
     href: "/blog/best-imessage-sticker-apps-compared",
@@ -247,6 +268,174 @@ export const POSTS: Post[] = [
     description:
       "A walkthrough of making custom iMessage stickers from your photos, GIFs, and short videos with MemePouch — plus how to drag stickers others send you into your own library.",
     badge: "Updated · 2026-11-22",
+  },
+  // ── Español (es) ──
+  {
+    href: "/blog/es/save-tiktok-gifs-to-imessage",
+    title: "Cómo guardar stickers de TikTok en iMessage (iPhone)",
+    description:
+      "Guarda stickers de comentarios y GIFs de TikTok en iMessage en 10 segundos sin recorte automático ni marca de agua (hasta 50 fps).",
+    badge: "Español",
+    lang: "es",
+    cta: "Leer guía",
+  },
+  {
+    href: "/blog/es/save-stickers-to-camera-roll",
+    title: "Guardar stickers de TikTok en el carrete del iPhone",
+    description:
+      "TikTok no tiene botón de guardar: aprende a guardar stickers fijos y GIFs reales en bucle en el carrete de tu iPhone sin marca de agua.",
+    badge: "Español",
+    lang: "es",
+    cta: "Leer guía",
+  },
+  {
+    href: "/blog/es/trim-video-into-looping-gif-sticker",
+    title: "Convertir video a GIF en iPhone sin marca de agua",
+    description:
+      "Convierte videos, Live Photos y grabaciones de pantalla en GIFs fluidos hasta 50 fps en iPhone con Smart Loop 100% local.",
+    badge: "Español",
+    lang: "es",
+    cta: "Leer guía",
+  },
+  // ── Português (pt-BR) ──
+  {
+    href: "/blog/pt-BR/save-tiktok-gifs-to-imessage",
+    title: "Como salvar figurinhas do TikTok no iMessage (2026)",
+    description:
+      "Salve figurinhas de comentários e GIFs do TikTok no iMessage em 10 segundos sem recorte automático nem marca d'água (até 50 fps).",
+    badge: "Português",
+    lang: "pt-BR",
+    cta: "Ler guia",
+  },
+  {
+    href: "/blog/pt-BR/save-stickers-to-camera-roll",
+    title: "Salvar figurinhas do TikTok na galeria do iPhone",
+    description:
+      "Sem botão de download no TikTok? Salve figurinhas fixas e GIFs reais em loop no Rolo da Câmera do iPhone sem marca d'água.",
+    badge: "Português",
+    lang: "pt-BR",
+    cta: "Ler guia",
+  },
+  {
+    href: "/blog/pt-BR/trim-video-into-looping-gif-sticker",
+    title: "Transformar vídeo em GIF no iPhone sem marca d'água",
+    description:
+      "Converta vídeos, gravações de tela e Live Photos em GIFs até 50 fps no iPhone sem marca d'água com Smart Loop local.",
+    badge: "Português",
+    lang: "pt-BR",
+    cta: "Ler guia",
+  },
+  // ── 日本語 (ja) ──
+  {
+    href: "/blog/ja/save-tiktok-gifs-to-imessage",
+    title: "TikTokステッカー・GIFをiMessageに保存する方法",
+    description:
+      "TikTokのコメントステッカーや動くGIFを自動切り抜き・透かしなしで10秒保存。最大50fps対応のiPhone向け手順。",
+    badge: "日本語",
+    lang: "ja",
+    cta: "記事を読む",
+  },
+  {
+    href: "/blog/ja/save-stickers-to-camera-roll",
+    title: "TikTokステッカーをカメラロールに保存する方法",
+    description:
+      "保存ボタンがないTikTokステッカーをiPhoneの写真アプリに高画質画像や本物のループGIFとして保存する手順。",
+    badge: "日本語",
+    lang: "ja",
+    cta: "記事を読む",
+  },
+  {
+    href: "/blog/ja/trim-video-into-looping-gif-sticker",
+    title: "iPhoneで動画を透かしなしGIFに変換する方法",
+    description:
+      "iPhoneの動画・画面収録・Live Photosを透かしなしで最大50fpsの滑らかなループGIFに変換。Smart Loop対応。",
+    badge: "日本語",
+    lang: "ja",
+    cta: "記事を読む",
+  },
+  // ── 한국어 (ko) ──
+  {
+    href: "/blog/ko/save-tiktok-gifs-to-imessage",
+    title: "아이폰 틱톡 스티커·GIF 아이메시지 저장 방법",
+    description:
+      "틱톡 댓글 스티커와 움직이는 GIF를 자동 누끼·워터마크 없이 10초 만에 아이메시지에 저장하는 방법 (최대 50fps).",
+    badge: "한국어",
+    lang: "ko",
+    cta: "가이드 읽기",
+  },
+  {
+    href: "/blog/ko/save-stickers-to-camera-roll",
+    title: "틱톡 스티커 아이폰 사진첩 저장 방법 (이미지·GIF)",
+    description:
+      "저장 버튼이 없는 틱톡 스티커를 아이폰 카메라 롤에 선명한 사진 또는 진짜 반복 GIF 파일로 저장하는 방법.",
+    badge: "한국어",
+    lang: "ko",
+    cta: "가이드 읽기",
+  },
+  {
+    href: "/blog/ko/trim-video-into-looping-gif-sticker",
+    title: "아이폰 동영상 워터마크 없이 GIF 변환 방법 (50fps)",
+    description:
+      "아이폰 동영상·화면 기록·Live Photo를 워터마크 없이 최대 50fps 루프 GIF로 변환 (Smart Loop 자동 보정).",
+    badge: "한국어",
+    lang: "ko",
+    cta: "가이드 읽기",
+  },
+  // ── 简体中文现金牛补齐 (zh-Hans) ──
+  {
+    href: "/blog/zh/save-tiktok-gifs-to-imessage",
+    title: "TikTok 贴纸和动图怎么存到 iMessage？(2026)",
+    description:
+      "TikTok 评论区静态贴纸和动态 GIF 10 秒导入 iMessage 教程：保留整图不抠图、不污染相册、最高 50 fps 无水印。",
+    badge: "简体中文",
+    lang: "zh-Hans",
+    cta: "阅读文章",
+  },
+  {
+    href: "/blog/zh/save-stickers-to-camera-roll",
+    title: "TikTok 贴纸怎么存到 iPhone 相册？（静态与 GIF）",
+    description:
+      "TikTok 没有保存按钮？教你把评论区静态贴纸和动图存成高清图片或真正的循环 .GIF 文件到 iPhone 相册，无水印。",
+    badge: "简体中文",
+    lang: "zh-Hans",
+    cta: "阅读文章",
+  },
+  {
+    href: "/blog/zh/trim-video-into-looping-gif-sticker",
+    title: "iPhone 视频转无水印循环 GIF 教程（最高 50 fps）",
+    description:
+      "在 iPhone 本地把视频、录屏或实况照片转成最高 50 fps 无水印循环 GIF，dHash 智能接缝自动适配 iMessage 10 MB 限额。",
+    badge: "简体中文",
+    lang: "zh-Hans",
+    cta: "阅读文章",
+  },
+  // ── 繁體中文現金牛補齊 (zh-Hant) ──
+  {
+    href: "/blog/zh-Hant/save-tiktok-gifs-to-imessage",
+    title: "TikTok 貼圖與 GIF 怎麼存進 iMessage？(2026)",
+    description:
+      "TikTok 留言區靜態貼圖與動態 GIF 10 秒匯入 iMessage 教學：保留整圖不去背、不塞爆相簿、最高 50 fps 無浮水印。",
+    badge: "繁體中文",
+    lang: "zh-Hant",
+    cta: "閱讀文章",
+  },
+  {
+    href: "/blog/zh-Hant/save-stickers-to-camera-roll",
+    title: "TikTok 貼圖怎麼存到 iPhone 相簿？（靜態與 GIF）",
+    description:
+      "TikTok 沒有儲存按鈕？教你把留言區靜態貼圖與動圖存成高畫質圖片或標準無限循環 .GIF 檔到 iPhone 相簿，無浮水印。",
+    badge: "繁體中文",
+    lang: "zh-Hant",
+    cta: "閱讀文章",
+  },
+  {
+    href: "/blog/zh-Hant/trim-video-into-looping-gif-sticker",
+    title: "iPhone 影片轉無浮水印循環 GIF 教學（最高 50 fps）",
+    description:
+      "在 iPhone 本機將影片、螢幕錄影或原況照片轉為最高 50 fps 無浮水印循環 GIF，Smart Loop 自動對齊接縫並符合 10 MB 上限。",
+    badge: "繁體中文",
+    lang: "zh-Hant",
+    cta: "閱讀文章",
   },
 ];
 

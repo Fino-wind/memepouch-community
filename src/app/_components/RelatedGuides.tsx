@@ -3,6 +3,10 @@ import { postByHref } from "../blog/_lib/posts";
 import { relatedGuides } from "../blog/_lib/related";
 
 const HEADING_BY_LANG: Record<string, string> = {
+  es: "Guías relacionadas",
+  "pt-BR": "Guias relacionados",
+  ja: "関連ガイド",
+  ko: "관련 가이드",
   "zh-Hans": "相关教程",
   "zh-Hant": "相關教學",
 };

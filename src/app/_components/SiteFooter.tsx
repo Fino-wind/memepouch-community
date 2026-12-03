@@ -154,6 +154,11 @@ export default function SiteFooter() {
             </p>
             <ul className="space-y-2 text-sm">
               <li>
+                <Link href="/tools/imessage-sticker-checker" className="text-ink-soft hover:text-ink transition-colors">
+                  Free GIF &amp; Sticker Checker
+                </Link>
+              </li>
+              <li>
                 <Link href="/compare" className="text-ink-soft hover:text-ink transition-colors">
                   Compare Apps
                 </Link>

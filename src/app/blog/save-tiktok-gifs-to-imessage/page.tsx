@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildArticleMetadata } from "../../_lib/metadata";
+import { cashCowLanguages } from "../_lib/i18n/hreflang";
 import Link from "next/link";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
@@ -12,7 +13,8 @@ export const metadata: Metadata = buildArticleMetadata({
   description:
     "Save any TikTok comment sticker, GIF, or clip to iMessage in 10 seconds: screenshot or screen-record watermark-free, share to MemePouch, trim up to 50 fps.",
   publishedTime: "2026-07-09",
-  modifiedTime: "2026-11-25",
+  modifiedTime: "2026-12-03",
+  languages: cashCowLanguages("save-tiktok-gifs-to-imessage"),
 });
 
 export default function ArticlePage() {
@@ -24,7 +26,7 @@ export default function ArticlePage() {
     description:
       "Turn TikTok comment stickers, GIFs, and short video clips into reusable iMessage stickers with MemePouch — watermark-free, full frame, up to 50 fps.",
     datePublished: "2026-07-09",
-    dateModified: "2026-11-25",
+    dateModified: "2026-12-03",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -140,7 +142,7 @@ export default function ArticlePage() {
           How to Get &amp; Save TikTok Stickers and GIFs on iMessage (2026)
         </h1>
         <p className="text-sm text-ink-soft mb-8">
-          <time dateTime="2026-11-25">Last updated 2026-11-25</time> · iPhone (iOS 16 – iOS 26) · 2 min read
+          <time dateTime="2026-12-03">Last updated 2026-12-03</time> · iPhone (iOS 16 – iOS 26) · 2 min read
         </p>
 
         {/* Direct Answer Box */}
@@ -179,6 +181,15 @@ export default function ArticlePage() {
               iPhone · iOS 16+ · No watermark · No auto-cutout
             </span>
           </div>
+          <p className="mt-4 pt-4 border-t border-blue-100 text-xs sm:text-sm text-slate-600">
+            Want to save TikTok stickers directly to your <strong>iPhone Camera Roll / Phone Photos</strong> instead of iMessage? Read our dedicated{" "}
+            <Link
+              href="/blog/save-stickers-to-camera-roll"
+              className="font-semibold text-blue-700 hover:underline"
+            >
+              Save TikTok Stickers to Camera Roll &amp; Phone guide →
+            </Link>
+          </p>
         </aside>
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">

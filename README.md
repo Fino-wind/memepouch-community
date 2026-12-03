@@ -29,7 +29,7 @@
 - **Speaks your language.** English, Español, 日本語, 한국어, Português (Brasil), 简体中文, and 繁體中文 — following your iOS region, or set it manually.
 - **Private by design.** No accounts. Your library lives on your iPhone and, if you leave iCloud sync on, in *your own* iCloud — never on a server of ours. The app sends anonymous usage analytics (which features get used), never the stickers themselves.
 
-Want the full walkthroughs? The [website](https://memepouch.com) has step-by-step guides for each of these.
+Want the full walkthroughs? The [website](https://memepouch.com) has step-by-step guides in all 7 languages ([English](https://memepouch.com/blog) · [Español](https://memepouch.com/blog/es/save-tiktok-gifs-to-imessage) · [Português](https://memepouch.com/blog/pt-BR/save-tiktok-gifs-to-imessage) · [日本語](https://memepouch.com/blog/ja/save-tiktok-gifs-to-imessage) · [한국어](https://memepouch.com/blog/ko/save-tiktok-gifs-to-imessage) · [简体中文](https://memepouch.com/blog/zh/save-tiktok-gifs-to-imessage) · [繁體中文](https://memepouch.com/blog/zh-Hant/save-tiktok-gifs-to-imessage)), head-to-head comparisons ([Sticker.ly](https://memepouch.com/blog/sticker-ly-alternative-for-imessage) · [GIFit](https://memepouch.com/blog/gifit-alternative-iphone-imessage) · [GIPHY](https://memepouch.com/blog/giphy-alternative-save-own-gifs-imessage)), and a free local browser tool: **[iMessage Sticker & GIF Size / FPS Checker](https://memepouch.com/tools/imessage-sticker-checker)**.
 
 ---
 

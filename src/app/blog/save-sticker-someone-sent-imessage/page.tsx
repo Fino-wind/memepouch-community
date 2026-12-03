@@ -8,11 +8,11 @@ import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = buildArticleMetadata({
   path: "/blog/save-sticker-someone-sent-imessage",
-  title: "Save Third-Party iMessage Stickers & GIFs (No Cutout)",
+  title: "How to Save a Sticker from iMessage (Someone Sent You)",
   description:
-    "Apple's Save to Stickers only keeps native cutouts. Save third-party iMessage stickers & animated GIFs someone sent — full frame, no auto-cutout.",
+    "Apple's Save button works on native cutouts, but hangs on third-party or animated stickers. Drag any friend's sticker into MemePouch in 10 seconds — full quality.",
   publishedTime: "2026-05-07",
-  modifiedTime: "2026-11-25",
+  modifiedTime: "2026-12-03",
   languages: {
     en: "/blog/save-sticker-someone-sent-imessage",
     "zh-Hans": "/blog/zh/save-imessage-sticker-friend",
@@ -30,7 +30,7 @@ export default function ArticlePage() {
     description:
       "How to save a sticker a friend sent in iMessage: Apple cutout stickers save via Save to Stickers, while third-party and uncropped meme stickers hang and require dragging into an iMessage sticker app like MemePouch.",
     datePublished: "2026-05-07",
-    dateModified: "2026-11-25",
+    dateModified: "2026-12-03",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -145,7 +145,7 @@ export default function ArticlePage() {
           My Friend Sent Me a Sticker on iMessage — How Do I Save It? (2026)
         </h1>
         <p className="text-sm text-ink-soft mb-8">
-          <time dateTime="2026-11-25">Last updated 2026-11-25</time> · iPhone (iOS 16 – iOS 26) ·{" "}
+          <time dateTime="2026-12-03">Last updated 2026-12-03</time> · iPhone (iOS 16 – iOS 26) ·{" "}
           <Link
             href="/blog/zh/save-imessage-sticker-friend"
             hrefLang="zh-Hans"
@@ -182,15 +182,25 @@ export default function ArticlePage() {
                 native Apple cutout stickers.
               </p>
             </div>
-            <div className="rounded-2xl border border-blue-200 bg-white p-4">
+            <div className="rounded-2xl border-2 border-blue-500 bg-blue-50/50 p-4 shadow-sm">
               <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">
-                2. Third-Party / Uncropped / Animated Sticker
+                2. Third-Party / Uncropped / Animated Sticker (Fix)
               </p>
-              <p className="text-sm text-slate-700 leading-relaxed">
+              <p className="text-sm text-slate-800 leading-relaxed mb-3">
                 Apple&apos;s <strong>Save to Stickers</strong> button hangs or sends you to the App
                 Store. Instead, open <strong>MemePouch</strong> in the iMessage drawer, long-press
-                the sticker, and drag it straight down into the grid.
+                the sticker, and drag it straight down into the grid — animation &amp; quality stay
+                100% intact.
               </p>
+              <a
+                href={APP_STORE_URL}
+                data-track-location="blog_direct_answer_card"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:underline"
+              >
+                Get MemePouch Free on App Store →
+              </a>
             </div>
           </div>
           <p className="text-slate-700 font-semibold mb-5 text-sm sm:text-base leading-relaxed">
@@ -211,9 +221,9 @@ export default function ArticlePage() {
               <svg className="w-5 h-5" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
                 <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
               </svg>
-              Download MemePouch — Free
+              Save Friends&apos; Stickers Free with MemePouch
             </a>
-            <span className="text-sm text-ink-soft">iPhone · iOS 16+ · One-time unlock or subscription</span>
+            <span className="text-sm text-ink-soft">iPhone · iOS 16+ · Free to try · One-time unlock or subscription</span>
           </div>
         </aside>
 

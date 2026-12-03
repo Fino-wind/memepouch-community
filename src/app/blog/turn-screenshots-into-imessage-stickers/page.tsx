@@ -12,7 +12,7 @@ export const metadata: Metadata = buildArticleMetadata({
   description:
     "Apple's Add Sticker clips meme captions and context. Turn any iPhone screenshot into a full-frame iMessage sticker — zero auto-cutout, no watermarks.",
   publishedTime: "2026-05-14",
-  modifiedTime: "2026-11-25",
+  modifiedTime: "2026-12-03",
 });
 
 export default function ArticlePage() {
@@ -24,7 +24,7 @@ export default function ArticlePage() {
     description:
       "How to make whole-image iMessage stickers from screenshots when Apple's built-in long-press auto-cutout breaks your meme. Step-by-step guide with MemePouch.",
     datePublished: "2026-05-14",
-    dateModified: "2026-11-25",
+    dateModified: "2026-12-03",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -63,6 +63,14 @@ export default function ArticlePage() {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: [
+      {
+        "@type": "Question",
+        name: "Why can't I make stickers out of screenshots on iPhone?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "iOS only enables the built-in Add Sticker option when Apple's VisionKit detects a clear foreground subject (like a person, animal, or single object). Text screenshots, chat quotes, reaction panels, and cropped comment memes often fail subject detection altogether — so long-pressing does nothing or highlights the wrong sliver. Sharing the screenshot from the preview (or Photos) straight into MemePouch bypasses VisionKit completely and turns any screenshot into a full-frame iMessage sticker.",
+        },
+      },
       {
         "@type": "Question",
         name: "Why does Apple's built-in sticker maker cut off parts of my screenshot?",
@@ -121,7 +129,7 @@ export default function ArticlePage() {
         <h1 className="text-4xl font-bold mb-4 text-slate-900 leading-tight">
           Turn Screenshots into iMessage Stickers Without Auto-Cutout
         </h1>
-        <p className="text-sm text-ink-soft mb-8"><time dateTime="2026-11-25">Last updated 2026-11-25</time> · iOS 16 – iOS 26</p>
+        <p className="text-sm text-ink-soft mb-8"><time dateTime="2026-12-03">Last updated 2026-12-03</time> · iOS 16 – iOS 26</p>
 
         <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
@@ -275,6 +283,19 @@ export default function ArticlePage() {
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">FAQ</h2>
         <div className="space-y-6">
+          <div>
+            <h3 className="text-lg font-semibold text-slate-900 mb-2">
+              Why can&apos;t I make stickers out of screenshots on iPhone?
+            </h3>
+            <p className="text-slate-700 leading-relaxed">
+              iOS only offers Apple&apos;s built-in <strong>Add Sticker</strong> action when VisionKit
+              detects a single clear foreground subject (a face, pet, or isolated object). Text
+              screenshots, chat quotes, TikTok comments, and reaction panels often fail subject
+              detection completely — so long-pressing does nothing at all. Crop in the screenshot
+              preview and tap <strong>Share → MemePouch</strong> to turn any screenshot into a
+              full-frame iMessage sticker without subject detection.
+            </p>
+          </div>
           <div>
             <h3 className="text-lg font-semibold text-slate-900 mb-2">
               Why does Apple&apos;s built-in sticker maker cut off parts of my screenshot?

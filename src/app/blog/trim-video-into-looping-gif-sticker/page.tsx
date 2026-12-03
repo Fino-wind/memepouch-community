@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildArticleMetadata } from "../../_lib/metadata";
+import { cashCowLanguages } from "../_lib/i18n/hreflang";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
@@ -11,7 +12,8 @@ export const metadata: Metadata = buildArticleMetadata({
   description:
     "Turn any video or screen recording into a smooth 50 fps looping GIF on iPhone — dHash Smart Loop matching, 10 MB iMessage sizing, zero watermarks.",
   publishedTime: "2026-05-20",
-  modifiedTime: "2026-11-25",
+  modifiedTime: "2026-12-03",
+  languages: cashCowLanguages("trim-video-into-looping-gif-sticker"),
 });
 
 export default function ArticlePage() {
