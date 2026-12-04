@@ -68,7 +68,7 @@ export const GLOBAL_SCHEMA_GRAPH = {
       applicationCategory: "UtilitiesApplication",
       applicationSubCategory: "Video to GIF Converter, iMessage Sticker Manager",
       operatingSystem: "iOS 16 or later (iOS 16, iOS 17, iOS 18, iOS 26)",
-      softwareVersion: "2.22",
+      softwareVersion: "2.23",
       url: `${SITE_URL}/`,
       downloadUrl: APP_STORE_URL,
       installUrl: APP_STORE_URL,

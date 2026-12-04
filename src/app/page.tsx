@@ -166,7 +166,7 @@ export default function Home() {
             <div aria-hidden="true" className="absolute -inset-10 rounded-full bg-sun/25 blur-3xl" />
             <PhoneFrame
               src="/img/app-home.webp"
-              alt="MemePouch home screen — import from Photos, turn a video or Live Photo into a GIF, paste from clipboard"
+              alt="MemePouch v2.23 home screen — offline AI sticker search bar, Turn a video into a GIF, Import from Photos, Live Photo to GIF, Paste an image, AI Index, and WhatsApp export"
               className="rotate-2 hover:rotate-0 transition-transform"
               priority
             />
