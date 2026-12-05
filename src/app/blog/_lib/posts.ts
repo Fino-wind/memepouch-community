@@ -56,7 +56,7 @@ export const POSTS: Post[] = [
   },
   {
     href: "/blog/save-gif-from-x-twitter-to-iphone",
-    title: "How to Save a GIF from X (Twitter) on iPhone (2026)",
+    title: "How to Save a GIF from X on iPhone (2026)",
     description:
       "X converts every GIF to a looping MP4 with no Save GIF button. Screen-record once, share to MemePouch for a 50 fps Smart Loop GIF in iMessage or Camera Roll — no downloader sites or bots.",
     badge: "New · 2026-12-02",

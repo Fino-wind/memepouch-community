@@ -74,7 +74,7 @@ export default function WhyIMessageGifsStopMovingPage() {
             name: "How do I save an animated sticker a friend sent me in iMessage without losing the animation?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "If it is a native Apple cutout or Memoji sticker, long-press → Sticker Details → Save to Stickers works. If it is a third-party pack or animated meme where Save to Stickers hangs, open MemePouch in the iMessage drawer below the chat, long-press the friend's sticker, and drag it straight down onto the MemePouch grid — MemePouch stores the raw animated bytes without re-encoding.",
+              text: "If it is a native Apple cutout or Memoji sticker, long-press → Sticker Details → Save to Stickers works. If it is a third-party sticker (including animated third-party stickers) where Save to Stickers hangs, open MemePouch in the iMessage drawer below the chat, long-press the friend's sticker, and drag it straight down onto the MemePouch grid — MemePouch stores the raw animated bytes without re-encoding.",
             },
           },
           {
@@ -359,9 +359,9 @@ export default function WhyIMessageGifsStopMovingPage() {
             </h3>
             <p className="text-ink-soft leading-relaxed">
               Apple&apos;s built-in <strong>Save to Stickers</strong> works on
-              native Apple cutout or Memoji stickers, but on third-party packs,
-              uncropped memes, and animated stickers it frequently hangs
-              indefinitely (
+              native Apple cutout or Memoji stickers, but on third-party
+              stickers (including uncropped memes and animated third-party
+              packs) it frequently hangs indefinitely (
               <code className="text-sm bg-paper border border-line px-1.5 py-0.5 rounded">
                 StickersUltraExtension
               </code>{" "}
@@ -497,8 +497,8 @@ export default function WhyIMessageGifsStopMovingPage() {
           re-encoding
         </h3>
         <p className="text-ink-soft leading-relaxed mb-4">
-          When a friend sends a third-party or animated sticker in iMessage and
-          Apple&apos;s Save button hangs:
+          When a friend sends a third-party sticker (including animated
+          third-party stickers) in iMessage and Apple&apos;s Save button hangs:
         </p>
         <ol className="list-decimal pl-6 space-y-2 mb-6 text-ink-soft leading-relaxed">
           <li>
@@ -796,8 +796,8 @@ export default function WhyIMessageGifsStopMovingPage() {
             <p className="text-ink-soft leading-relaxed">
               If it is a native Apple cutout or Memoji sticker, long-press →
               Sticker Details → Save to Stickers works. If it is a third-party
-              pack or animated meme where Save to Stickers hangs, open{" "}
-              <strong>MemePouch</strong> in the iMessage drawer below the chat,
+              sticker (including animated third-party stickers) where Save to
+              Stickers hangs, open <strong>MemePouch</strong> in the iMessage drawer below the chat,
               long-press the friend&apos;s sticker, and drag it straight down
               onto the MemePouch grid — MemePouch stores the raw animated bytes
               without re-encoding.
