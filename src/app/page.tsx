@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { APP_RATING } from "./_lib/schema";
+import PromoFilmPlayer from "./_components/PromoFilmPlayer";
+import { APP_RATING, ORG_ID } from "./_lib/schema";
 import { postByHref } from "./blog/_lib/posts";
-import { APP_STORE_URL } from "./site";
+import { APP_STORE_URL, siteUrl } from "./site";
 
 export const metadata: Metadata = {
   alternates: {
@@ -78,6 +79,21 @@ const HOME_FAQ_LD = {
   })),
 };
 
+/** 首页 32 秒实拍全功能宣传片 VideoObject 结构化数据（供 Google 视频富媒体与 AI 引擎索引）。 */
+const HOME_VIDEO_LD = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: "MemePouch 32-Second iPhone Walkthrough: Full-Frame iMessage Stickers, Offline AI Search & 50fps Smart Loop GIFs",
+  description:
+    "Watch four native iPhone workflows in MemePouch: keep whole-frame memes without Apple auto-cutout, search stickers by mood 100% offline in iMessage, drag friends' third-party stickers straight into your vault, crop screenshots cleanly, and convert video clips into 50fps Smart Loop GIFs with no watermark.",
+  thumbnailUrl: [siteUrl("/img/promo-poster.webp")],
+  contentUrl: siteUrl("/video/memepouch-demo.mp4"),
+  embedUrl: "https://www.youtube.com/embed/sFVUFcrvjIU",
+  uploadDate: "2026-12-05T09:33:42+08:00",
+  duration: "PT33S",
+  publisher: { "@id": ORG_ID },
+};
+
 const tilt = (deg: number) => ({ "--tilt": `${deg}deg` } as React.CSSProperties);
 
 function PhoneFrame({
@@ -116,6 +132,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_FAQ_LD) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_VIDEO_LD) }} />
     <div className="overflow-x-clip">
       {/* ───────────────────────── Hero ───────────────────────── */}
       <section className="relative pt-28 pb-16 lg:pt-40 lg:pb-24 mx-auto max-w-6xl px-6">
@@ -151,8 +168,14 @@ export default function Home() {
                 </svg>
                 Download on the App Store
               </a>
-              <a href="#cutout-demo" className="text-base font-semibold text-ink-soft hover:text-ink transition-colors px-4 py-4">
-                See the difference ↓
+              <a
+                href="#demo-film"
+                className="inline-flex items-center gap-2 text-base font-semibold text-ink-soft hover:text-ink transition-colors px-4 py-4"
+              >
+                <svg className="w-4 h-4 text-pouch" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6 4.75a1 1 0 0 1 1.5-.86l12.25 7.25a1 1 0 0 1 0 1.72L7.5 20.11A1 1 0 0 1 6 19.25V4.75Z" />
+                </svg>
+                Watch the 32s film ↓
               </a>
             </div>
 
@@ -177,6 +200,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ─────────────── 32-second product film ─────────────── */}
+      <PromoFilmPlayer />
 
       {/* ─────────────── Before / After cutout demo ─────────────── */}
       <section id="cutout-demo" className="max-w-6xl mx-auto px-6 pb-24 scroll-mt-24">

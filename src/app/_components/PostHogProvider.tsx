@@ -22,7 +22,7 @@ import {
  */
 function inferButtonLocation(
   anchor: HTMLAnchorElement
-): "nav_button" | "mobile_menu" | "hero_primary" | "bottom_banner" | "blog_banner" | "blog_inline" | "faq_cta" | "compare_cta" | "unknown" {
+): "nav_button" | "mobile_menu" | "hero_primary" | "promo_video_cta" | "bottom_banner" | "blog_banner" | "blog_inline" | "faq_cta" | "compare_cta" | "unknown" {
   const explicit = anchor.getAttribute("data-track-location");
   if (explicit) return explicit as ReturnType<typeof inferButtonLocation>;
 

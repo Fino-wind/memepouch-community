@@ -182,6 +182,7 @@ export interface AppStoreClickProps {
     | "nav_button"
     | "mobile_menu"
     | "hero_primary"
+    | "promo_video_cta"
     | "bottom_banner"
     | "blog_banner"
     | "blog_inline"
@@ -414,6 +415,31 @@ export function trackExternalLink(destination: string, label?: string): void {
   }
 
   posthog.capture("external_link_clicked", payload);
+}
+
+/**
+ * 结构化上报：官网 32s 演示宣传片主动交互（仅在用户主动开声/切章/控制时触发，避免噪音）
+ */
+export function trackPromoVideoAction(
+  action: "unmute" | "mute" | "chapter_click" | "play" | "pause" | "replay",
+  chapter?: string,
+  positionSec?: number
+): void {
+  if (typeof window === "undefined") return;
+
+  const payload = {
+    action,
+    chapter,
+    position_sec: positionSec !== undefined ? Math.round(positionSec * 10) / 10 : undefined,
+    page_path: window.location.pathname,
+  };
+
+  if (!isProductionHost()) {
+    console.debug("[PostHog Event: promo_video_interaction]", payload);
+    return;
+  }
+
+  posthog.capture("promo_video_interaction", payload);
 }
 
 /**
