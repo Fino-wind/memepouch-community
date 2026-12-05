@@ -88,8 +88,8 @@ const HOME_VIDEO_LD = {
     "Watch four native iPhone workflows in MemePouch: keep whole-frame memes without Apple auto-cutout, search stickers by mood 100% offline in iMessage, drag friends' third-party stickers straight into your vault, crop screenshots cleanly, and convert video clips into 50fps Smart Loop GIFs with no watermark.",
   thumbnailUrl: [siteUrl("/img/promo-poster.webp")],
   contentUrl: siteUrl("/video/memepouch-demo.mp4"),
-  embedUrl: "https://www.youtube.com/embed/sFVUFcrvjIU",
-  uploadDate: "2026-12-05T09:33:42+08:00",
+  embedUrl: "https://www.youtube.com/embed/L5ZkIsbNCd4",
+  uploadDate: "2026-12-05T11:37:00+08:00",
   duration: "PT33S",
   publisher: { "@id": ORG_ID },
 };
