@@ -111,14 +111,53 @@ export default function PromoFilmPlayer() {
     return () => observer.disconnect();
   }, []);
 
+  // Clicking Hero's "Watch the 32s film" link is a valid user gesture — start from 0:00 with sound.
+  useEffect(() => {
+    const onAnchorClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest<HTMLAnchorElement>('a[href="#demo-film"]');
+      if (!anchor) return;
+      const video = videoRef.current;
+      if (!video) return;
+      video.currentTime = 0;
+      video.muted = false;
+      userMutedRef.current = false;
+      userPausedRef.current = false;
+      setIsMuted(false);
+      setCurrentTime(0);
+      video.play().catch(() => {});
+      trackPromoVideoAction("unmute", "hero_link", 0);
+    };
+    document.addEventListener("click", onAnchorClick);
+    return () => document.removeEventListener("click", onAnchorClick);
+  }, []);
+
   const activeIndex = getActiveChapterIndex(currentTime);
   const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+
+  const handleVideoClick = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    // First tap on a muted playing video turns sound on instead of unexpectedly pausing it.
+    if (!video.paused && video.muted) {
+      video.muted = false;
+      userMutedRef.current = false;
+      setIsMuted(false);
+      trackPromoVideoAction("unmute", CHAPTERS[activeIndex]?.id, video.currentTime);
+      return;
+    }
+    togglePlay();
+  };
 
   const togglePlay = () => {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
       userPausedRef.current = false;
+      if (video.muted && !userMutedRef.current) {
+        video.muted = false;
+        setIsMuted(false);
+      }
       video.play().catch(() => {});
       trackPromoVideoAction("play", CHAPTERS[activeIndex]?.id, video.currentTime);
     } else {
@@ -183,6 +222,10 @@ export default function PromoFilmPlayer() {
     const nextSec = ratio * duration;
     video.currentTime = nextSec;
     setCurrentTime(nextSec);
+    if (video.muted && !userMutedRef.current) {
+      video.muted = false;
+      setIsMuted(false);
+    }
   };
 
   return (
@@ -216,7 +259,7 @@ export default function PromoFilmPlayer() {
                 playsInline
                 preload="metadata"
                 aria-label="MemePouch 32-second iPhone product walkthrough"
-                onClick={togglePlay}
+                onClick={handleVideoClick}
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
                 onLoadedMetadata={(e) => {
@@ -233,7 +276,7 @@ export default function PromoFilmPlayer() {
                 <div className="flex items-center gap-2.5">
                   <button
                     type="button"
-                    onClick={togglePlay}
+                    onClick={handleVideoClick}
                     aria-label={isPlaying ? "Pause walkthrough video" : "Play walkthrough video"}
                     className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-paper/14 text-paper hover:bg-paper/24 transition-colors cursor-pointer"
                   >
