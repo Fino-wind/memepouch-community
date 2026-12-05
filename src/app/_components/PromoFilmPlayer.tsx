@@ -74,6 +74,7 @@ export default function PromoFilmPlayer() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const userPausedRef = useRef(false);
+  const userMutedRef = useRef(false);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
@@ -133,6 +134,7 @@ export default function PromoFilmPlayer() {
     const nextMuted = !video.muted;
     video.muted = nextMuted;
     setIsMuted(nextMuted);
+    userMutedRef.current = nextMuted;
 
     if (!nextMuted) {
       // If unmuting mid-loop, keep playing seamlessly; if paused, start playback.
@@ -151,6 +153,10 @@ export default function PromoFilmPlayer() {
     if (!video) return;
     video.currentTime = chapter.startSec;
     setCurrentTime(chapter.startSec);
+    if (video.muted && !userMutedRef.current) {
+      video.muted = false;
+      setIsMuted(false);
+    }
     userPausedRef.current = false;
     video.play().catch(() => {});
     trackPromoVideoAction("chapter_click", chapter.id, chapter.startSec);
@@ -161,6 +167,7 @@ export default function PromoFilmPlayer() {
     if (!video) return;
     video.currentTime = 0;
     video.muted = false;
+    userMutedRef.current = false;
     setIsMuted(false);
     setCurrentTime(0);
     userPausedRef.current = false;
