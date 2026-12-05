@@ -12,7 +12,7 @@ export const metadata: Metadata = buildArticleMetadata({
   description:
     "Apple's Add Sticker clips meme captions and context. Turn any iPhone screenshot into a full-frame iMessage sticker — zero auto-cutout, no watermarks.",
   publishedTime: "2026-05-14",
-  modifiedTime: "2026-12-03",
+  modifiedTime: "2026-12-05",
 });
 
 export default function ArticlePage() {
@@ -24,7 +24,7 @@ export default function ArticlePage() {
     description:
       "How to make whole-image iMessage stickers from screenshots when Apple's built-in long-press auto-cutout breaks your meme. Step-by-step guide with MemePouch.",
     datePublished: "2026-05-14",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-05",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -38,18 +38,18 @@ export default function ArticlePage() {
     name: "Turn a screenshot into a whole-image iMessage sticker",
     description:
       "Save a screenshot as an iMessage sticker without Apple's auto-cutout removing the background, text overlay, or surrounding context.",
-    totalTime: "PT2M",
+    totalTime: "PT15S",
     tool: [{ "@type": "HowToTool", name: "iPhone running iOS 16 or later" }, { "@type": "HowToTool", name: "MemePouch (free to try)" }],
     step: [
       {
         "@type": "HowToStep",
-        name: "Take or pick the screenshot",
-        text: "Take the screenshot you want as a sticker (or find an existing one in Photos). Keep the whole frame — don't crop yet.",
+        name: "Take a screenshot and tap the preview",
+        text: "Take the screenshot you want as a sticker (Side + Volume Up) and tap the floating preview thumbnail in the bottom-left corner, then tighten the crop handles to keep the exact meme frame and text.",
       },
       {
         "@type": "HowToStep",
-        name: "Open MemePouch and import",
-        text: "Open MemePouch, tap Import from Photos, pick the screenshot. The screenshot is added to your library as-is — the entire image, no auto-cutout.",
+        name: "Share directly to MemePouch and delete the screenshot",
+        text: "Tap Share → MemePouch right from the screenshot preview, then tap Done → Delete Screenshot. The full-frame image lands straight in your MemePouch library with zero auto-cutout and never clutters Photos.",
       },
       {
         "@type": "HowToStep",
@@ -129,7 +129,7 @@ export default function ArticlePage() {
         <h1 className="text-4xl font-bold mb-4 text-slate-900 leading-tight">
           Turn Screenshots into iMessage Stickers Without Auto-Cutout
         </h1>
-        <p className="text-sm text-ink-soft mb-8"><time dateTime="2026-12-03">Last updated 2026-12-03</time> · iOS 16 – iOS 26</p>
+        <p className="text-sm text-ink-soft mb-8"><time dateTime="2026-12-05">Last updated 2026-12-05</time> · iOS 16 – iOS 26</p>
 
         <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">

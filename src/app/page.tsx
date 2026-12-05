@@ -41,8 +41,9 @@ const HOME_FAQ = [
   },
 ] as const;
 
-/** 首页「指南」区链到的 20 篇核心文章（偶数 2 列对齐，覆盖 7 大海外社媒蓝海搬运、全部 SEO/GEO 现金牛、高转化截图与朋友贴纸拖放护城河）。 */
+/** 首页「指南」区链到的 24 篇核心文章（偶数 2 列对齐，覆盖动图双轨排障、7 大海外社媒蓝海搬运、全部 SEO/GEO 现金牛、高转化截图与朋友贴纸拖放护城河）。 */
 const HOME_GUIDES = [
+  "/blog/why-imessage-gifs-stop-moving-send-as-still-image",
   "/blog/search-imessage-stickers-and-gifs-offline",
   "/blog/save-tiktok-gifs-to-imessage",
   "/blog/save-stickers-to-camera-roll",

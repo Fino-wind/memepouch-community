@@ -56,6 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/compare", "monthly", 0.7),
     entry("/tools/imessage-sticker-checker", "monthly", 0.8),
     entry("/blog", "weekly", 0.7),
+    entry("/blog/why-imessage-gifs-stop-moving-send-as-still-image", "monthly", 0.9),
     entry("/blog/search-imessage-stickers-and-gifs-offline", "monthly", 0.9),
     entry("/blog/best-video-to-gif-apps-iphone-no-watermark", "monthly", 0.9),
     entry("/blog/sticker-ly-alternative-for-imessage", "monthly", 0.8),

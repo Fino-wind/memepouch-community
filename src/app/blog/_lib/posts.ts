@@ -13,6 +13,13 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    href: "/blog/why-imessage-gifs-stop-moving-send-as-still-image",
+    title: "Why iMessage GIFs Stop Moving on iPhone (500KB vs 10MB)",
+    description:
+      "GIF sending as a still image in iMessage? Understand Apple's 500 KB MSSticker cap vs 10 MB attachment limit, 50 fps GIF89a clamping, drag-saving animated stickers, and 7-frame offline AI search.",
+    badge: "New · 2026-12-05",
+  },
+  {
     href: "/blog/search-imessage-stickers-and-gifs-offline",
     title: "Search iMessage Stickers & GIFs Offline by Mood or Text",
     description:

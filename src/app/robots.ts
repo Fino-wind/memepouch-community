@@ -7,6 +7,8 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: "*", allow: "/" },
+      { userAgent: "Bingbot", allow: "/" },
+      { userAgent: "msnbot", allow: "/" },
       { userAgent: "OAI-SearchBot", allow: "/" },
       { userAgent: "ChatGPT-User", allow: "/" },
       { userAgent: "GPTBot", allow: "/" },
