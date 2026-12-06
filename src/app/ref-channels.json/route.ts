@@ -18,8 +18,21 @@ const BUCKET: Record<string, string> = {
   "Organic Video": "social",
 };
 
-// 我们自己定的 utm_source，PostHog 的名单不可能有：public/llms.txt 里的链接带它。
-const OURS: Record<string, string> = { ai_agent_llmstxt: "ai" };
+// 我们自己定的 utm_source + 补齐 PostHog 上游漏掉的裸 AI 来源名（如 Perplexity 实发 utm_source=perplexity，
+// 而上游 channel_definitions.json 只列了 perplexity.ai / ai.perplexity.app，漏了裸词导致被归成 site_web）。
+const OURS: Record<string, string> = {
+  ai_agent_llmstxt: "ai",
+  perplexity: "ai",
+  kimi: "ai",
+  poe: "ai",
+  mistral: "ai",
+  qwen: "ai",
+  doubao: "ai",
+  genspark: "ai",
+  phind: "ai",
+  openai: "ai",
+  anthropic: "ai",
+};
 
 // 每一行：[来源或 medium, "source" | "medium", 域名类型, 付费类型, 自然流量类型, 是否 app 包名]
 type Row = [string, string, string | null, string | null, string | null, boolean];

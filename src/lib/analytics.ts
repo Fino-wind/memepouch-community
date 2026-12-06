@@ -15,14 +15,48 @@ const AI_ENGINES: Record<string, string> = {
   "chat.openai.com": "chatgpt",
   "openai.com": "chatgpt",
   "perplexity.ai": "perplexity",
+  "ai.perplexity.app": "perplexity",
+  "perplexity.app": "perplexity",
   "claude.ai": "claude",
+  "anthropic.com": "claude",
   "gemini.google.com": "gemini",
   "copilot.microsoft.com": "copilot",
+  "copilot.cloud.microsoft": "copilot",
   "grok.com": "grok",
   "poe.com": "poe",
   "you.com": "you",
   "phind.com": "phind",
   "genspark.ai": "genspark",
+  "deepseek.com": "deepseek",
+  "kimi.com": "kimi",
+  "mistral.ai": "mistral",
+  "qwen.ai": "qwen",
+  "doubao.com": "doubao",
+  "duck.ai": "duckai",
+  "meta.ai": "meta_ai",
+  "felo.ai": "felo",
+};
+
+/** Exact bare UTM token aliases (deliberately excludes ambiguous words like "you"). */
+const AI_UTM_ALIASES: Record<string, string> = {
+  chatgpt: "chatgpt",
+  openai: "chatgpt",
+  perplexity: "perplexity",
+  claude: "claude",
+  anthropic: "claude",
+  gemini: "gemini",
+  copilot: "copilot",
+  grok: "grok",
+  poe: "poe",
+  phind: "phind",
+  genspark: "genspark",
+  deepseek: "deepseek",
+  kimi: "kimi",
+  mistral: "mistral",
+  qwen: "qwen",
+  doubao: "doubao",
+  duckai: "duckai",
+  felo: "felo",
 };
 
 export interface AiSourceDetection {
@@ -33,6 +67,7 @@ export interface AiSourceDetection {
 
 /**
  * 检测当前访问是否来自 AI 引擎推荐或大模型语料投喂 (llms.txt)
+ * 严格使用整词/域名后缀匹配，杜绝 utm_source=youtube 误中 you.com 或 poetry 误中 poe。
  */
 export function detectAiSource(): AiSourceDetection {
   if (typeof window === "undefined") {
@@ -40,21 +75,32 @@ export function detectAiSource(): AiSourceDetection {
   }
 
   const q = new URLSearchParams(window.location.search);
-  const utm = (q.get("utm_source") || q.get("ref") || q.get("source") || "").toLowerCase();
+  const utm = (q.get("utm_source") || q.get("ref") || q.get("source") || "").trim().toLowerCase();
 
-  // 1. 命中我们自己埋在 llms.txt、MCP 或 Prompt 中的专属来源
-  if (utm.includes("llmstxt") || utm.includes("ai_agent")) {
-    return { isAi: true, engine: "llmstxt_agent", rawSource: utm };
-  }
+  if (utm) {
+    // 1. 命中我们自己埋在 llms.txt、MCP 或 Prompt 中的专属来源
+    if (utm.includes("llmstxt") || utm.includes("ai_agent")) {
+      return { isAi: true, engine: "llmstxt_agent", rawSource: utm };
+    }
 
-  // 2. 检查 utm_source 是否直接是 AI 引擎名或域名
-  for (const [domain, name] of Object.entries(AI_ENGINES)) {
-    if (utm === name || utm === domain || utm.includes(name) || utm.includes(domain)) {
-      return { isAi: true, engine: name, rawSource: utm };
+    // 2. 精确域名/子域匹配（如 chatgpt.com、perplexity.ai、you.com）
+    const utmHost = utm.replace(/^www\./, "");
+    for (const [domain, name] of Object.entries(AI_ENGINES)) {
+      if (utmHost === domain || utmHost.endsWith("." + domain)) {
+        return { isAi: true, engine: name, rawSource: utm };
+      }
+    }
+
+    // 3. 按分隔符拆词精确匹配裸引擎名（排除 you 防误伤 youtube）
+    const tokens = utm.split(/[^a-z0-9]+/).filter(Boolean);
+    for (const tok of tokens) {
+      if (AI_UTM_ALIASES[tok]) {
+        return { isAi: true, engine: AI_UTM_ALIASES[tok], rawSource: utm };
+      }
     }
   }
 
-  // 3. 检查 referrer 域名
+  // 4. 检查 referrer 域名（严格后缀锚定）
   let refHost = "";
   try {
     refHost = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, "");
@@ -71,6 +117,23 @@ export function detectAiSource(): AiSourceDetection {
   }
 
   return { isAi: false, engine: null, rawSource: "" };
+}
+
+/** 读取当前 session 已记忆的 AI 来源（防止 SPA 导航丢掉 URL 参数后覆写 AI 属性）。 */
+export function getSessionAiSource(): AiSourceDetection {
+  const live = detectAiSource();
+  if (live.isAi) return live;
+  if (typeof window !== "undefined") {
+    try {
+      const saved = sessionStorage.getItem(AI_SESSION_KEY);
+      if (saved) {
+        return { isAi: true, engine: saved, rawSource: saved };
+      }
+    } catch {
+      // safe
+    }
+  }
+  return live;
 }
 
 /**
@@ -152,23 +215,40 @@ export function initPostHog(): void {
         // Safari private mode safe
       }
 
-      // 如果已有归因桶，直接注入
+      // 清除旧版本误写入 localStorage 的持久化归因桶，改为 session 级注入
+      ph.unregister("appstore_ct");
       try {
         const ct = sessionStorage.getItem(CT_SESSION_KEY);
         if (ct) {
-          ph.register({ appstore_ct: ct });
+          ph.register_for_session({ appstore_ct: ct });
         }
       } catch {
         // safe
       }
 
-      // ──────────────── 5. AI 推荐来源 Super Properties 注入 ────────────────
+      // ──────────────── 5. AI 推荐来源 Session Super Properties 注入 ────────────────
+      // 清除旧版本误写入 localStorage 的持久化 AI 属性，改为仅当前 session 生效，防止后续自然搜索/直接访问被污染
+      ph.unregister("is_ai_referral");
+      ph.unregister("ai_source_engine");
       const ai = detectAiSource();
       if (ai.isAi && ai.engine) {
-        ph.register({
+        try {
+          sessionStorage.setItem(AI_SESSION_KEY, ai.engine);
+        } catch {
+          // safe
+        }
+        ph.register_for_session({
           is_ai_referral: true,
           ai_source_engine: ai.engine,
         });
+      } else {
+        const savedAi = getSessionAiSource();
+        if (savedAi.isAi && savedAi.engine) {
+          ph.register_for_session({
+            is_ai_referral: true,
+            ai_source_engine: savedAi.engine,
+          });
+        }
       }
     },
   });
@@ -214,14 +294,14 @@ export function trackAppStoreClick(props: AppStoreClickProps): void {
     }
   }
 
-  const ai = detectAiSource();
+  const ai = getSessionAiSource();
 
   const payload = {
     location: props.location,
     page_path: currentPath,
     page_title: props.page_title || document.title,
     blog_slug: detectedSlug,
-    ct: ct || "direct",
+    ct: ct || (ai.isAi ? "ai" : "site_web"),
     pt: APP_STORE_PT,
     target_url: props.target_url,
     referrer: document.referrer || undefined,
@@ -320,7 +400,7 @@ export function trackBlogReadStarted(slug: string): void {
 export function trackContentCopied(copiedSnippet: string, charCount: number): void {
   if (typeof window === "undefined") return;
 
-  const ai = detectAiSource();
+  const ai = getSessionAiSource();
 
   const payload = {
     copied_length: charCount,

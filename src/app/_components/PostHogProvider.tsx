@@ -107,7 +107,7 @@ export default function PostHogProvider() {
       }
 
       if (isProductionHost()) {
-        posthog.register({ appstore_ct: ct });
+        posthog.register_for_session({ appstore_ct: ct });
       }
 
       const all = () => {
@@ -148,13 +148,14 @@ export default function PostHogProvider() {
             look(t.source, src) ||
             look(t.medium, med) ||
             look(t.source, rh) ||
+            (ai.isAi ? "ai" : null) ||
             (src ? "site_web" : null);
 
           const finalCt = matchedCt || storedCt || (ai.isAi ? "ai" : "site_web");
           applyCt(finalCt);
         })
         .catch(() => {
-          if (storedCt) applyCt(storedCt);
+          applyCt(storedCt || (ai.isAi ? "ai" : "site_web"));
         });
     }
 
@@ -168,7 +169,7 @@ export default function PostHogProvider() {
 
       // 1. App Store 下载点击拦截
       if (anchor.href.includes("apps.apple.com")) {
-        const ct = storedCt || readStoredCt() || (ai.isAi ? "ai" : "direct");
+        const ct = storedCt || readStoredCt() || (ai.isAi ? "ai" : "site_web");
         tagAnchor(anchor, ct);
         const location = inferButtonLocation(anchor);
         trackAppStoreClick({
