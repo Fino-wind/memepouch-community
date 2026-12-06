@@ -9,11 +9,11 @@ import RelatedGuides from "../../_components/RelatedGuides";
 
 export const metadata: Metadata = buildArticleMetadata({
   path: "/blog/save-gif-from-x-twitter-to-iphone",
-  title: "How to Save a GIF from X (Twitter) on iPhone (2026)",
+  title: "How to Save a GIF from X on iPhone (2026)",
   description:
     "X has no Save GIF button and stores GIFs as MP4s. Save any X GIF to Camera Roll or iMessage on iPhone in 20s — no downloader sites, up to 50 fps.",
   publishedTime: "2026-12-02",
-  modifiedTime: "2026-12-02",
+  modifiedTime: "2026-12-06",
 });
 
 export default function ArticlePage() {
@@ -21,11 +21,11 @@ export default function ArticlePage() {
     "@context": "https://schema.org",
     "@type": "Article",
     inLanguage: "en",
-    headline: "How to Save a GIF from X (Twitter) on iPhone — Camera Roll & iMessage (2026)",
+    headline: "How to Save a GIF from X on iPhone — Camera Roll & iMessage (2026)",
     description:
-      "X (Twitter) converts uploaded GIFs into looping MP4 videos and offers no native Save GIF button on iPhone. Here is how to save any X GIF or reply meme into iMessage and Camera Roll without shady downloader sites or bots.",
+      "X converts uploaded GIFs into looping MP4 videos and offers no native Save GIF button on iPhone. Here is how to save any X GIF or reply meme into iMessage and Camera Roll without shady downloader sites or bots.",
     datePublished: "2026-12-02",
-    dateModified: "2026-12-02",
+    dateModified: "2026-12-06",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -36,13 +36,13 @@ export default function ArticlePage() {
   const HOWTO_LD = {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: "Save a GIF from X (Twitter) to iPhone Camera Roll and iMessage",
+    name: "Save a GIF from X to iPhone Camera Roll and iMessage",
     description:
-      "Screen-record any X (Twitter) GIF on iPhone, optionally crop in Photos, share into MemePouch, trim with Smart Loop into a real looping GIF up to 50 fps, and send from iMessage or save to Camera Roll.",
+      "Screen-record any X GIF on iPhone, optionally crop in Photos, share into MemePouch, trim with Smart Loop into a real looping GIF up to 50 fps, and send from iMessage or save to Camera Roll.",
     totalTime: "PT30S",
     tool: [
       { "@type": "HowToTool", name: "iPhone running iOS 16 or later" },
-      { "@type": "HowToTool", name: "X (Twitter) iOS app" },
+      { "@type": "HowToTool", name: "X iOS app" },
       { "@type": "HowToTool", name: "MemePouch (free to try)" },
     ],
     step: [
@@ -75,7 +75,7 @@ export default function ArticlePage() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "Why can't I long-press and save a GIF on X (Twitter) on iPhone?",
+        name: "Why can't I long-press and save a GIF on X on iPhone?",
         acceptedAnswer: {
           "@type": "Answer",
           text: "X does not actually serve GIF files in its iOS app — it transcodes every uploaded GIF into a muted, auto-looping MP4 video for bandwidth efficiency. Because iOS sees a video stream inside X's player instead of a static image, long-pressing does not offer a Save Image or Save GIF option.",
@@ -86,12 +86,12 @@ export default function ArticlePage() {
         name: "How do I save a GIF from X to my iPhone Camera Roll without using a website?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Screen-record the GIF on X, crop the borders in Apple Photos if needed, share the clip into MemePouch, and tap Create GIF Sticker (with Smart Loop on). Then long-press the finished GIF in MemePouch and tap Save to Photos — it exports a real looping .gif into your Camera Roll with no ads, no watermarks, and no pasting tweet links into third-party websites.",
+          text: "Screen-record the GIF on X, crop the borders in Apple Photos if needed, share the clip into MemePouch, and tap Create GIF Sticker (with Smart Loop on). Then long-press the finished GIF in MemePouch and tap Save to Photos — it exports a real looping .gif into your Camera Roll with no ads, no watermarks, and no pasting post links into third-party websites.",
         },
       },
       {
         "@type": "Question",
-        name: "Why do Twitter/X GIF downloader sites and bots fall short?",
+        name: "Why do X GIF downloader sites and bots fall short?",
         acceptedAnswer: {
           "@type": "Answer",
           text: "Web downloaders require copying post links into ad-heavy pages, fail on protected (locked) accounts or private DMs, and usually download an MP4 video instead of a real .gif file that loops inside your iMessage sticker drawer. Public @downloader bots also announce what you are saving in the replies and frequently go offline when X changes API limits.",
@@ -132,16 +132,16 @@ export default function ArticlePage() {
       />
 
       <BlogBreadcrumbs
-        current="Save a GIF from X (Twitter) on iPhone"
+        current="Save a GIF from X on iPhone"
         currentHref="/blog/save-gif-from-x-twitter-to-iphone"
       />
 
       <article>
         <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900 leading-tight">
-          How to Save a GIF from X (Twitter) on iPhone — Camera Roll &amp; iMessage (2026)
+          How to Save a GIF from X on iPhone — Camera Roll &amp; iMessage (2026)
         </h1>
         <p className="text-xs sm:text-sm text-ink-soft mb-4">
-          <time dateTime="2026-12-02">Last updated 2026-12-02</time> · iPhone (iOS 16 – iOS 26) · 3 min read
+          <time dateTime="2026-12-06">Last updated 2026-12-06</time> · iPhone (iOS 16 – iOS 26) · 3 min read
         </p>
 
         <AboveFoldCta
@@ -156,7 +156,7 @@ export default function ArticlePage() {
             Direct Answer / Save Any X GIF Without Downloader Sites
           </p>
           <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-3">
-            X (Twitter) converts every GIF into a looping MP4 video and has no native &quot;Save
+            X converts every GIF into a looping MP4 video and has no native &quot;Save
             GIF&quot; button on iPhone. Instead of pasting links into ad-filled downloader sites or
             tagging public reply bots, use <strong>MemePouch</strong> (a video-to-GIF converter and
             private iMessage meme vault for iPhone):
@@ -229,7 +229,7 @@ export default function ArticlePage() {
         </figure>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          Step-by-step: Save any X (Twitter) GIF to iMessage &amp; Camera Roll
+          Step-by-step: Save any X GIF to iMessage &amp; Camera Roll
         </h2>
 
         <h3 className="text-xl font-semibold mt-8 mb-3 text-slate-900">
@@ -346,7 +346,7 @@ export default function ArticlePage() {
         </div>
         <ul className="text-slate-700 leading-relaxed mb-8 list-disc pl-6 space-y-3">
           <li>
-            <strong>1. Pasting links into X/Twitter GIF downloader websites:</strong> Every time you
+            <strong>1. Pasting links into X GIF downloader websites:</strong> Every time you
             spot a funny reaction, you have to copy the URL, leave X, dodge full-screen ads in
             Safari, and still end up with an MP4 file in Downloads that won&apos;t loop inside your
             iMessage sticker keyboard.

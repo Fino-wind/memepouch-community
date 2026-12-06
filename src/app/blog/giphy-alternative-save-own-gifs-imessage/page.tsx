@@ -172,7 +172,7 @@ export default function ArticlePage() {
             </Link>
             ,{" "}
             <Link href="/blog/save-gif-from-x-twitter-to-iphone" className="text-pouch-deep underline">
-              X (Twitter)
+              X
             </Link>
             , and{" "}
             <Link href="/blog/save-discord-gifs-and-stickers-to-imessage" className="text-pouch-deep underline">

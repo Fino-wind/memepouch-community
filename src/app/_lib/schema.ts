@@ -7,15 +7,17 @@ export const APP_ENTITY_ID = `${SITE_URL}/#app`;
 export const SAME_AS = [
   "https://apps.apple.com/us/app/memepouch/id6763726992",
   "https://github.com/Fino-wind/memepouch-community",
+  "https://www.producthunt.com/products/memepouch",
   "https://www.tiktok.com/@finowind",
   "https://www.instagram.com/fino_wind/",
   "https://www.youtube.com/channel/UCUy40hl0RCWZ9bNYaHMWBJA",
 ] as const;
 
+// Global App Store aggregate across 14 storefronts via `mp reviews` (4.688 avg / 48 ratings; US: 4.57 / 30).
 export const APP_RATING = {
-  value: "4.5",
-  count: 25,
-  verifiedDate: "2026-11-25",
+  value: "4.69",
+  count: 48,
+  verifiedDate: "2026-12-06",
 } as const;
 
 /**
@@ -53,7 +55,7 @@ export const GLOBAL_SCHEMA_GRAPH = {
       description:
         "MemePouch is a personal private meme & sticker vault and video-to-GIF converter for iPhone. Keep whole-image stickers without auto-cutout, convert videos to 50fps looping GIFs with no watermark, save third-party stickers received in iMessage, and search 100+ memes & GIFs in your own words 100% offline.",
       publisher: { "@id": ORG_ID },
-      inLanguage: ["en", "zh-Hans", "zh-Hant"],
+      inLanguage: ["en", "es", "ja", "ko", "pt-BR", "zh-Hans", "zh-Hant"],
     },
     {
       "@type": ["SoftwareApplication", "MobileApplication"],

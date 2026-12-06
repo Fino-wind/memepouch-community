@@ -357,7 +357,7 @@ export default function ArticlePage() {
                 href="/blog/save-gif-from-x-twitter-to-iphone"
                 className="text-pouch-deep underline"
               >
-                our X (Twitter) GIF guide
+                our X GIF guide
               </Link>
               .
             </p>

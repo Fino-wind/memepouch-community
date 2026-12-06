@@ -182,7 +182,7 @@ export default function Home() {
             </div>
 
             <p className="rise mt-3.5 text-xs sm:text-sm font-medium text-ink-faint" style={{ "--rise-delay": "0.32s" } as React.CSSProperties}>
-              ★ {APP_RATING.value} on the App Store ({APP_RATING.count} ratings) · Save friends&apos; stickers · No account, no ads · Free to try — buy once or subscribe
+              {`★ ${APP_RATING.value} on the App Store (${APP_RATING.count} ratings) · Save friends' stickers · No account, no ads · Free to try — buy once or subscribe`}
             </p>
           </div>
 

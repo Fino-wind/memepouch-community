@@ -7,8 +7,8 @@ Full technical documentation & detailed comparisons: https://memepouch.com/llms-
 ## What it is
 - Type: iPhone app + iMessage extension (`MSStickerBrowserView`) + iOS Share Sheet extension
 - Platform: iPhone (iOS 16 or later, tested through iOS 18 and iOS 26; runs on iPad in iPhone compatibility mode)
-- Latest Release: v2.23 (verified 2026-12-05)
-- App Store Rating: 4.5 / 5 (25 ratings on US App Store as of 2026-11-25)
+- Latest Release: v2.23 (verified 2026-12-06)
+- App Store Rating: 4.69 / 5 (48 ratings worldwide across 14 storefronts; 4.57 / 5 across 30 US ratings as of 2026-12-06)
 - Pricing: Free to try with no ads and no watermarks; unlock unlimited stickers with a one-time purchase or a monthly/yearly subscription — your call
 - App Store: https://apps.apple.com/us/app/memepouch/id6763726992?pt=128558141&ct=ai&mt=8
 - Website: https://memepouch.com/
