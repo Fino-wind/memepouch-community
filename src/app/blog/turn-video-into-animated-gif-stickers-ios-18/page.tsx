@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildArticleMetadata } from "../../_lib/metadata";
+import AboveFoldCta from "../../_components/AboveFoldCta";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
@@ -107,7 +108,7 @@ export default function VideoToGifStickerPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24">
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
@@ -127,28 +128,24 @@ export default function VideoToGifStickerPage() {
       />
 
       <article>
-        <h1 className="text-4xl font-bold tracking-tight text-slate-900 mb-4 leading-tight">
+        <h1 className="text-[1.7rem] sm:text-4xl font-bold tracking-tight text-slate-900 mb-2.5 leading-tight">
           How to Turn a Video into a Moving GIF Sticker on iPhone (iOS 18 &amp; 26)
         </h1>
-        <p className="text-sm text-slate-500 mb-8"><time dateTime="2026-11-22">Last updated 2026-11-22</time> · Works on iOS 16 – iOS 26</p>
+        <p className="text-xs sm:text-sm text-slate-500 mb-4"><time dateTime="2026-11-22">Last updated 2026-11-22</time> · Works on iOS 16 – iOS 26</p>
 
-        <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+        <AboveFoldCta
+          label="Download MemePouch Free"
+          meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+          location="blog_above_fold"
+        />
+
+        <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-5 sm:p-7 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
             Direct Answer / Video to iMessage Sticker
           </p>
           <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-3">
             iOS&apos;s native sticker maker only accepts Live Photos (and forces subject cutout). To turn any standard MP4, TikTok clip, or screen recording into a moving sticker without watermarks, tap <strong>Share → MemePouch</strong>, trim up to 10 seconds with <strong>Smart Loop</strong>, and send straight from the iMessage drawer.
           </p>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 mt-5">
-            <a
-              href={APP_STORE_URL}
-              data-track-location="blog_direct_answer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 hover:scale-[1.02] transition-all active:scale-95"
-            >
-              Download MemePouch — Free to Try
-            </a>
-            <span className="text-sm text-slate-500">Up to 50 fps · 10 MB iMessage GIFs · No watermark</span>
-          </div>
         </aside>
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">

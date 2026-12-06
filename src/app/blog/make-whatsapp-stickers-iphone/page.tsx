@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
+import AboveFoldCta from "../../_components/AboveFoldCta";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
@@ -122,7 +123,7 @@ export default function ArticlePage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24">
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
@@ -133,10 +134,10 @@ export default function ArticlePage() {
       />
 
       <article>
-        <h1 className="text-4xl font-bold mb-4 text-slate-900">
+        <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900">
           How to make WhatsApp stickers on iPhone from your own memes
         </h1>
-        <p className="text-sm text-slate-500 mb-8">
+        <p className="text-xs sm:text-sm text-slate-500 mb-4">
           <time dateTime="2026-11-22">Last updated 2026-11-22</time> · iOS 16 – iOS 26 ·{" "}
           <Link href="/blog/zh/make-whatsapp-stickers-iphone" hrefLang="zh-Hans" className="text-blue-600 hover:underline">
             简体中文
@@ -146,6 +147,12 @@ export default function ArticlePage() {
             繁體中文
           </Link>
         </p>
+
+        <AboveFoldCta
+          label="Download MemePouch Free"
+          meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+          location="blog_above_fold"
+        />
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
           WhatsApp has no built-in way to turn your own photos and GIFs into stickers on
@@ -160,18 +167,6 @@ export default function ArticlePage() {
           covers both apps.
         </p>
 
-        <div className="my-10 p-6 bg-cream border border-slate-200 rounded-2xl">
-          <div className="text-sm uppercase tracking-wider text-slate-500 font-semibold mb-2">Get it</div>
-          <h2 className="text-2xl font-semibold text-slate-900 mb-2">MemePouch on the App Store</h2>
-          <p className="text-slate-600 mb-4">iPhone only · iOS 16+ · WhatsApp export is free</p>
-          <a
-            href={APP_STORE_URL}
-            data-track-location="blog_direct_answer"
-            className="inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-700 transition"
-          >
-            Download MemePouch →
-          </a>
-        </div>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
           Make a WhatsApp sticker pack, step by step

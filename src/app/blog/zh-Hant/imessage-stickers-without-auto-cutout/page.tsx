@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildArticleMetadata } from "../../../_lib/metadata";
 import Link from "next/link";
+import AboveFoldCta from "../../../_components/AboveFoldCta";
 import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../../site";
@@ -139,7 +140,7 @@ export default function ArticlePage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-32 pb-24" lang="zh-Hant">
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24" lang="zh-Hant">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
@@ -151,10 +152,10 @@ export default function ArticlePage() {
           guidesLabel="教學"
           homeLabel="首頁"
         />
-        <h1 className="text-4xl font-bold mb-6 text-slate-900 leading-tight">
+        <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900 leading-tight">
           不自動去背的 iMessage 貼圖：保留整張原圖
         </h1>
-        <p className="text-sm text-slate-500 mb-8">
+        <p className="text-xs sm:text-sm text-slate-500 mb-4">
           <time dateTime="2026-11-22">更新於 2026-11-22</time> · iOS 16 – iOS 26 · iPhone 適用 ·{" "}
           <Link
             href="/blog/imessage-stickers-without-auto-cutout"
@@ -173,6 +174,12 @@ export default function ArticlePage() {
           </Link>
         </p>
 
+        <AboveFoldCta
+          label="免費下載 MemePouch"
+          meta="iPhone · iOS 16+ · 免費試用 · 買斷或訂閱任選"
+          location="blog_above_fold"
+        />
+
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
           你在「相片」裡長按一張迷因，點「加入貼圖」。iOS 跑了一段主體偵測的小動畫，
           結果——笑點不見了。反應臉留下來，但「上方那行字」被吃掉了。手裡舉的牌子被切掉。
@@ -184,7 +191,7 @@ export default function ArticlePage() {
           走另一條完全不經過系統去背流程的貼圖包流程。
         </p>
 
-        <aside className="not-prose mb-12 rounded-3xl border border-slate-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+        <aside className="not-prose mb-12 rounded-3xl border border-slate-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-5 sm:p-7 shadow-sm">
           <p className="text-sm font-semibold uppercase tracking-wide text-slate-500 mb-3">
             一句話答案
           </p>
@@ -192,18 +199,6 @@ export default function ArticlePage() {
             iOS 的「加入貼圖」一定會自動去背，沒辦法關。要保留整張原圖，就用第三方貼圖包
             App（例如 <strong>MemePouch</strong>）匯入——靜態貼圖照樣能黏訊息泡泡，GIF 則以完整附件傳送。
           </p>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <a
-              href={APP_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track-location="blog_direct_answer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition"
-            >
-              到 App Store 下載 MemePouch
-            </a>
-            <span className="text-sm text-slate-500">iPhone · iOS 16 – iOS 26 · 免費試用 · 支援買斷或訂閱</span>
-          </div>
         </aside>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">

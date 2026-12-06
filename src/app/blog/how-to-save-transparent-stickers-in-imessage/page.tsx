@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildArticleMetadata } from "../../_lib/metadata";
+import AboveFoldCta from "../../_components/AboveFoldCta";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
@@ -107,7 +108,7 @@ export default function TransparentStickersPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24">
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
@@ -127,10 +128,16 @@ export default function TransparentStickersPage() {
       />
 
       <article>
-        <h1 className="text-4xl font-bold tracking-tight text-slate-900 mb-4 leading-tight">
+        <h1 className="text-[1.7rem] sm:text-4xl font-bold tracking-tight text-slate-900 mb-2.5 leading-tight">
           How to save transparent stickers in iMessage (without the white background box)
         </h1>
-        <p className="text-sm text-slate-500 mb-8"><time dateTime="2026-11-22">Last updated 2026-11-22</time> · Works on iOS 16 – iOS 26</p>
+        <p className="text-xs sm:text-sm text-slate-500 mb-4"><time dateTime="2026-11-22">Last updated 2026-11-22</time> · Works on iOS 16 – iOS 26</p>
+
+        <AboveFoldCta
+          label="Download MemePouch Free"
+          meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+          location="blog_above_fold"
+        />
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
           You spent time clipping an image or downloaded a transparent PNG meme from Discord, but
@@ -146,24 +153,6 @@ export default function TransparentStickersPage() {
           iMessage in under a minute.
         </p>
 
-        <div className="my-10 p-6 bg-cream border border-slate-200 rounded-2xl">
-          <div className="text-sm uppercase tracking-wider text-slate-500 font-semibold mb-2">
-            The Fix
-          </div>
-          <h2 className="text-2xl font-semibold text-slate-900 mb-2">
-            MemePouch on the App Store
-          </h2>
-          <p className="text-slate-600 mb-4">
-            Zero auto-cutout · True RGBA transparency · iMessage keyboard extension included
-          </p>
-          <a
-            href={APP_STORE_URL}
-            data-track-location="blog_direct_answer"
-            className="inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-700 transition"
-          >
-            Download MemePouch free →
-          </a>
-        </div>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
           Why Apple ruins transparent stickers on iOS 17 & 18

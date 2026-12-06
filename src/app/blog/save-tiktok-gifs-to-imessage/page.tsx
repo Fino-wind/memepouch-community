@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildArticleMetadata } from "../../_lib/metadata";
 import { cashCowLanguages } from "../_lib/i18n/hreflang";
 import Link from "next/link";
+import AboveFoldCta from "../../_components/AboveFoldCta";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
@@ -118,7 +119,7 @@ export default function ArticlePage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24">
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
@@ -138,15 +139,21 @@ export default function ArticlePage() {
       />
 
       <article>
-        <h1 className="text-4xl font-bold mb-4 text-slate-900 leading-tight">
+        <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900 leading-tight">
           How to Get &amp; Save TikTok Stickers and GIFs on iMessage (2026)
         </h1>
-        <p className="text-sm text-ink-soft mb-8">
+        <p className="text-xs sm:text-sm text-ink-soft mb-4">
           <time dateTime="2026-12-03">Last updated 2026-12-03</time> · iPhone (iOS 16 – iOS 26) · 2 min read
         </p>
 
+        <AboveFoldCta
+          label="Download MemePouch Free"
+          meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+          location="blog_above_fold"
+        />
+
         {/* Direct Answer Box */}
-        <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+        <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-5 sm:p-7 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
             Direct Answer / 10-Second Flow
           </p>
@@ -169,18 +176,6 @@ export default function ArticlePage() {
               up to 10s with Smart Loop → send from your iMessage keyboard drawer forever.
             </li>
           </ul>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <a
-              href={APP_STORE_URL}
-              data-track-location="blog_direct_answer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 hover:scale-[1.02] transition-all active:scale-95"
-            >
-              Download MemePouch — Free to Try
-            </a>
-            <span className="text-sm text-ink-soft">
-              iPhone · iOS 16+ · No watermark · No auto-cutout
-            </span>
-          </div>
           <p className="mt-4 pt-4 border-t border-blue-100 text-xs sm:text-sm text-slate-600">
             Want to save TikTok stickers directly to your <strong>iPhone Camera Roll / Phone Photos</strong> instead of iMessage? Read our dedicated{" "}
             <Link

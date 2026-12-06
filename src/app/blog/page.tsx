@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AboveFoldCta from "../_components/AboveFoldCta";
 import { buildPageMetadata } from "../_lib/metadata";
 import Link from "next/link";
 import { siteUrl } from "../site";
@@ -80,18 +81,23 @@ const SECTIONS = [
 
 export default function BlogIndexPage() {
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-36 pb-8">
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(COLLECTION_LD) }}
       />
-      <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-ink mb-6">
+      <h1 className="text-[1.85rem] sm:text-4xl md:text-5xl font-bold tracking-tight text-ink mb-2.5 leading-tight">
         Blog &amp; Tutorials
       </h1>
-      <p className="text-lg text-ink-soft mb-8">
+      <p className="text-base sm:text-lg text-ink-soft mb-4">
         Learn how to get the most out of your iPhone&apos;s iMessage experience,
         organize your memes, and create custom stickers from photos and videos.
       </p>
+      <AboveFoldCta
+        label="Download MemePouch Free"
+        meta="iPhone · iOS 16+ · Full-frame stickers & 50fps GIFs"
+        location="blog_index_cta"
+      />
 
       <div className="mb-12 rounded-2xl border border-blue-200 bg-blue-50/60 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>

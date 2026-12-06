@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AboveFoldCta from "../_components/AboveFoldCta";
 import { buildPageMetadata } from "../_lib/metadata";
 import { APP_STORE_URL } from "../site";
 
@@ -124,17 +125,22 @@ const FAQ_LD = {
 
 export default function FAQPage() {
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-36 pb-8">
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
       />
-      <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-ink mb-4">
+      <h1 className="text-[1.85rem] sm:text-4xl md:text-5xl font-bold tracking-tight text-ink mb-2.5 leading-tight">
         Frequently asked questions
       </h1>
-      <p className="text-lg text-ink-soft mb-12">
+      <p className="text-base sm:text-lg text-ink-soft mb-4">
         Everything about importing, saving, formats, and pricing — straight answers, no fluff.
       </p>
+      <AboveFoldCta
+        label="Download MemePouch Free"
+        meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+        location="faq_cta"
+      />
       <div className="space-y-4">
         {QA.map(({ q, a }, i) => (
           <details

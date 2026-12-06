@@ -28,7 +28,7 @@ export default function BlogBreadcrumbs({
       />
       <nav
         aria-label="Breadcrumb"
-        className="not-prose text-sm text-ink-soft mb-6 flex flex-wrap items-center gap-2"
+        className="not-prose text-xs sm:text-sm text-ink-soft mb-3 flex flex-wrap items-center gap-1.5 sm:gap-2"
       >
         <Link href="/" className="hover:text-ink transition-colors">
           {homeLabel}

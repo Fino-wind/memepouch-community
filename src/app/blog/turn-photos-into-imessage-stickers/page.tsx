@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
+import AboveFoldCta from "../../_components/AboveFoldCta";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
@@ -33,7 +34,7 @@ export default function ArticlePage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24">
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
@@ -45,28 +46,24 @@ export default function ArticlePage() {
       />
 
       <article>
-        <h1 className="text-4xl font-bold mb-4 text-slate-900">
+        <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900">
           How to turn photos into iMessage stickers in 2026
         </h1>
-        <p className="text-sm text-slate-500 mb-8"><time dateTime="2026-11-22">Last updated 2026-11-22</time> · iOS 16 – iOS 26</p>
+        <p className="text-xs sm:text-sm text-slate-500 mb-4"><time dateTime="2026-11-22">Last updated 2026-11-22</time> · iOS 16 – iOS 26</p>
 
-        <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+        <AboveFoldCta
+          label="Download MemePouch Free"
+          meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+          location="blog_above_fold"
+        />
+
+        <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-5 sm:p-7 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
             Direct Answer / Full-Frame Stickers in 30s
           </p>
           <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-4">
             Open <strong>MemePouch</strong>, tap <strong>Import from Photos</strong> (up to 30 images or GIFs at once), or use the Share Sheet from anywhere — your photos become full-frame iMessage stickers with zero forced auto-cutout.
           </p>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <a
-              href={APP_STORE_URL}
-              data-track-location="blog_direct_answer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition"
-            >
-              Download MemePouch — Free to Try
-            </a>
-            <span className="text-sm text-slate-500">Full frame · 50 fps GIFs · iOS 16+</span>
-          </div>
         </aside>
 
         <p className="text-lg text-slate-600 mb-6 leading-relaxed">

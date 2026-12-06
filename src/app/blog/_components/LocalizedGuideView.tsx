@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AboveFoldCta from "../../_components/AboveFoldCta";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import RelatedGuides from "../../_components/RelatedGuides";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
@@ -87,7 +88,7 @@ export default function LocalizedGuideView({ guide }: { guide: LocalizedGuideDat
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24" lang={guide.lang}>
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24" lang={guide.lang}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
@@ -109,16 +110,16 @@ export default function LocalizedGuideView({ guide }: { guide: LocalizedGuideDat
       />
 
       <article>
-        <h1 className="text-3xl sm:text-4xl font-bold mb-4 text-slate-900 leading-tight">
+        <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900 leading-tight">
           {guide.h1}
         </h1>
-        <p className="text-sm text-ink-soft mb-4">
+        <p className="text-xs sm:text-sm text-ink-soft mb-2.5">
           <time dateTime={guide.updatedDate}>{guide.updatedLabel}</time> · iPhone (iOS 16 – iOS 26)
         </p>
 
         <nav
           aria-label="Languages"
-          className="not-prose mb-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-soft"
+          className="not-prose mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-soft"
         >
           {LANG_SWITCH_LABELS.map((item) => {
             const target = `/blog${item.prefix}/${guide.slug}`;
@@ -140,30 +141,26 @@ export default function LocalizedGuideView({ guide }: { guide: LocalizedGuideDat
           })}
         </nav>
 
-        <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+        <AboveFoldCta
+          label={guide.ctaPrimary}
+          meta={guide.ctaMeta}
+          location="blog_above_fold"
+        />
+
+        <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-5 sm:p-7 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
             {guide.directAnswerBadge}
           </p>
           <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-4">
             {guide.directAnswerLead}
           </p>
-          <ul className="space-y-2 text-sm sm:text-base text-slate-800 mb-5 list-disc pl-5">
+          <ul className="space-y-2 text-sm sm:text-base text-slate-800 list-disc pl-5">
             {guide.directAnswerBullets.map((b) => (
               <li key={b.label}>
                 <strong>{b.label}:</strong> {b.text}
               </li>
             ))}
           </ul>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <a
-              href={APP_STORE_URL}
-              data-track-location="blog_direct_answer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 hover:scale-[1.02] transition-all active:scale-95"
-            >
-              {guide.ctaPrimary}
-            </a>
-            <span className="text-sm text-ink-soft">{guide.ctaMeta}</span>
-          </div>
         </aside>
 
         <h2 className="text-2xl font-semibold mt-12 mb-5 text-slate-900">

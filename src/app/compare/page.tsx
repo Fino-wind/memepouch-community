@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AboveFoldCta from "../_components/AboveFoldCta";
 import { buildPageMetadata } from "../_lib/metadata";
 import Link from "next/link";
 import { APP_STORE_URL } from "../site";
@@ -123,16 +124,22 @@ export default function ComparePage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-6 pt-36 pb-8">
+    <div className="max-w-4xl mx-auto px-6 pt-20 sm:pt-24 pb-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(COMPARE_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
 
-      <h1 className="text-4xl font-bold mb-3 text-ink">
+      <h1 className="text-[1.75rem] sm:text-4xl font-bold mb-2 text-ink leading-tight">
         MemePouch vs other iMessage sticker apps
       </h1>
-      <p className="text-sm text-ink-soft mb-8">Honest comparison · Last updated 2026-11-25</p>
+      <p className="text-xs sm:text-sm text-ink-soft mb-4">Honest comparison · Last updated 2026-11-25</p>
 
-      <p className="text-lg text-ink-soft mb-6 leading-relaxed">
+      <AboveFoldCta
+        label="Try MemePouch Free on iPhone"
+        meta="iOS 16+ · Full-frame stickers · 50fps GIFs · Free to try"
+        location="compare_cta"
+      />
+
+      <p className="text-base sm:text-lg text-ink-soft mb-6 leading-relaxed">
         Most sticker-app comparison pages exist to sell you something. This one is written by the
         developer of MemePouch. I&apos;ll tell you where MemePouch wins, where another app is a
         better fit, and what MemePouch deliberately doesn&apos;t do.
@@ -440,9 +447,7 @@ export default function ComparePage() {
         </div>
         <a
           href={APP_STORE_URL}
-          data-track-location="compare_cta"
-          target="_blank"
-          rel="noopener noreferrer"
+          data-track-location="compare_bottom_cta"
           className="inline-flex items-center justify-center gap-2 rounded-full bg-paper px-6 py-3 text-sm font-semibold text-ink shadow-md hover:bg-sun transition self-start sm:self-auto whitespace-nowrap"
         >
           Download MemePouch →

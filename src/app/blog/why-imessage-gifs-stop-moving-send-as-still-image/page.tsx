@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildArticleMetadata } from "../../_lib/metadata";
+import AboveFoldCta from "../../_components/AboveFoldCta";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import RelatedGuides from "../../_components/RelatedGuides";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
@@ -91,7 +92,7 @@ export default function WhyIMessageGifsStopMovingPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24">
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA_GRAPH) }}
@@ -103,17 +104,23 @@ export default function WhyIMessageGifsStopMovingPage() {
       />
 
       <article>
-        <h1 className="text-4xl font-bold mb-4 text-ink leading-tight">
+        <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-ink leading-tight">
           Why Do Animated GIFs and Stickers Stop Moving in iMessage on iPhone?
           (500 KB vs 10 MB Fix)
         </h1>
-        <p className="text-sm text-ink-soft mb-8">
+        <p className="text-xs sm:text-sm text-ink-soft mb-4">
           <time dateTime="2026-12-05">Published 2026-12-05</time> · iPhone (iOS
           16 – iOS 26) · 6 min read
         </p>
 
+        <AboveFoldCta
+          label="Download MemePouch Free"
+          meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+          location="blog_above_fold"
+        />
+
         {/* Direct Answer / Verdict */}
-        <aside className="not-prose mb-10 pouch-card p-6 sm:p-8 border-pouch/25 bg-cream">
+        <aside className="not-prose mb-10 pouch-card p-5 sm:p-7 border-pouch/25 bg-cream">
           <p className="text-xs font-bold uppercase tracking-wider text-pouch-deep mb-2">
             Direct Answer / 500 KB vs 10 MB Dual-Track Fix
           </p>
@@ -146,14 +153,7 @@ export default function WhyIMessageGifsStopMovingPage() {
             (≤10 MB, raw frames preserved), paired with a 7-tier 50 fps GIF
             encoder and 100% offline 7-frame Neural Engine search.
           </p>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <a
-              href={APP_STORE_URL}
-              data-track-location="blog_direct_answer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper shadow-md hover:bg-pouch transition whitespace-nowrap shrink-0"
-            >
-              Download MemePouch — Free to Try
-            </a>
+          <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/tools/imessage-sticker-checker"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-paper px-5 py-3 text-sm font-semibold text-ink hover:border-pouch transition whitespace-nowrap shrink-0"

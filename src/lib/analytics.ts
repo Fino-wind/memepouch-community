@@ -264,10 +264,22 @@ export interface AppStoreClickProps {
     | "hero_primary"
     | "promo_video_cta"
     | "bottom_banner"
+    | "blog_above_fold"
+    | "blog_direct_answer"
+    | "blog_direct_answer_card"
+    | "blog_bottom_cta"
     | "blog_banner"
     | "blog_inline"
+    | "blog_index_cta"
     | "faq_cta"
+    | "faq_bottom_cta"
     | "compare_cta"
+    | "compare_bottom_cta"
+    | "tool_cta"
+    | "tool_checker_cta"
+    | "footer_cta"
+    | "footer_link"
+    | "not_found_cta"
     | "unknown";
   page_path?: string;
   page_title?: string;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
+import AboveFoldCta from "../../_components/AboveFoldCta";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, SITE_URL, siteUrl } from "../../site";
@@ -120,7 +121,7 @@ export default function BestVideoToGifAppsPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24">
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA_GRAPH) }}
@@ -132,15 +133,21 @@ export default function BestVideoToGifAppsPage() {
       />
 
       <article>
-        <h1 className="text-4xl font-bold mb-4 text-slate-900 leading-tight">
+        <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900 leading-tight">
           Best Video to GIF Apps for iPhone Without a Watermark (2026 Comparison)
         </h1>
-        <p className="text-sm text-ink-soft mb-8">
+        <p className="text-xs sm:text-sm text-ink-soft mb-4">
           <time dateTime="2026-11-25">Last updated 2026-11-25</time> · iPhone (iOS 16 – iOS 26) · Written by the developer of MemePouch
         </p>
 
+        <AboveFoldCta
+          label="Download MemePouch Free"
+          meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+          location="blog_above_fold"
+        />
+
         {/* Direct Answer / Verdict Box */}
-        <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+        <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-5 sm:p-7 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
             Direct Answer / Verdict
           </p>
@@ -174,18 +181,6 @@ export default function BestVideoToGifAppsPage() {
             purpose-built on-device iPhone tool for high-FPS, seamless-looping GIFs ready to send
             in iMessage and WhatsApp with zero watermarks.
           </p>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <a
-              href={APP_STORE_URL}
-              data-track-location="blog_direct_answer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 hover:scale-[1.02] transition-all active:scale-95"
-            >
-              Download MemePouch — Free to Try
-            </a>
-            <span className="text-sm text-ink-soft">
-              iPhone · iOS 16+ · Up to 50 fps · Zero watermarks
-            </span>
-          </div>
         </aside>
 
         <p className="text-lg text-slate-700 mb-8 leading-relaxed">

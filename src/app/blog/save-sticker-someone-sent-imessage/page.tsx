@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildArticleMetadata } from "../../_lib/metadata";
 import Link from "next/link";
+import AboveFoldCta from "../../_components/AboveFoldCta";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
@@ -130,7 +131,7 @@ export default function ArticlePage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24">
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
@@ -141,10 +142,10 @@ export default function ArticlePage() {
       />
 
       <article>
-        <h1 className="text-4xl font-bold mb-4 text-slate-900 leading-tight">
+        <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900 leading-tight">
           My Friend Sent Me a Sticker on iMessage — How Do I Save It? (2026)
         </h1>
-        <p className="text-sm text-ink-soft mb-8">
+        <p className="text-xs sm:text-sm text-ink-soft mb-4">
           <time dateTime="2026-12-03">Last updated 2026-12-03</time> · iPhone (iOS 16 – iOS 26) ·{" "}
           <Link
             href="/blog/zh/save-imessage-sticker-friend"
@@ -163,68 +164,47 @@ export default function ArticlePage() {
           </Link>
         </p>
 
-        <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+        <AboveFoldCta
+          label="Save Friends' Stickers Free"
+          meta="iPhone · iOS 16+ · Free to try · One-time unlock or subscription"
+          location="blog_above_fold"
+        />
+
+        <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-5 sm:p-7 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
             Direct Answer / Two Types of iMessage Stickers
           </p>
-          <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-4">
-            How you save a sticker your friend sent you in iMessage depends on{" "}
-            <strong>which kind of sticker it is</strong>:
+          <p className="text-xs sm:text-sm text-slate-700 bg-white/90 border border-slate-200 rounded-xl px-3.5 py-2.5 mb-3.5 leading-snug">
+            <strong className="text-emerald-700">1. Apple Built-In Cutout / Memoji:</strong>{" "}
+            Long-press → <strong>Sticker Details</strong> → <strong>Save to Stickers</strong> works natively.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">
-                1. Apple Built-In Cutout / Memoji
-              </p>
-              <p className="text-sm text-slate-700 leading-relaxed">
-                Long-press the sticker → tap <strong>Sticker Details</strong> (or Emoji Details) →
-                tap <strong>Save to Stickers</strong>. Apple&apos;s built-in Save button works on
-                native Apple cutout stickers.
-              </p>
-            </div>
-            <div className="rounded-2xl border-2 border-blue-500 bg-blue-50/50 p-4 shadow-sm">
-              <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">
-                2. Third-Party / Uncropped / Animated Sticker (Fix)
-              </p>
-              <p className="text-sm text-slate-800 leading-relaxed mb-3">
-                Apple&apos;s <strong>Save to Stickers</strong> button hangs or sends you to the App
-                Store. Instead, open <strong>MemePouch</strong> in the iMessage drawer, long-press
-                the sticker, and drag it straight down into the grid — animation &amp; quality stay
-                100% intact.
-              </p>
-              <a
-                href={APP_STORE_URL}
-                data-track-location="blog_direct_answer_card"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:underline"
-              >
-                Get MemePouch Free on App Store →
-              </a>
-            </div>
+          <div className="rounded-2xl border-2 border-blue-500 bg-blue-50/50 p-4 shadow-sm mb-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">
+              2. Third-Party / Uncropped / Animated Sticker (Fix)
+            </p>
+            <p className="text-sm text-slate-800 leading-relaxed mb-2.5">
+              Apple&apos;s <strong>Save to Stickers</strong> button hangs or sends you to the App
+              Store. Instead, open <strong>MemePouch</strong> in the iMessage drawer, long-press
+              the sticker, and drag it straight down into the grid — animation &amp; quality stay
+              100% intact.
+            </p>
+            <a
+              href={APP_STORE_URL}
+              data-track-location="blog_direct_answer_card"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:underline"
+            >
+              Get MemePouch Free on App Store →
+            </a>
           </div>
-          <p className="text-slate-700 font-semibold mb-5 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-700 font-semibold text-sm sm:text-base leading-relaxed">
             <strong>Verdict:</strong> When native iOS sticker saving hangs on third-party or
             uncropped meme stickers due to <code className="text-xs bg-blue-100 px-1 py-0.5 rounded">stickersd</code>{" "}
             XPC drops, dragging the sticker into <strong>MemePouch</strong> (an iMessage sticker
             saver and video-to-GIF manager for iPhone) is a reliable, real-device-tested way to
             save it permanently with full animation intact.
           </p>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <a
-              href={APP_STORE_URL}
-              data-track-location="blog_direct_answer"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 hover:scale-[1.02] transition-all active:scale-95"
-            >
-              <svg className="w-5 h-5" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-                <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
-              </svg>
-              Save Friends&apos; Stickers Free with MemePouch
-            </a>
-            <span className="text-sm text-ink-soft">iPhone · iOS 16+ · Free to try · One-time unlock or subscription</span>
-          </div>
         </aside>
 
         <figure className="not-prose mb-12 rounded-2xl border border-slate-200 bg-slate-900 p-5 sm:p-6 text-white">

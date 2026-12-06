@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildArticleMetadata } from "../../../_lib/metadata";
 import Link from "next/link";
+import AboveFoldCta from "../../../_components/AboveFoldCta";
 import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../../site";
@@ -122,7 +123,7 @@ export default function ArticlePage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-32 pb-24" lang="zh-Hant">
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24" lang="zh-Hant">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
@@ -134,10 +135,10 @@ export default function ArticlePage() {
           guidesLabel="教學"
           homeLabel="首頁"
         />
-        <h1 className="text-4xl font-bold mb-6 text-slate-900 leading-tight">
+        <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900 leading-tight">
           朋友傳的 iMessage 貼圖,怎麼存到自己的貼圖庫?
         </h1>
-        <p className="text-sm text-slate-500 mb-8">
+        <p className="text-xs sm:text-sm text-slate-500 mb-4">
           <time dateTime="2026-11-25">更新於 2026-11-25</time> · iOS 16 – iOS 26 · iPhone 適用 ·{" "}
           <Link
             href="/blog/save-sticker-someone-sent-imessage"
@@ -156,6 +157,12 @@ export default function ArticlePage() {
           </Link>
         </p>
 
+        <AboveFoldCta
+          label="免費下載 MemePouch"
+          meta="iPhone · iOS 16+ · 免費試用 · 買斷或訂閱任選"
+          location="blog_above_fold"
+        />
+
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
           朋友在 iMessage 傳來一張超好笑的貼圖。你長按它,等著看到「儲存至貼圖」按鈕——
           按鈕真的在那裡。你點了一下,以為這張貼圖會進到你的貼圖庫。
@@ -164,7 +171,7 @@ export default function ArticlePage() {
           結果……<strong>什麼也沒發生。</strong>畫面卡在那裡,貼圖永遠存不進去。
         </p>
 
-        <aside className="not-prose mb-12 rounded-3xl border border-slate-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+        <aside className="not-prose mb-12 rounded-3xl border border-slate-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-5 sm:p-7 shadow-sm">
           <p className="text-sm font-semibold uppercase tracking-wide text-slate-500 mb-3">
             一句話答案
           </p>
@@ -172,18 +179,6 @@ export default function ArticlePage() {
             iOS 的「儲存至貼圖」按鈕在第三方貼圖上點了會卡——是 Apple 系統 Bug,不是你操作錯。
             真正能用的方式是把貼圖<strong>拖到 MemePouch</strong>：先點開抽屜直接拖入，秒存入庫。
           </p>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <a
-              href={APP_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track-location="blog_direct_answer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition"
-            >
-              到 App Store 下載 MemePouch
-            </a>
-            <span className="text-sm text-slate-500">iPhone · iOS 16 – iOS 26 · 免費試用 · 支援買斷或訂閱</span>
-          </div>
         </aside>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">

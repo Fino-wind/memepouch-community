@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AboveFoldCta from "../../_components/AboveFoldCta";
 import { buildPageMetadata } from "../../_lib/metadata";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { siteUrl } from "../../site";
@@ -63,7 +64,7 @@ const FAQ_LD = {
 
 export default function StickerCheckerPage() {
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24">
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(TOOL_LD) }}
@@ -73,7 +74,7 @@ export default function StickerCheckerPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
       />
 
-      <nav aria-label="Breadcrumb" className="mb-6 text-xs text-ink-faint">
+      <nav aria-label="Breadcrumb" className="mb-3 text-xs text-ink-faint">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>
             <Link href="/" className="hover:text-ink transition-colors">
@@ -85,15 +86,20 @@ export default function StickerCheckerPage() {
         </ol>
       </nav>
 
-      <h1 className="text-4xl font-bold tracking-tight text-slate-900 mb-4 leading-tight">
+      <h1 className="text-[1.75rem] sm:text-4xl font-bold tracking-tight text-slate-900 mb-2.5 leading-tight">
         Free iMessage Sticker &amp; GIF Size / FPS Checker
       </h1>
-      <p className="text-base sm:text-lg text-slate-600 mb-8 leading-relaxed">
+      <p className="text-sm sm:text-base text-slate-600 mb-4 leading-relaxed">
         Instantly inspect any image, GIF, or clip against Apple&apos;s real iMessage constraints —{" "}
         <strong>500 KB static MSSticker limit</strong>, <strong>10 MB animated attachment cap</strong>,
-        exact <strong>GIF frame rate (up to 50 fps)</strong>, infinite loop header, and PNG RGBA
-        transparency. Runs 100% locally in your browser.
+        exact <strong>50 fps GIF ceiling</strong>, and PNG transparency. 100% local in your browser.
       </p>
+
+      <AboveFoldCta
+        label="Auto-Fix & Convert on iPhone with MemePouch"
+        meta="Free to try · Auto-sizes under 500 KB / 10 MB · Up to 50 fps"
+        location="tool_cta"
+      />
 
       <StickerCheckerClient />
 

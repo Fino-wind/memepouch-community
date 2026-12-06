@@ -136,15 +136,15 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_VIDEO_LD) }} />
     <div className="overflow-x-clip">
       {/* ───────────────────────── Hero ───────────────────────── */}
-      <section className="relative pt-28 pb-16 lg:pt-40 lg:pb-24 mx-auto max-w-6xl px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-14 lg:gap-8 items-center">
+      <section className="relative pt-20 pb-10 sm:pt-24 lg:pt-20 lg:pb-14 mx-auto max-w-6xl px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-10 lg:gap-8 items-center">
           <div className="text-center lg:text-left">
-            <p className="rise inline-flex items-center gap-2 rounded-full border border-line bg-cream px-4 py-1.5 text-sm font-semibold text-ink-soft mb-8 shadow-sm max-w-full" style={{ "--rise-delay": "0s" } as React.CSSProperties}>
+            <p className="rise inline-flex items-center gap-2 rounded-full border border-line bg-cream px-3.5 py-1 text-xs sm:text-sm font-semibold text-ink-soft mb-3.5 shadow-sm max-w-full" style={{ "--rise-delay": "0s" } as React.CSSProperties}>
               <span className="w-2 h-2 rounded-full bg-mint shrink-0" />
               <span>New in v2.22 · On-device AI semantic search</span>
             </p>
 
-            <h1 className="rise text-5xl md:text-6xl xl:text-7xl font-bold tracking-tight text-ink mb-8 text-balance leading-[1.05]" style={{ "--rise-delay": "0.08s" } as React.CSSProperties}>
+            <h1 className="rise text-[2.1rem] sm:text-5xl lg:text-[3.1rem] xl:text-6xl font-bold tracking-tight text-ink mb-3.5 text-balance leading-[1.06]" style={{ "--rise-delay": "0.08s" } as React.CSSProperties}>
               Apple cuts your stickers in half.{" "}
               <span className="relative inline-block text-pouch">
                 MemePouch doesn&apos;t.
@@ -154,24 +154,25 @@ export default function Home() {
               </span>
             </h1>
 
-            <p className="rise text-xl md:text-2xl text-ink-soft font-medium mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed" style={{ "--rise-delay": "0.16s" } as React.CSSProperties}>
-              MemePouch is your private meme &amp; sticker vault for iPhone. Turn any video or Live Photo into a 50fps looping GIF with no watermark, keep the whole meme intact without Apple&apos;s auto-cutout, save stickers friends send you — and when your vault hits 100+ reactions, find the exact one mid-chat with 100% offline semantic search. Free to try — buy once or subscribe, your call.
+            <p className="rise text-base sm:text-lg text-ink-soft font-medium mb-5 max-w-xl mx-auto lg:mx-0 leading-snug" style={{ "--rise-delay": "0.16s" } as React.CSSProperties}>
+              Your private meme &amp; sticker vault for iPhone — keep full-frame memes without Apple&apos;s auto-cutout, turn any video or Live Photo into a 50fps no-watermark GIF, and search 100+ reactions 100% offline.
             </p>
 
-            <div className="rise flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4" style={{ "--rise-delay": "0.24s" } as React.CSSProperties}>
+            <div className="rise flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4" style={{ "--rise-delay": "0.24s" } as React.CSSProperties}>
               <a
                 href={APP_STORE_URL}
                 data-track-location="hero_primary"
-                className="flex items-center gap-2 rounded-full bg-ink px-8 py-4 text-base font-bold text-paper shadow-lg hover:bg-pouch hover:scale-105 transition-all active:scale-95"
+                data-above-fold-cta="true"
+                className="flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm sm:text-base font-bold text-paper shadow-lg hover:bg-pouch hover:scale-105 transition-all active:scale-95"
               >
-                <svg className="w-6 h-6" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
                   <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
                 </svg>
                 Download on the App Store
               </a>
               <a
                 href="#demo-film"
-                className="inline-flex items-center gap-2 text-base font-semibold text-ink-soft hover:text-ink transition-colors px-4 py-4"
+                className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-ink-soft hover:text-ink transition-colors px-3 py-2 sm:py-3"
               >
                 <svg className="w-4 h-4 text-pouch" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M6 4.75a1 1 0 0 1 1.5-.86l12.25 7.25a1 1 0 0 1 0 1.72L7.5 20.11A1 1 0 0 1 6 19.25V4.75Z" />
@@ -180,13 +181,13 @@ export default function Home() {
               </a>
             </div>
 
-            <p className="rise mt-8 text-sm font-medium text-ink-faint" style={{ "--rise-delay": "0.32s" } as React.CSSProperties}>
-              ★ {APP_RATING.value} on the App Store ({APP_RATING.count} ratings) · No account · No ads · Everything stays on your iPhone
+            <p className="rise mt-3.5 text-xs sm:text-sm font-medium text-ink-faint" style={{ "--rise-delay": "0.32s" } as React.CSSProperties}>
+              ★ {APP_RATING.value} on the App Store ({APP_RATING.count} ratings) · Save friends&apos; stickers · No account, no ads · Free to try — buy once or subscribe
             </p>
           </div>
 
           {/* Real product, real phone */}
-          <div className="rise relative mx-auto w-full max-w-[320px] lg:max-w-[340px]" style={{ "--rise-delay": "0.2s" } as React.CSSProperties}>
+          <div className="rise relative mx-auto w-full max-w-[250px] sm:max-w-[270px] lg:max-w-[245px] xl:max-w-[290px]" style={{ "--rise-delay": "0.2s" } as React.CSSProperties}>
             <div aria-hidden="true" className="absolute -inset-10 rounded-full bg-sun/25 blur-3xl" />
             <PhoneFrame
               src="/img/app-home.webp"

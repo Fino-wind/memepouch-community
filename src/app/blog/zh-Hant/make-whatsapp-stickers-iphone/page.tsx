@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildArticleMetadata } from "../../../_lib/metadata";
+import AboveFoldCta from "../../../_components/AboveFoldCta";
 import BlogBreadcrumbs from "../../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../../site";
@@ -78,7 +79,7 @@ export default function ArticlePage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-32 pb-24" lang="zh-Hant">
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24" lang="zh-Hant">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
 
@@ -89,10 +90,16 @@ export default function ArticlePage() {
           guidesLabel="教學"
           homeLabel="首頁"
         />
-        <h1 className="text-4xl font-bold mb-6 text-slate-900">
+        <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900">
           iPhone 怎麼自製 WhatsApp 貼圖?用自己的迷因做貼圖包
         </h1>
-        <p className="text-sm text-slate-500 mb-8"><time dateTime="2026-11-22">最後更新 2026-11-22</time> · iOS 16 – iOS 26</p>
+        <p className="text-xs sm:text-sm text-slate-500 mb-4"><time dateTime="2026-11-22">最後更新 2026-11-22</time> · iOS 16 – iOS 26</p>
+
+        <AboveFoldCta
+          label="免費下載 MemePouch"
+          meta="iPhone · iOS 16+ · 免費試用 · 買斷或訂閱任選"
+          location="blog_above_fold"
+        />
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
           WhatsApp 在 iPhone 上沒有內建「把自己的照片做成貼圖」的功能——貼圖匣裡只有別人發佈的貼圖包。
@@ -104,18 +111,6 @@ export default function ArticlePage() {
           加碼:同一個貼圖庫也是你的 iMessage 貼圖收藏,匯入一次、兩個 App 都能用。
         </p>
 
-        <div className="my-10 p-6 bg-cream border border-slate-200 rounded-2xl">
-          <div className="text-sm uppercase tracking-wider text-slate-500 font-semibold mb-2">下載</div>
-          <h2 className="text-2xl font-semibold text-slate-900 mb-2">App Store 上的 MemePouch</h2>
-          <p className="text-slate-600 mb-4">iPhone 專用 · iOS 16 – iOS 26 · WhatsApp 匯出免費</p>
-          <a
-            href={APP_STORE_URL}
-            data-track-location="blog_direct_answer"
-            className="inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-700 transition"
-          >
-            下載 MemePouch →
-          </a>
-        </div>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">四步做出 WhatsApp 貼圖包</h2>
 

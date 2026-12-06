@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildArticleMetadata } from "../../_lib/metadata";
+import AboveFoldCta from "../../_components/AboveFoldCta";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
@@ -106,7 +107,7 @@ export default function FixStickersMissingPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-28 pb-24">
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
@@ -126,12 +127,18 @@ export default function FixStickersMissingPage() {
       />
 
       <article>
-        <h1 className="text-4xl font-bold tracking-tight text-slate-900 mb-4 leading-tight">
+        <h1 className="text-[1.7rem] sm:text-4xl font-bold tracking-tight text-slate-900 mb-2.5 leading-tight">
           All My Stickers Are Gone on iPhone? How to Fix Missing or Blank iMessage Stickers (iOS 18 &amp; 26)
         </h1>
-        <p className="text-sm text-slate-500 mb-8"><time dateTime="2026-12-03">Last updated 2026-12-03</time> · Diagnostic guide for iOS 17 – iOS 26</p>
+        <p className="text-xs sm:text-sm text-slate-500 mb-4"><time dateTime="2026-12-03">Last updated 2026-12-03</time> · Diagnostic guide for iOS 17 – iOS 26</p>
 
-        <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 sm:p-8 shadow-sm">
+        <AboveFoldCta
+          label="Download MemePouch Free"
+          meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+          location="blog_above_fold"
+        />
+
+        <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-5 sm:p-7 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
             Direct Answer / 3-Step Cache Reset + Permanent Backup
           </p>
@@ -144,18 +151,6 @@ export default function FixStickersMissingPage() {
             <li><strong>Step 2:</strong> Toggle <strong>Settings → [Name] → iCloud → Messages</strong> off for 15s, then back on.</li>
             <li><strong>Step 3:</strong> Force-restart your iPhone (Vol Up → Vol Down → hold Power), or store memes in <strong>MemePouch</strong> (an isolated iMessage extension with its own private iCloud container) so iOS updates never wipe your library.</li>
           </ul>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <a
-              href={APP_STORE_URL}
-              data-track-location="blog_direct_answer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 hover:scale-[1.02] transition-all active:scale-95"
-            >
-              Back Up Stickers in an Isolated Vault — Free
-            </a>
-            <span className="text-sm text-slate-500">
-              Isolated iMessage drawer · Private iCloud sync · iOS 16+
-            </span>
-          </div>
         </aside>
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { APP_ID, APP_STORE_PT } from "../site";
 import {
+  type AppStoreClickProps,
   CT_SESSION_KEY,
   detectAiSource,
   initPostHog,
@@ -22,9 +23,9 @@ import {
  */
 function inferButtonLocation(
   anchor: HTMLAnchorElement
-): "nav_button" | "mobile_menu" | "hero_primary" | "promo_video_cta" | "bottom_banner" | "blog_banner" | "blog_inline" | "faq_cta" | "compare_cta" | "unknown" {
+): AppStoreClickProps["location"] {
   const explicit = anchor.getAttribute("data-track-location");
-  if (explicit) return explicit as ReturnType<typeof inferButtonLocation>;
+  if (explicit) return explicit as AppStoreClickProps["location"];
 
   // 1. 导航栏或移动端菜单
   if (anchor.closest("nav details")) return "mobile_menu";
@@ -32,6 +33,7 @@ function inferButtonLocation(
 
   // 2. 页面路径检测
   const path = window.location.pathname;
+  if (path === "/blog") return "blog_index_cta";
   if (path.startsWith("/blog/")) {
     if (anchor.closest(".not-prose") || anchor.closest(".rounded-3xl")) {
       return "blog_banner";
@@ -39,6 +41,7 @@ function inferButtonLocation(
     return "blog_inline";
   }
 
+  if (path.startsWith("/tools/")) return "tool_cta";
   if (path.startsWith("/compare")) return "compare_cta";
   if (path.startsWith("/faq")) return "faq_cta";
 
