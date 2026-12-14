@@ -16,7 +16,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/alternatives",
   title: "MemePouch Alternatives & Comparisons (iPhone & iPad)",
   description:
-    "Compare MemePouch against ImgPlay, Ezgif, Top Stickers, Stickies, Apple Stickers, Sticker.ly, GIFit, and GIPHY for iMessage stickers and 50 fps GIFs.",
+    "Compare MemePouch against ImgPlay, Ezgif, Top Stickers, Stickies, Apple Stickers, StickerGrab, Sticker Maker Studio, Pixtide, PAPLO, Sticker.ly & GIFit.",
 });
 
 const COMPARISONS = [
@@ -54,6 +54,34 @@ const COMPARISONS = [
     name: "MemePouch vs. Apple Built-in Stickers",
     summary:
       "Apple's Add Sticker forces subject auto-cutout, hangs when saving third-party iMessage stickers, and offers zero offline search. MemePouch keeps the whole picture intact and adds 50 fps GIFs plus iPad iCloud sync.",
+  },
+  {
+    href: "/alternatives/stickergrab",
+    badge: "TikTok Stickers",
+    name: "MemePouch vs. StickerGrab",
+    summary:
+      "Save TikTok stickers and looping reaction GIFs into iMessage without DMing a bot or linking your TikTok handle — 100% local on iPhone & iPad with offline AI search.",
+  },
+  {
+    href: "/alternatives/sticker-maker-studio",
+    badge: "iPad & Pack Maker",
+    name: "MemePouch vs. Sticker Maker Studio",
+    summary:
+      "Skip ad-heavy pack ceremony and manual tracing. Keep full-frame memes intact with native iPad Split View & Stage Manager, 50 fps Smart Loop GIFs, and private iCloud sync.",
+  },
+  {
+    href: "/alternatives/pixtide",
+    badge: "One-Time Unlock",
+    name: "MemePouch vs. Pixtide Sticker",
+    summary:
+      "Compare MemePouch ($29.99 Lifetime, plus $3.99/mo & $11.99/yr options) vs. Pixtide ($39.99 Lifetime) for full-frame memes, drag-saving friends' stickers, and offline AI search.",
+  },
+  {
+    href: "/alternatives/paplo",
+    badge: "50fps GIFs & Vault",
+    name: "MemePouch vs. PAPLO",
+    summary:
+      "PAPLO excels at still photo cutouts and printable sheets. MemePouch adds 50 fps video & Live Photo GIFs, drag-saving friends' iMessage stickers, and 100% offline semantic search.",
   },
   {
     href: "/blog/sticker-ly-alternative-for-imessage",
@@ -190,6 +218,12 @@ export default function AlternativesHubPage() {
               className="rounded-full bg-ink text-paper px-4 py-2 text-sm font-semibold hover:bg-pouch transition-colors"
             >
               Open Full Matrix →
+            </Link>
+            <Link
+              href="/tools/compress-gif-for-imessage"
+              className="rounded-full border border-line bg-paper px-4 py-2 text-sm font-semibold text-ink hover:border-ink transition-colors"
+            >
+              Free GIF Compressor
             </Link>
             <Link
               href="/tools/imessage-sticker-checker"

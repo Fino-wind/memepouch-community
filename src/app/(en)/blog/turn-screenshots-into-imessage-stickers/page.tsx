@@ -6,6 +6,7 @@ import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
+import { cashCowLanguages } from "@/app/blog/_lib/i18n/hreflang";
 
 export const metadata: Metadata = buildArticleMetadata({
   path: "/blog/turn-screenshots-into-imessage-stickers",
@@ -14,6 +15,7 @@ export const metadata: Metadata = buildArticleMetadata({
     "Turn any iPhone or iPad screenshot into an iMessage sticker in 10s from the preview thumbnail — crop, Share → MemePouch, delete screenshot. Zero clutter.",
   publishedTime: "2026-05-14",
   modifiedTime: "2026-12-14",
+  languages: cashCowLanguages("turn-screenshots-into-imessage-stickers"),
 });
 
 export default function ArticlePage() {

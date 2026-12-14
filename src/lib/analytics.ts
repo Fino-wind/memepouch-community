@@ -281,6 +281,7 @@ export interface AppStoreClickProps {
     | "press_bottom_cta"
     | "tool_cta"
     | "tool_checker_cta"
+    | "tool_compressor_cta"
     | "footer_cta"
     | "footer_link"
     | "not_found_cta"

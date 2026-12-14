@@ -1,7 +1,10 @@
 import type { LocalizedGuideData } from "../../_components/LocalizedGuideView";
 import type { CashCowSlug } from "./hreflang";
 
-export const ZH_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
+export const ZH_GUIDES: Record<
+  Exclude<CashCowSlug, "imessage-stickers-without-auto-cutout">,
+  LocalizedGuideData
+> = {
   "save-tiktok-gifs-to-imessage": {
     slug: "save-tiktok-gifs-to-imessage",
     href: "/blog/zh/save-tiktok-gifs-to-imessage",
@@ -211,6 +214,78 @@ export const ZH_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
     ],
     bottomTitle: "把手机里的名场面变成 50 fps 无水印顺滑 GIF。",
     bottomSubtitle: "免费试用 · 100% 本地隐私 · 支持买断或订阅",
+    bottomCta: "下载 MemePouch",
+  },
+
+  "turn-screenshots-into-imessage-stickers": {
+    slug: "turn-screenshots-into-imessage-stickers",
+    href: "/blog/zh/turn-screenshots-into-imessage-stickers",
+    lang: "zh-Hans",
+    homeLabel: "首页",
+    guidesLabel: "教程",
+    breadcrumbLabel: "截图做成 iMessage 贴纸",
+    updatedLabel: "更新于 2026-12-14",
+    updatedDate: "2026-12-14",
+    publishedDate: "2026-12-14",
+    h1: "iPhone 截图怎么做成 iMessage 贴纸？10 秒搞定还不占相册",
+    headlineLd: "如何 10 秒把 iPhone 与 iPad 截图做成完整画幅的 iMessage 贴纸且不污染相册",
+    descriptionLd:
+      "聊天截图、热评梗图、电影台词怎么快速变成 iMessage 贴纸？教你截完图直接在预览裁切并分享到 MemePouch，删掉原图不占相册，完整保留文字不抠图。",
+    imagePath: "/img/screenshot-crop-vault.webp",
+    directAnswerBadge: "一句话答案 / 10 秒相册零垃圾流程",
+    directAnswerLead:
+      "想把 iPhone 或 iPad 上的聊天金句、评论区梗图、推文或电影台词截图做成 iMessage 贴纸，又不想把相册塞满截图垃圾，最快的方法是使用 MemePouch（原生支持 iPhone 与 iPad 的私人表情包百宝箱）：截屏后立刻点左下角缩略图裁好 → 分享 → MemePouch → 点「完成 → 删除截屏」，10 秒进贴纸抽屉且相册干干净净。如果截图里只有单个宠物或人像且你想要透明抠图，系统照片自带的长按「添加贴纸」也能免费搞定。",
+    directAnswerBullets: [
+      {
+        label: "彻底告别相册截图垃圾",
+        text: "趁截图还停留在左下角浮动预览时直接裁切、导入并删除，截图从头到尾不会落盘到「照片」里。",
+      },
+      {
+        label: "纯文字、对话气泡、边框完整保留",
+        text: "绕开 Apple 强制主体识别，哪怕是纯文字吐槽或双人表情包也能整框保存，绝不切掉配文。",
+      },
+    ],
+    ctaPrimary: "免费试用 MemePouch（App Store）",
+    ctaMeta: "iPhone & iPad · iOS 16+ · 无广告 · 支持买断或订阅",
+    stepsHeading: "3 步把截图秒变 iMessage 贴纸",
+    steps: [
+      {
+        name: "截屏并马上点开左下角预览",
+        text: "按侧边键 + 音量加截屏，趁左下角缩略图还在时立刻点开，把四周裁切到刚好框住想要的表情包或聊天内容。",
+      },
+      {
+        name: "分享到 MemePouch，然后直接删除截屏",
+        text: "点右上角「分享 → MemePouch」直接入库，再点左上角「完成 → 删除截屏」。贴纸已经躺在私人百宝箱里，相册零残留。",
+      },
+      {
+        name: "在 iMessage 抽屉里一键发送或贴气泡",
+        text: "打开任意 iMessage 对话，点底部 MemePouch 图标即可一键发送；静态截图贴纸同样支持长按拖到对方消息气泡上粘贴。",
+      },
+    ],
+    whyHeading: "为什么直接用 iPhone 相册做截图贴纸经常翻车？",
+    whyParagraphs: [
+      "系统自带的「添加贴纸」依赖 VisionKit 检测单个前景物体（人脸或宠物）。遇到聊天记录截图、纯文字吐槽、带字幕的评论梗图时，长按要么完全没反应，要么只抠出莫名其妙的一小块。",
+      "如果你相册里已经攒了几十张梗图截图，打开 MemePouch 可一次批量导入最多 30 张（开启「导入后自动移至最近删除」保留 30 天安全期），并可通过你自己的私人 iCloud 在 iPhone 和 iPad 间同步，还支持 100% 离线 AI 搜图找梗。",
+    ],
+    checkerPromo: "想提前检查手头的截图或动图是否符合 iMessage 500 KB / 10 MB 规范？",
+    checkerLinkLabel: "打开免费本地贴纸与 GIF 体检工具",
+    faqHeading: "常见问题",
+    faqs: [
+      {
+        q: "为什么纯文字或聊天记录截图在相册里长按没法「添加贴纸」？",
+        a: "因为 iOS 的 VisionKit 只有在识别到清晰人物或孤立物体时才弹出「添加贴纸」。从截图预览直接「分享 → MemePouch」即可无视限制，任何截图都能原样变成贴纸。",
+      },
+      {
+        q: "截图做成的贴纸还能贴在别人的 iMessage 消息气泡上吗？",
+        a: "可以。MemePouch 的静态贴纸走 Apple 官方 MSSticker 接口（自动优化到 500 KB 以内），长按拖放就能像系统贴纸一样贴到任意聊天气泡上。",
+      },
+      {
+        q: "MemePouch 怎么收费？支持买断吗？",
+        a: "免费试用，全程零广告、零水印。需要无限容量时，可自由选择一次性买断（Lifetime $29.99）或月付／年付订阅，绝无坑人的周订阅陷阱。",
+      },
+    ],
+    bottomTitle: "下一张搞笑截图，10 秒变成专属 iMessage 贴纸。",
+    bottomSubtitle: "iPhone & iPad 原生适配 · 相册零垃圾 · 支持买断或订阅",
     bottomCta: "下载 MemePouch",
   },
 };

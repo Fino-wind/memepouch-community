@@ -1,7 +1,10 @@
 import type { LocalizedGuideData } from "../../_components/LocalizedGuideView";
 import type { CashCowSlug } from "./hreflang";
 
-export const ZH_HANT_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
+export const ZH_HANT_GUIDES: Record<
+  Exclude<CashCowSlug, "imessage-stickers-without-auto-cutout">,
+  LocalizedGuideData
+> = {
   "save-tiktok-gifs-to-imessage": {
     slug: "save-tiktok-gifs-to-imessage",
     href: "/blog/zh-Hant/save-tiktok-gifs-to-imessage",
@@ -19,7 +22,7 @@ export const ZH_HANT_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
     imagePath: "/img/full-meme.webp",
     directAnswerBadge: "一句話答案 / 10 秒操作流程",
     directAnswerLead:
-      "TikTok 沒有提供匯出貼圖到 iMessage 的功能，而 iOS 內建「加入貼圖」會強制自動去背切掉迷因文字，也不支援一般影片。使用 MemePouch（專為 iPhone 打造的 iMessage 貼圖與 GIF 私人百寶箱）10 秒就能搞定：",
+      "TikTok 沒有提供匯出貼圖到 iMessage 的功能，而 iOS 內建「加入貼圖」會強制自動去背切掉迷因文字，也不支援一般影片。使用 MemePouch（專為 iPhone 與 iPad 打造的 iMessage 貼圖與 GIF 私人百寶箱）10 秒就能搞定：",
     directAnswerBullets: [
       {
         label: "TikTok 留言區靜態貼圖",
@@ -211,6 +214,78 @@ export const ZH_HANT_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
     ],
     bottomTitle: "把手機裡的經典畫面變成 50 fps 無浮水印循環 GIF。",
     bottomSubtitle: "免費試用 · 100% 本機隱私 · 支援買斷或訂閱",
+    bottomCta: "下載 MemePouch",
+  },
+
+  "turn-screenshots-into-imessage-stickers": {
+    slug: "turn-screenshots-into-imessage-stickers",
+    href: "/blog/zh-Hant/turn-screenshots-into-imessage-stickers",
+    lang: "zh-Hant",
+    homeLabel: "首頁",
+    guidesLabel: "教學",
+    breadcrumbLabel: "截圖做成 iMessage 貼圖",
+    updatedLabel: "更新於 2026-12-14",
+    updatedDate: "2026-12-14",
+    publishedDate: "2026-12-14",
+    h1: "iPhone 截圖怎麼做成 iMessage 貼圖？10 秒完成又不佔相簿",
+    headlineLd: "如何 10 秒把 iPhone 與 iPad 截圖做成完整畫面的 iMessage 貼圖且不塞爆相簿",
+    descriptionLd:
+      "對話截圖、脆或 IG 梗圖、電影台詞怎麼快速變成 iMessage 貼圖？截完圖直接在預覽裁切並分享到 MemePouch，刪掉截圖相簿零垃圾、文字完整保留。",
+    imagePath: "/img/screenshot-crop-vault.webp",
+    directAnswerBadge: "一句話答案 / 10 秒相簿零垃圾流程",
+    directAnswerLead:
+      "想把 iPhone 或 iPad 上的搞笑對話截圖、社群梗圖或電影台詞變成 iMessage 貼圖，又不想讓相簿塞滿截圖，最快的方法是用 MemePouch（原生支援 iPhone 與 iPad 的私人貼圖百寶箱）：截圖後馬上點左下角縮圖裁切 → 分享 → MemePouch → 點「完成 → 刪除截圖」，10 秒就存進貼圖抽屜且完全不進相簿。如果截圖只有單一寵物或人像且你想去背，系統內建相簿的長按「加入貼圖」也能免費使用。",
+    directAnswerBullets: [
+      {
+        label: "相簿不再塞滿截圖垃圾",
+        text: "趁截圖還在左下角浮動預覽時就裁切、匯入並刪除，原本的截圖完全不會存進「照片」相簿。",
+      },
+      {
+        label: "文字、對話框、邊框完整保留",
+        text: "完全跳過 Apple 主體偵測去背，就算只有純文字吐槽或雙格迷因也能整張原圖變成貼圖。",
+      },
+    ],
+    ctaPrimary: "免費試用 MemePouch（App Store）",
+    ctaMeta: "iPhone & iPad · iOS 16+ · 零廣告 · 支援買斷或訂閱",
+    stepsHeading: "3 步驟把截圖秒變 iMessage 貼圖",
+    steps: [
+      {
+        name: "截圖後立刻點左下角預覽縮圖",
+        text: "按側邊鍵 + 音量增鍵截圖，趁左下角縮圖還沒消失前點開，拉動四邊裁切到剛好框住想留下的迷因或對話。",
+      },
+      {
+        name: "分享到 MemePouch，接著直接刪除截圖",
+        text: "點右上角「分享 → MemePouch」直接匯入，再點「完成 → 刪除截圖」。貼圖已存進私人百寶箱，相簿乾乾淨淨。",
+      },
+      {
+        name: "從 iMessage 抽屜一鍵傳送或貼上訊息泡泡",
+        text: "打開任何 iMessage 對話，點下方 MemePouch 圖示一鍵傳送；靜態截圖貼圖一樣能長按拖到對方訊息泡泡上黏貼。",
+      },
+    ],
+    whyHeading: "為什麼用 iPhone 內建相簿做截圖貼圖常常失敗？",
+    whyParagraphs: [
+      "iOS 內建的「加入貼圖」靠 VisionKit 判斷單一前景主體（例如人臉或寵物）。遇到聊天記錄截圖、純文字迷因或社群留言時，長按往往完全沒反應，或把最重要的字幕直接裁掉。",
+      "若相簿裡已經累積一堆迷因截圖，打開 MemePouch 可一次批次匯入最多 30 張（可開啟「匯入後自動移至最近刪除」，享有 30 天緩衝），並透過你自己的私人 iCloud 在 iPhone 與 iPad 間同步，還能 100% 離線用 AI 搜尋找圖。",
+    ],
+    checkerPromo: "想先檢查手上的截圖或 GIF 是否符合 iMessage 500 KB / 10 MB 限制？",
+    checkerLinkLabel: "開啟免費本機貼圖與 GIF 檢測工具",
+    faqHeading: "常見問題",
+    faqs: [
+      {
+        q: "為什麼純文字或對話截圖在相簿長按不會出現「加入貼圖」？",
+        a: "因為 Apple VisionKit 只在偵測到明確人物或物件時才會顯示「加入貼圖」。直接從截圖預覽點「分享 → MemePouch」，任何截圖都能原封不動做成貼圖。",
+      },
+      {
+        q: "截圖做成的貼圖也能黏在別人的 iMessage 訊息泡泡上嗎？",
+        a: "可以。MemePouch 的靜態貼圖採用 Apple 官方 MSSticker API（自動最佳化至 500 KB 以內），長按拖曳就能像系統貼圖一樣黏在訊息泡泡上。",
+      },
+      {
+        q: "MemePouch 需要綁定訂閱嗎？",
+        a: "可免費試用，全程零廣告、零浮水印。解鎖無限容量時可自由選擇一次買斷（Lifetime $29.99）或月／年訂閱，沒有惱人的週訂閱陷阱。",
+      },
+    ],
+    bottomTitle: "下一張爆笑截圖，10 秒變成專屬 iMessage 貼圖。",
+    bottomSubtitle: "iPhone & iPad 原生支援 · 相簿零垃圾 · 買斷或訂閱任選",
     bottomCta: "下載 MemePouch",
   },
 };

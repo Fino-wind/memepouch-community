@@ -141,8 +141,18 @@ export default function StickerCheckerPage() {
           </table>
         </div>
 
-        <h2 className="text-2xl font-semibold text-slate-900 mb-4">Related Guides</h2>
+        <h2 className="text-2xl font-semibold text-slate-900 mb-4">Related Tools &amp; Guides</h2>
         <ul className="space-y-2 text-sm sm:text-base text-slate-700 list-disc pl-5">
+          <li>
+            <Link href="/tools/compress-gif-for-imessage" className="text-pouch-deep hover:underline font-medium">
+              Free Browser GIF Compressor &amp; MP4-to-GIF Converter (≤500 KB / ≤10 MB, zero uploads)
+            </Link>
+          </li>
+          <li>
+            <Link href="/blog/compress-gif-for-imessage-under-10mb-iphone" className="text-pouch-deep hover:underline font-medium">
+              How to compress a GIF for iMessage under 10 MB on iPhone
+            </Link>
+          </li>
           <li>
             <Link href="/blog/trim-video-into-looping-gif-sticker" className="text-pouch-deep hover:underline font-medium">
               How MemePouch&apos;s 7-tier 50 fps → 10 fps encoder keeps GIFs under 10 MB

@@ -217,4 +217,148 @@ export const ES_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
     bottomSubtitle: "Prueba gratis · Procesamiento 100% local · Pago único o suscripción",
     bottomCta: "Descargar MemePouch",
   },
+
+  "turn-screenshots-into-imessage-stickers": {
+    slug: "turn-screenshots-into-imessage-stickers",
+    href: "/blog/es/turn-screenshots-into-imessage-stickers",
+    lang: "es",
+    homeLabel: "Inicio",
+    guidesLabel: "Guías",
+    breadcrumbLabel: "Capturas a stickers en iMessage",
+    updatedLabel: "Actualizado el 2026-12-14",
+    updatedDate: "2026-12-14",
+    publishedDate: "2026-12-14",
+    h1: "Cómo convertir capturas de pantalla en stickers de iMessage en 10 segundos",
+    headlineLd: "Cómo convertir capturas de pantalla del iPhone en stickers de iMessage sin llenar Fotos",
+    descriptionLd:
+      "Convierte cualquier captura de pantalla (mensajes graciosos, tuits, comentarios de TikTok o Instagram) en un sticker de iMessage en 10 segundos sin llenar tu carrete.",
+    imagePath: "/img/screenshot-crop-vault.webp",
+    directAnswerBadge: "Respuesta rápida / Sin llenar tu galería",
+    directAnswerLead:
+      "La forma más rápida de convertir una captura de pantalla de iPhone o iPad (frases de chat, tuits, comentarios o memes con texto) en un sticker de iMessage sin ensuciar Fotos es usar MemePouch desde la vista previa flotante: haz la captura, recorta el cuadro, toca Compartir → MemePouch y elige Eliminar captura. Si la captura solo muestra una persona o mascota aislada y quieres quitar el fondo, la función nativa «Añadir sticker» de Fotos también sirve sin descargar nada.",
+    directAnswerBullets: [
+      {
+        label: "Cero basura en tu carrete",
+        text: "La captura pasa directo desde la miniatura flotante a tu teclado de iMessage y la borras al instante antes de que se guarde en Fotos.",
+      },
+      {
+        label: "Cuadro completo con texto intacto",
+        text: "Conserva burbujas de chat, subtítulos y bordes rectangulares que el selector de sujeto de Apple suele ignorar o cortar por la mitad.",
+      },
+    ],
+    ctaPrimary: "Descargar MemePouch — Prueba gratis",
+    ctaMeta: "iPhone y iPad · iOS 16+ · Sin anuncios · Pago único o suscripción",
+    stepsHeading: "Cómo pasar una captura a iMessage en 3 pasos",
+    steps: [
+      {
+        name: "Haz la captura y toca la miniatura al instante",
+        text: "Pulsa el botón lateral + subir volumen y toca enseguida la vista previa que aparece abajo a la izquierda. Ajusta las esquinas para encuadrar justo el meme o la frase.",
+      },
+      {
+        name: "Toca Compartir → MemePouch y borra la captura",
+        text: "Pulsa el icono de Compartir arriba a la derecha, elige MemePouch y después toca OK → Eliminar captura. El sticker entra en tu baúl con el cuadro completo y tu galería queda impecable.",
+      },
+      {
+        name: "Envíalo o pégalo sobre burbujas en iMessage",
+        text: "Abre cualquier conversación en Mensajes, toca MemePouch en la barra de apps y pulsa el sticker para enviarlo (los stickers estáticos también se pueden despegar y pegar sobre mensajes).",
+      },
+    ],
+    whyHeading: "Por qué las capturas fallan con el creador nativo de iOS",
+    whyParagraphs: [
+      "La herramienta integrada de Fotos solo activa «Añadir sticker» cuando detecta un único sujeto claro (una cara o una mascota). Con capturas de texto, hilos de conversación o memes de varios recuadros, mantener pulsado no hace nada o recorta solo un trozo sin sentido.",
+      "Además, si guardas decenas de capturas sueltas en Fotos terminan mezclándose con tus fotos personales. MemePouch te permite importar hasta 30 capturas de golpe (con opción de borrado automático a Eliminado recientemente durante 30 días) y sincronizarlas por tu iCloud privado entre iPhone y iPad.",
+    ],
+    checkerPromo: "¿Quieres revisar si tu imagen o sticker cumple el límite de 500 KB de iMessage?",
+    checkerLinkLabel: "Abrir el verificador gratuito en el navegador",
+    faqHeading: "Preguntas frecuentes",
+    faqs: [
+      {
+        q: "¿Por qué no me deja hacer stickers con capturas de texto en iPhone?",
+        a: "Apple solo activa el botón nativo cuando VisionKit detecta un objeto o rostro en primer plano. Las capturas de chats, tuits o memes con texto suelen fallar. Compartiendo desde la vista previa hacia MemePouch se guarda exactamente el recorte que elegiste.",
+      },
+      {
+        q: "¿El sticker de captura se puede pegar encima de un mensaje en iMessage?",
+        a: "Sí. Los stickers estáticos en MemePouch usan la API MSSticker de Apple (comprimidos automáticamente por debajo de 500 KB), así que puedes arrastrarlos y pegarlos sobre cualquier burbuja de chat.",
+      },
+      {
+        q: "¿Puedo usar MemePouch en iPad y pasar stickers a WhatsApp?",
+        a: "Sí. Funciona de forma nativa en iPhone y iPad con sincronización privada por iCloud e incluye exportación gratuita de paquetes (3 a 30 stickers) a WhatsApp. Es gratis para probar y ofrece desbloqueo único de por vida ($29.99) o suscripción mensual/anual.",
+      },
+    ],
+    bottomTitle: "Convierte tu próxima captura en sticker en 10 segundos.",
+    bottomSubtitle: "Prueba gratis en iPhone y iPad · Cero anuncios · Sin llenar Fotos",
+    bottomCta: "Descargar MemePouch",
+  },
+
+  "imessage-stickers-without-auto-cutout": {
+    slug: "imessage-stickers-without-auto-cutout",
+    href: "/blog/es/imessage-stickers-without-auto-cutout",
+    lang: "es",
+    homeLabel: "Inicio",
+    guidesLabel: "Guías",
+    breadcrumbLabel: "Stickers sin recorte automático",
+    updatedLabel: "Actualizado el 2026-12-14",
+    updatedDate: "2026-12-14",
+    publishedDate: "2026-12-14",
+    h1: "Cómo hacer stickers en iPhone manteniendo toda la imagen (sin recorte automático)",
+    headlineLd: "Cómo crear stickers de iMessage en iPhone sin que Apple recorte el fondo ni el texto",
+    descriptionLd:
+      "iOS no tiene un interruptor para desactivar el recorte automático al crear stickers. Aprende a guardar la foto o meme completo en iMessage sin bordes blancos ni cortes.",
+    imagePath: "/img/full-meme.webp",
+    directAnswerBadge: "Respuesta rápida / Imagen completa sin recortar",
+    directAnswerLead:
+      "Si quieres crear un sticker en iPhone o iPad conservando toda la imagen, los subtítulos y el fondo sin que Apple lo recorte ni añada un borde blanco, MemePouch (baúl privado de stickers y GIFs para iMessage) es la solución directa: importa la foto o GIF intacto mediante la API pública MSSticker sin pasar por el recorte automático de VisionKit. Para siluetas sueltas de mascotas o selfies con fondo transparente, el botón nativo «Añadir sticker» de Apple Fotos sigue siendo gratis y muy cómodo.",
+    directAnswerBullets: [
+      {
+        label: "Por qué Fotos siempre recorta",
+        text: "iOS no incluye ningún ajuste para apagar el recorte de sujeto (VisionKit) en Fotos, y el selector dentro de Mensajes suele añadir borde blanco o fallar en memes descargados y GIFs.",
+      },
+      {
+        label: "Cero recorte y cero marca de agua",
+        text: "MemePouch guarda los píxeles completos — memes con dos personas, textos arriba/abajo, capturas y GIFs de hasta 50 fps — 100% en tu dispositivo.",
+      },
+    ],
+    ctaPrimary: "Descargar MemePouch — Prueba gratis",
+    ctaMeta: "iPhone y iPad · Imagen completa · Sin recorte automático · Sin anuncios",
+    stepsHeading: "Cómo crear un sticker de foto completa en 15 segundos",
+    steps: [
+      {
+        name: "Importa tu meme o foto completa en MemePouch",
+        text: "Abre MemePouch y toca Importar desde Fotos (hasta 30 a la vez) o usa Compartir → MemePouch desde cualquier imagen. La app ajusta el archivo bajo el límite de 500 KB de MSSticker sin recortar ni quitar el fondo.",
+      },
+      {
+        name: "Organiza o busca sin conexión",
+        text: "Agrupa tus memes en hasta 30 categorías o búscalos por texto o emoción con la búsqueda AI 100% offline dentro de iPhone y iPad.",
+      },
+      {
+        name: "Envía o pega el sticker en iMessage",
+        text: "En cualquier chat de Mensajes abre MemePouch en la barra inferior y toca para enviar — o mantén pulsado y arrastra el sticker estático sobre una burbuja de mensaje.",
+      },
+    ],
+    whyHeading: "Por qué Apple recorta tus memes (y por qué los trucos caseros fallan)",
+    whyParagraphs: [
+      "El sistema nativo de Apple usa VisionKit, pensado para aislar una sola persona u objeto. Cuando le das un meme con texto arriba, manos sosteniendo un cartel o dos personajes, el modelo considera el texto y el segundo sujeto como «fondo» y los borra.",
+      "Añadir márgenes transparentes en Canva o usar Atajos de Apple no resuelve el límite porque VisionKit analiza contraste semántico y Atajos no tiene acceso para escribir stickers interactivos en el teclado de iMessage. Usar una extensión nativa como MemePouch evita ese filtro por completo.",
+    ],
+    checkerPromo: "¿Quieres verificar el peso, la transparencia PNG o los FPS de tus stickers antes de enviarlos?",
+    checkerLinkLabel: "Probar el verificador local de stickers",
+    faqHeading: "Preguntas frecuentes",
+    faqs: [
+      {
+        q: "¿Existe un ajuste en iPhone para desactivar el recorte automático de stickers?",
+        a: "No. En Ajustes y Fotos no existe ningún interruptor para desactivarlo. La forma fiable de conservar la imagen completa (sin borde blanco y compatible con GIFs) es importar tus memes mediante una extensión de iMessage como MemePouch.",
+      },
+      {
+        q: "¿Un sticker sin recorte se puede pegar igualmente sobre mensajes en iMessage?",
+        a: "Sí, todos los stickers estáticos de MemePouch son objetos MSSticker reales que puedes arrastrar y pegar sobre cualquier burbuja de iMessage.",
+      },
+      {
+        q: "¿MemePouch sube mis fotos a algún servidor?",
+        a: "No. Todo el procesamiento se realiza en tu iPhone o iPad sin ningún servidor propio, con sincronización opcional únicamente en tu cuenta privada de iCloud.",
+      },
+    ],
+    bottomTitle: "Deja de perder el texto y la gracia de tus memes.",
+    bottomSubtitle: "Prueba gratis en iPhone y iPad · Imagen completa · Pago único o suscripción",
+    bottomCta: "Descargar MemePouch",
+  },
 };

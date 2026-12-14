@@ -65,6 +65,7 @@
     "compare": "https://memepouch.com/compare",
     "blog": "https://memepouch.com/blog",
     "rssFeed": "https://memepouch.com/blog/feed.xml",
+    "gifCompressorTool": "https://memepouch.com/tools/compress-gif-for-imessage",
     "stickerCheckerTool": "https://memepouch.com/tools/imessage-sticker-checker",
     "privacy": "https://memepouch.com/privacy",
     "support": "https://memepouch.com/support"
@@ -76,6 +77,10 @@
     "topstickers": "https://memepouch.com/alternatives/topstickers",
     "stickiesStore": "https://memepouch.com/alternatives/stickies-store",
     "appleStickers": "https://memepouch.com/alternatives/apple-stickers",
+    "stickergrab": "https://memepouch.com/alternatives/stickergrab",
+    "stickerMakerStudio": "https://memepouch.com/alternatives/sticker-maker-studio",
+    "pixtide": "https://memepouch.com/alternatives/pixtide",
+    "paplo": "https://memepouch.com/alternatives/paplo",
     "stickerLy": "https://memepouch.com/blog/sticker-ly-alternative-for-imessage",
     "gifit": "https://memepouch.com/blog/gifit-alternative-iphone-imessage",
     "giphy": "https://memepouch.com/blog/giphy-alternative-save-own-gifs-imessage"

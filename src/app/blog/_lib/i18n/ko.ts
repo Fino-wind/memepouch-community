@@ -213,4 +213,144 @@ export const KO_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
     bottomSubtitle: "무료 체험 · 100% 기기 내 변환 · 1회 결제 또는 구독",
     bottomCta: "MemePouch 다운로드",
   },
+
+  "turn-screenshots-into-imessage-stickers": {
+    slug: "turn-screenshots-into-imessage-stickers",
+    href: "/blog/ko/turn-screenshots-into-imessage-stickers",
+    lang: "ko",
+    homeLabel: "홈",
+    guidesLabel: "가이드",
+    breadcrumbLabel: "스크린샷 아이메시지 스티커 만들기",
+    updatedLabel: "업데이트: 2026-12-14",
+    updatedDate: "2026-12-14",
+    publishedDate: "2026-12-14",
+    h1: "아이폰 스크린샷을 10초 만에 아이메시지 스티커로 만드는 법 (사진첩 깔끔 유지)",
+    headlineLd: "아이폰·아이패드 스크린샷을 사진첩에 남기지 않고 10초 만에 아이메시지 스티커로 만들기",
+    descriptionLd:
+      "카톡·문자 드립 캡처, 트윗, 밈 스크린샷을 사진첩에 쌓아두지 않고 10초 만에 아이메시지 스티커로 저장하는 MemePouch 실전 가이드.",
+    imagePath: "/img/screenshot-crop-vault.webp",
+    directAnswerBadge: "빠른 답변 / 사진첩 안 어지럽히는 10초 루틴",
+    directAnswerLead:
+      "웃긴 대화 캡처, 트윗, 댓글 밈 같은 아이폰·아이패드 스크린샷을 사진첩에 남기지 않고 바로 아이메시지 스티커로 만드는 가장 빠른 방법은 MemePouch(iPhone·iPad용 프라이빗 스티커 보관함)입니다. 캡처 직후 왼쪽 아래 미리보기에서 자른 뒤 「공유 → MemePouch → 스크린샷 삭제」만 누르면 10초 만에 끝납니다. 배경 없이 사람이나 반려동물만 깔끔하게 따고 싶다면 기본 사진 앱의 길게 누르기 「스티커 추가」도 무료로 유용합니다.",
+    directAnswerBullets: [
+      {
+        label: "사진첩에 캡처 쓰레기 0장",
+        text: "스크린샷이 사진첩에 저장되기 전 미리보기 창에서 곧바로 전송 후 삭제하므로 일상 사진과 밈 캡처가 뒤섞이지 않습니다.",
+      },
+      {
+        label: "텍스트·말풍선·여백까지 그대로",
+        text: "아이폰 기본 피사체 인식이 실패하는 글자 위주 캡처나 대화 짤도 자른 프레임 그대로 선명한 스티커가 됩니다.",
+      },
+    ],
+    ctaPrimary: "MemePouch 무료로 체험하기",
+    ctaMeta: "iPhone · iPad · iOS 16+ · 광고 없음 · 평생 1회 결제 또는 구독",
+    stepsHeading: "스크린샷을 10초 만에 스티커로 바꾸는 3단계",
+    steps: [
+      {
+        name: "캡처 직후 왼쪽 아래 썸네일 탭하기",
+        text: "측면 버튼 + 음량 높이기 버튼으로 스크린샷을 찍고, 왼쪽 아래 미리보기가 사라지기 전에 눌러 필요한 밈 영역만 딱 맞게 자릅니다.",
+      },
+      {
+        name: "공유 → MemePouch → 스크린샷 삭제",
+        text: "오른쪽 위 공유 버튼에서 MemePouch를 선택한 뒤 「완료 → 스크린샷 삭제」를 누릅니다. 사진첩에는 아무것도 남지 않고 아이메시지 서랍에만 깔끔하게 저장됩니다.",
+      },
+      {
+        name: "아이메시지 앱 서랍에서 바로 전송·붙이기",
+        text: "메시지 대화창에서 MemePouch를 열어 탭하면 전송되며, 정지 스티커는 기본 스티커처럼 상대 말풍선 위에 드래그해서 붙일 수 있습니다.",
+      },
+    ],
+    whyHeading: "아이폰 기본 기능으로 스크린샷 스티커가 잘 안 되는 이유",
+    whyParagraphs: [
+      "사진 앱의 「스티커 추가」는 VisionKit이 뚜렷한 인물이나 사물 하나를 인식할 때만 작동합니다. 텍스트 드립 캡처, 대화방 짤, 댓글 밈은 길게 눌러도 반응이 없거나 핵심 자막이 잘려나갑니다.",
+      "이미 사진첩에 모아둔 밈 캡처가 많다면 MemePouch에서 한 번에 최대 30장까지 일괄 가져오기할 수 있고, 「가져오기 후 원본 자동 삭제」(30일 최근 삭제된 항목 보관)와 개인 iCloud 동기화로 아이폰·아이패드 어디서나 바로 꺼내 쓸 수 있습니다.",
+    ],
+    checkerPromo: "내 스티커 이미지가 아이메시지 500KB 제한 안에 들어가는지 바로 확인해 보세요.",
+    checkerLinkLabel: "브라우저에서 무료 스티커 용량 검사기 열기",
+    faqHeading: "자주 묻는 질문",
+    faqs: [
+      {
+        q: "글자만 있는 스크린샷은 왜 아이폰 기본 스티커 추가가 안 뜨나요?",
+        a: "Apple VisionKit은 얼굴·동물·단일 사물 위주로 피사체를 판별하기 때문입니다. 스크린샷 미리보기에서 MemePouch로 공유하면 텍스트 캡처도 전체 화면 그대로 스티커가 됩니다.",
+      },
+      {
+        q: "스크린샷 스티커도 아이메시지 말풍선 위에 붙일 수 있나요?",
+        a: "네. 정지 스티커는 Apple 공식 MSSticker API(500KB 이하 자동 최적화)를 사용하므로 상대방 말풍선에 그대로 끌어다 붙일 수 있습니다.",
+      },
+      {
+        q: "구독 없이 평생 소장 결제도 가능한가요?",
+        a: "네. 광고·워터마크 없이 무료로 체험해 본 뒤, 무제한 해제는 평생 1회 결제($29.99) 또는 월/연 구독 중 원하는 방식을 선택할 수 있습니다.",
+      },
+    ],
+    bottomTitle: "방금 찍은 스크린샷, 10초 만에 아이메시지 스티커로.",
+    bottomSubtitle: "iPhone · iPad 네이티브 · 사진첩 정리 불필요 · 광고 없음",
+    bottomCta: "MemePouch 다운로드",
+  },
+
+  "imessage-stickers-without-auto-cutout": {
+    slug: "imessage-stickers-without-auto-cutout",
+    href: "/blog/ko/imessage-stickers-without-auto-cutout",
+    lang: "ko",
+    homeLabel: "홈",
+    guidesLabel: "가이드",
+    breadcrumbLabel: "자동 누끼 없이 스티커 만들기",
+    updatedLabel: "업데이트: 2026-12-14",
+    updatedDate: "2026-12-14",
+    publishedDate: "2026-12-14",
+    h1: "아이폰 스티커 자동 누끼 없이 원본 이미지 그대로 만드는 법",
+    headlineLd: "아이폰·아이패드에서 Apple 자동 배경 제거 없이 밈 전체를 아이메시지 스티커로 만들기",
+    descriptionLd:
+      "아이폰 기본 스티커 기능이 밈 텍스트와 배경을 잘라버릴 때 해결법. MemePouch로 자동 누끼·흰 테두리 없이 원본 프레임 그대로 저장하세요.",
+    imagePath: "/img/full-meme.webp",
+    directAnswerBadge: "빠른 답변 / 자동 누끼 없이 원본 전체 유지",
+    directAnswerLead:
+      "아이폰·아이패드 아이메시지에서 자막, 표정, 배경까지 사진 전체를 자동 누끼나 흰 테두리 없이 스티커로 만들고 싶다면 MemePouch(iPhone·iPad용 아이메시지 스티커 보관함)가 가장 확실한 해법입니다. Apple VisionKit을 거치지 않고 공개 MSSticker API로 원본 프레임을 그대로 등록합니다. 반대로 배경이 깔끔한 인물·반려동물 누끼 스티커만 필요하다면 기본 사진 앱의 길게 누르기 「스티커 추가」가 무료로 편리합니다.",
+    directAnswerBullets: [
+      {
+        label: "iOS 설정에 자동 누끼 끄기 옵션 없음",
+        text: "사진 앱의 자동 배경 제거는 끌 수 없으며, 메시지 내부에서 추가해도 강제 흰 테두리가 생기거나 저장한 밈·GIF에서는 전체 선택이 뜨지 않는 경우가 많습니다.",
+      },
+      {
+        label: "정지 밈부터 50fps 움짤까지 원본 그대로",
+        text: "2인 밈, 상하 자막 짤, 투명 PNG, 최대 50fps 애니메이션 GIF까지 자동 누끼·워터마크 없이 100% 기기 내에서 저장됩니다.",
+      },
+    ],
+    ctaPrimary: "MemePouch 무료로 체험하기",
+    ctaMeta: "iPhone · iPad · 자동 누끼 없음 · 원본 프레임 & 50fps GIF",
+    stepsHeading: "원본 그대로 스티커 만드는 2단계",
+    steps: [
+      {
+        name: "MemePouch로 사진이나 밈 그대로 가져오기",
+        text: "MemePouch에서 「사진에서 가져오기」(최대 30장 일괄)를 누르거나 사진 앱에서 「공유 → MemePouch」를 선택하세요. 배경 제거 없이 원본 구도 그대로 500KB 이하로 자동 최적화됩니다.",
+      },
+      {
+        name: "아이메시지 앱 서랍에서 바로 전송·붙이기",
+        text: "대화창 하단 앱 서랍에서 MemePouch를 열어 탭하면 전송되고, 정지 스티커는 말풍선 위로 드래그해 붙일 수 있습니다. 100% 오프라인 AI 검색과 최대 30개 카테고리 정리도 지원합니다.",
+      },
+    ],
+    whyHeading: "Apple 기본 스티커가 자꾸 밈 글자를 잘라내는 이유",
+    whyParagraphs: [
+      "아이폰 사진 앱의 「스티커 추가」는 인물이나 사물 하나를 투명 배경으로 분리하도록 설계된 VisionKit 모델을 사용합니다. 그래서 밈의 자막, 팻말을 든 손, 두 사람이 함께 나오는 장면은 배경으로 오인되어 잘려나갑니다.",
+      "Canva로 투명 여백을 넣어도 VisionKit은 의미적 대비를 분석하기 때문에 그대로 잘리며, Apple 단축어 역시 아이메시지 스티커 서랍에 직접 등록하는 API가 없습니다. MSStickerBrowserView 기반 전용 확장 앱(MemePouch)을 써야 원본 프레임이 온전히 유지됩니다.",
+    ],
+    checkerPromo: "보내기 전에 스티커·GIF 용량(500KB / 10MB)과 실제 FPS를 바로 점검해 보세요.",
+    checkerLinkLabel: "무료 아이메시지 스티커·GIF 검사기 열기",
+    faqHeading: "자주 묻는 질문",
+    faqs: [
+      {
+        q: "아이폰 설정에서 스티커 자동 누끼 기능을 끌 수 있나요?",
+        a: "아니요, iOS 설정이나 사진 앱에는 자동 배경 제거를 끄는 스위치가 없습니다. 흰 테두리나 잘림 없이 원본 이미지를 스티커로 쓰려면 MemePouch 같은 아이메시지 전용 스티커 앱을 사용해야 합니다.",
+      },
+      {
+        q: "원본 전체 스티커도 상대방 말풍선 위에 붙일 수 있나요?",
+        a: "네. 정지 스티커는 Apple 공식 MSSticker 객체로 전송되므로 기본 스티커처럼 말풍선 위에 자유롭게 붙일 수 있습니다.",
+      },
+      {
+        q: "내 사진이나 밈이 외부 서버로 업로드되나요?",
+        a: "전혀 업로드되지 않습니다. 변환·보관·오프라인 AI 검색 모두 기기 안에서 처리되며, 동기화는 본인 개인 iCloud만 사용합니다.",
+      },
+    ],
+    bottomTitle: "소중한 밈 자막과 배경, 더 이상 잘리지 않게 지키세요.",
+    bottomSubtitle: "iPhone · iPad 네이티브 · 무료 체험 · 평생 1회 결제 또는 구독",
+    bottomCta: "MemePouch 다운로드",
+  },
 };

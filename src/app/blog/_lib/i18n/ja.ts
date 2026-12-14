@@ -19,7 +19,7 @@ export const JA_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
     imagePath: "/img/full-meme.webp",
     directAnswerBadge: "結論 / 10秒で保存する手順",
     directAnswerLead:
-      "TikTokにはiMessageへ直接保存する機能がなく、iOS標準のステッカー作成は強制的に背景を切り抜いて文字まで消してしまいます。MemePouch（iPhone向けiMessageステッカー＆GIF管理アプリ）なら、画像も動くGIFもそのまま保存できます：",
+      "TikTokにはiMessageへ直接保存する機能がなく、iOS標準のステッカー作成は強制的に背景を切り抜いて文字まで消してしまいます。MemePouch（iPhone・iPad向けiMessageステッカー＆GIF管理アプリ）なら、画像も動くGIFもそのまま保存できます：",
     directAnswerBullets: [
       {
         label: "静止画のTikTokコメントステッカー",
@@ -211,6 +211,146 @@ export const JA_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
     ],
     bottomTitle: "動画や画面収録を、透かしなし50fpsのループGIFへ。",
     bottomSubtitle: "無料お試し · 端末内処理 · 買い切り / サブスク選択可",
+    bottomCta: "MemePouchをダウンロード",
+  },
+
+  "turn-screenshots-into-imessage-stickers": {
+    slug: "turn-screenshots-into-imessage-stickers",
+    href: "/blog/ja/turn-screenshots-into-imessage-stickers",
+    lang: "ja",
+    homeLabel: "ホーム",
+    guidesLabel: "ガイド",
+    breadcrumbLabel: "スクショをiMessageステッカー化",
+    updatedLabel: "更新日: 2026-12-14",
+    updatedDate: "2026-12-14",
+    publishedDate: "2026-12-14",
+    h1: "iPhoneのスクショを10秒でiMessageステッカーにする方法（写真アプリを散らかさない）",
+    headlineLd: "iPhoneやiPadのスクリーンショットを写真に残さず10秒でiMessageステッカーにする方法",
+    descriptionLd:
+      "トーク画面のスクショやSNSのネタ画像を、写真アプリに残さず10秒でiMessageステッカー化。文字や枠もそのまま保存できるMemePouchの最短手順。",
+    imagePath: "/img/screenshot-crop-vault.webp",
+    directAnswerBadge: "結論 / 写真アプリを汚さない10秒手順",
+    directAnswerLead:
+      "会話のスクショやSNSのコメント、セリフ入りのネタ画像を写真アプリに溜めずにiMessageステッカーへ追加する最短ルートは、MemePouch（iPhone・iPad対応のプライベートステッカー管理アプリ）を使う方法です。スクショ直後に左下のサムネイルでトリミングし、「共有 → MemePouch → スクリーンショットを削除」を押せば10秒で完了します。人物やペットなど被写体1つだけを切り抜きたい場合は、標準の写真アプリの長押し「ステッカーを追加」も無料で使えます。",
+    directAnswerBullets: [
+      {
+        label: "カメラロールにゴミを残さない",
+        text: "写真アプリに保存される前のプレビュー画面から直接取り込んで削除できるため、普段の写真とスクショが混ざりません。",
+      },
+      {
+        label: "文字・吹き出し・コマ割りも欠けない",
+        text: "iOS標準の被写体認識が反応しない文字メインのスクショやチャット引用でも、切り取った範囲そのままがステッカーになります。",
+      },
+    ],
+    ctaPrimary: "MemePouchを無料で試す（App Store）",
+    ctaMeta: "iPhone・iPad対応 · iOS 16以降 · 広告なし · 買い切り / サブスク選択可",
+    stepsHeading: "スクショを10秒でステッカー化する3ステップ",
+    steps: [
+      {
+        name: "スクショしてすぐ左下サムネイルをタップ",
+        text: "サイドボタン＋音量を上げるでスクショを撮り、左下のプレビューが消える前にタップして使いたい範囲だけトリミングします。",
+      },
+      {
+        name: "共有 → MemePouch → スクショを削除",
+        text: "右上の共有アイコンからMemePouchを選び、最後に「完了 → スクリーンショットを削除」をタップ。写真アプリを一切汚さずステッカー庫に入ります。",
+      },
+      {
+        name: "iMessageのドロワーから送信・貼り付け",
+        text: "メッセージのトーク画面でMemePouchを開き、タップで送信。静止画ステッカーは標準ステッカーと同様に相手の吹き出しへドラッグして貼れます。",
+      },
+    ],
+    whyHeading: "iOS標準のステッカー機能でスクショがうまく作れない理由",
+    whyParagraphs: [
+      "写真アプリの「ステッカーを追加」は人物やペットなど明確な単一被写体しか認識しません。文字中心のスクショ、SNSの投稿、トーク履歴の切り抜きは長押ししても反応しないか、肝心のテキストが消えてしまいます。",
+      "すでに写真アプリに大量のネタスクショが溜まっている場合も、MemePouchなら最大30枚まとめて取り込み可能（「取り込み後に元の写真を自動削除」をオンにすれば30日間「最近削除した項目」に退避して安心整理）。iPhoneとiPad間も自分のプライベートiCloudで同期できます。",
+    ],
+    checkerPromo: "作成した画像がiMessageの500KB上限に収まっているか確認したいですか？",
+    checkerLinkLabel: "ブラウザで無料のステッカーサイズ診断ツールを開く",
+    faqHeading: "よくある質問",
+    faqs: [
+      {
+        q: "文字だけのスクショがiPhone標準機能でステッカーにできないのはなぜ？",
+        a: "iOSのVisionKitが人物やモノの輪郭しか被写体と判定しないためです。スクショのプレビューからMemePouchへ共有すれば、文字や枠だけのスクショもそのままステッカー化できます。",
+      },
+      {
+        q: "スクショから作ったステッカーもメッセージの吹き出しに貼れますか？",
+        a: "はい。静止画ステッカーはApple公式のMSSticker API（500KB以下に自動最適化）を使うため、吹き出しへのドラッグ貼り付けに対応しています。",
+      },
+      {
+        q: "料金はサブスクのみですか？",
+        a: "無料でお試しでき、広告・透かしは一切ありません。無制限解放は買い切り（Lifetime $29.99）または月額・年額プランから自由に選べます。",
+      },
+    ],
+    bottomTitle: "撮ったスクショを10秒でiMessageステッカーに。",
+    bottomSubtitle: "iPhone・iPad対応 · 写真アプリを散らかさない · 広告なし",
+    bottomCta: "MemePouchをダウンロード",
+  },
+
+  "imessage-stickers-without-auto-cutout": {
+    slug: "imessage-stickers-without-auto-cutout",
+    href: "/blog/ja/imessage-stickers-without-auto-cutout",
+    lang: "ja",
+    homeLabel: "ホーム",
+    guidesLabel: "ガイド",
+    breadcrumbLabel: "自動切り抜きなしでステッカー作成",
+    updatedLabel: "更新日: 2026-12-14",
+    updatedDate: "2026-12-14",
+    publishedDate: "2026-12-14",
+    h1: "iPhoneのステッカーを自動切り抜きなし・画像そのまま作る方法",
+    headlineLd: "iPhone・iPadで自動切り抜き（背景削除）をオフにして画像そのままiMessageステッカーを作る方法",
+    descriptionLd:
+      "iOS標準のステッカー作成で文字や背景が勝手に消える問題を解決。MemePouchで自動切り抜きなし・白枠なしのフル画像ステッカーを作る手順。",
+    imagePath: "/img/full-meme.webp",
+    directAnswerBadge: "結論 / 自動切り抜きを回避してフル画像保存",
+    directAnswerLead:
+      "iPhone・iPadのiMessageで、文字・字幕・背景を含めた画像全体を自動切り抜きなし＆白枠なしでステッカーにしたいなら、MemePouch（iPhone・iPad対応のiMessageステッカー管理アプリ）が最も確実です。AppleのVisionKitを通さず公開MSSticker APIへ元画像をそのまま登録します。一方、ペットや人物だけを背景透過で切り抜きたい場合は、標準の写真アプリの長押し「ステッカーを追加」が無料で手軽です。",
+    directAnswerBullets: [
+      {
+        label: "iOS設定に自動切り抜きオフ機能は存在しない",
+        text: "写真アプリの自動背景削除はオフにできません。メッセージ内から追加しても白枠が付いたり、保存したネタ画像やGIFではフル画像選択が出ないことがあります。",
+      },
+      {
+        label: "画像も動くGIFもフルフレームのまま",
+        text: "2人並んだネタ画像、上下テロップ付きミーム、最大50fpsの動くGIFまで、切り抜きゼロ・透かしゼロ・端末内処理で保存できます。",
+      },
+    ],
+    ctaPrimary: "MemePouchを無料で試す（App Store）",
+    ctaMeta: "iPhone・iPad対応 · 自動切り抜きなし · フル画像＆50fps GIF対応",
+    stepsHeading: "画像そのままステッカーを作る2ステップ",
+    steps: [
+      {
+        name: "MemePouchに元画像をそのまま取り込む",
+        text: "MemePouchを開いて「写真から取り込む」（最大30枚一括）を選ぶか、写真アプリから「共有 → MemePouch」をタップ。背景削除を一切行わず、フル画像のまま500KB以下に自動最適化します。",
+      },
+      {
+        name: "iMessageのアプリドロワーから送信",
+        text: "トーク画面下のドロワーからMemePouchを開き、タップで送信または吹き出しへドラッグして貼り付け。100%オフラインのAI検索や最大30カテゴリー整理も使えます。",
+      },
+    ],
+    whyHeading: "なぜApple標準機能は文字や背景を切ってしまうのか",
+    whyParagraphs: [
+      "iOSの「ステッカーを追加」は、ポートレートやペットを透過切り抜きする前提のVisionKitモデルで動いています。そのため、画像内のセリフ・手元の小道具・2人以上の掛け合いなどは「背景」と判定され容赦なく削られます。",
+      "透明余白を足してもVisionKitは意味的な輪郭を見るため回避できず、ショートカットアプリにもiMessageステッカーを書き込むAPIはありません。MSStickerBrowserViewを使う専用拡張アプリ（MemePouch）へ直接登録することで、初めて元画像そのままのステッカーが使えます。",
+    ],
+    checkerPromo: "ステッカーやGIFの容量（500KB / 10MB）・透過PNG・FPSをその場でチェックできます。",
+    checkerLinkLabel: "無料のiMessageステッカー診断ツールを使う",
+    faqHeading: "よくある質問",
+    faqs: [
+      {
+        q: "iPhoneの設定でステッカーの自動切り抜きをオフにできますか？",
+        a: "いいえ、設定や写真アプリにオフにする項目はありません。切り抜きなし・白枠なしでフル画像ステッカーを作るにはMemePouchのような専用iMessage拡張アプリを使います。",
+      },
+      {
+        q: "切り抜かないフル画像ステッカーでも吹き出しに貼れますか？",
+        a: "はい。静止画ステッカーはApple公式のMSStickerとして送られるため、標準ステッカーと同じようにメッセージの吹き出しへ自由に貼れます。",
+      },
+      {
+        q: "取り込んだ画像が外部サーバーに送信されることはありますか？",
+        a: "ありません。変換・保存・オフラインAI検索まで端末内で完結し、同期もご自身のプライベートiCloudのみを使用します。",
+      },
+    ],
+    bottomTitle: "大事なセリフも背景も、もう勝手に切らせない。",
+    bottomSubtitle: "iPhone・iPad対応 · 無料お試し · 買い切り / サブスク選択可",
     bottomCta: "MemePouchをダウンロード",
   },
 };

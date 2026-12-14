@@ -3,7 +3,8 @@ import { buildArticleMetadata } from "@/app/_lib/metadata";
 import Link from "next/link";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
+import { cashCowLanguages, LANG_SWITCH_LABELS } from "@/app/blog/_lib/i18n/hreflang";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
@@ -13,14 +14,9 @@ export const metadata: Metadata = buildArticleMetadata({
   description:
     "Apple「添加贴纸」会用 Vision 自动抠图，常把表情包文字和边框切掉。拆解为何系统无法关闭，以及用 MemePouch 保留整张原图制作 iMessage 贴纸的方法。",
   publishedTime: "2026-05-16",
-  modifiedTime: "2026-11-22",
+  modifiedTime: "2026-12-14",
   locale: "zh_CN",
-  languages: {
-    en: "/blog/imessage-stickers-without-auto-cutout",
-    "zh-Hans": "/blog/zh/imessage-stickers-without-auto-cutout",
-    "zh-Hant": "/blog/zh-Hant/imessage-stickers-without-auto-cutout",
-    "x-default": "/blog/imessage-stickers-without-auto-cutout",
-  },
+  languages: cashCowLanguages("imessage-stickers-without-auto-cutout"),
 });
 
 export default function ArticlePage() {
@@ -32,8 +28,8 @@ export default function ArticlePage() {
     description:
       "Apple 的「加入贴纸」会用 Vision 框架自动抠掉背景，毁掉有文字、有手、有反应脸的迷因。本文解释 iOS 为什么一定要去背、为什么没有设置可以关掉，以及保留整张原图的真正做法——透过第三方 MSSticker 流程把整张照片、GIF 或 Live Photo 变成完整的 iMessage 贴纸。",
     datePublished: "2026-05-16",
-    dateModified: "2026-11-22",
-    author: { "@id": ORG_ID },
+    dateModified: "2026-12-14",
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: { "@id": APP_ENTITY_ID },
     image: siteUrl("/opengraph-image"),
@@ -151,28 +147,36 @@ export default function ArticlePage() {
         <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900 leading-tight">
           不自动去背的 iMessage 贴纸：保留整张原图
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 mb-4">
-          <time dateTime="2026-11-22">更新于 2026-11-22</time> · iOS 16 – iOS 26 · iPhone 适用 ·{" "}
-          <Link
-            href="/blog/imessage-stickers-without-auto-cutout"
-            hrefLang="en"
-            className="text-blue-600 hover:underline"
-          >
-            English
-          </Link>{" "}
-          ·{" "}
-          <Link
-            href="/blog/zh-Hant/imessage-stickers-without-auto-cutout"
-            hrefLang="zh-Hant"
-            className="text-blue-600 hover:underline"
-          >
-            繁體
-          </Link>
+        <p className="text-xs sm:text-sm text-slate-500 mb-2.5">
+          <time dateTime="2026-12-14">更新于 2026-12-14</time> · iOS 16 – iOS 26 · iPhone 与 iPad 适用
         </p>
+        <nav
+          aria-label="Languages"
+          className="not-prose mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-soft"
+        >
+          {LANG_SWITCH_LABELS.map((item) => {
+            const target = `/blog${item.prefix}/imessage-stickers-without-auto-cutout`;
+            const active = item.code === "zh-Hans";
+            return active ? (
+              <span key={item.code} className="font-bold text-ink">
+                {item.label}
+              </span>
+            ) : (
+              <Link
+                key={item.code}
+                href={target}
+                hrefLang={item.code}
+                className="text-pouch-deep hover:underline"
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
 
         <AboveFoldCta
           label="免费下载 MemePouch"
-          meta="iPhone · iOS 16+ · 免费试用 · 买断或订阅任选"
+          meta="iPhone & iPad · iOS 16+ · 免费试用 · 买断或订阅任选"
           location="blog_above_fold"
         />
 
@@ -470,9 +474,9 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/zh/imessage-stickers-without-auto-cutout" />
       </article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(HOWTO_LD) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }} />
 
     </div>
   );

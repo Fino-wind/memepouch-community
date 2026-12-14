@@ -6,6 +6,7 @@ import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
 import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
+import { cashCowLanguages } from "@/app/blog/_lib/i18n/hreflang";
 
 export const metadata: Metadata = buildArticleMetadata({
   path: "/blog/imessage-stickers-without-auto-cutout",
@@ -14,12 +15,7 @@ export const metadata: Metadata = buildArticleMetadata({
     "Keep the whole picture as an iPhone sticker without Apple's forced auto-cutout or caption cutoff. Bypass VisionKit on iOS 16–26 in 10s with MemePouch.",
   publishedTime: "2026-05-16",
   modifiedTime: "2026-12-14",
-  languages: {
-    en: "/blog/imessage-stickers-without-auto-cutout",
-    "zh-Hans": "/blog/zh/imessage-stickers-without-auto-cutout",
-    "zh-Hant": "/blog/zh-Hant/imessage-stickers-without-auto-cutout",
-    "x-default": "/blog/imessage-stickers-without-auto-cutout",
-  },
+  languages: cashCowLanguages("imessage-stickers-without-auto-cutout"),
 });
 
 export default function ArticlePage() {

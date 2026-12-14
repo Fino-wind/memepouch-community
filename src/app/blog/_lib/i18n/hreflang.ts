@@ -1,7 +1,9 @@
 export type CashCowSlug =
   | "save-tiktok-gifs-to-imessage"
   | "save-stickers-to-camera-roll"
-  | "trim-video-into-looping-gif-sticker";
+  | "trim-video-into-looping-gif-sticker"
+  | "turn-screenshots-into-imessage-stickers"
+  | "imessage-stickers-without-auto-cutout";
 
 export function cashCowLanguages(slug: CashCowSlug): Record<string, string> {
   return {

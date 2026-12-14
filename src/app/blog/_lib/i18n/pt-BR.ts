@@ -213,4 +213,148 @@ export const PT_BR_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
     bottomSubtitle: "Teste grátis · 100% offline · Desbloqueio único ou assinatura",
     bottomCta: "Baixar MemePouch",
   },
+
+  "turn-screenshots-into-imessage-stickers": {
+    slug: "turn-screenshots-into-imessage-stickers",
+    href: "/blog/pt-BR/turn-screenshots-into-imessage-stickers",
+    lang: "pt-BR",
+    homeLabel: "Início",
+    guidesLabel: "Guias",
+    breadcrumbLabel: "Prints em figurinhas no iMessage",
+    updatedLabel: "Atualizado em 2026-12-14",
+    updatedDate: "2026-12-14",
+    publishedDate: "2026-12-14",
+    h1: "Como transformar print em figurinha no iMessage em 10 segundos",
+    headlineLd: "Como transformar capturas de tela do iPhone em figurinhas de iMessage sem lotar a galeria",
+    descriptionLd:
+      "Transforme prints de conversas, memes, tweets ou comentários em figurinhas de iMessage no iPhone e iPad em 10 segundos sem entupir o rolo da câmera.",
+    imagePath: "/img/screenshot-crop-vault.webp",
+    directAnswerBadge: "Resposta rápida / Zero bagunça na galeria",
+    directAnswerLead:
+      "O jeito mais rápido de transformar qualquer print do iPhone ou iPad (frases de chat, tweets, memes com legenda ou comentários) em figurinha de iMessage sem lotar o app Fotos é usar o MemePouch direto pela prévia do print: tire o print, toque na miniatura, recorte o quadro, toque em Compartilhar → MemePouch e depois em Apagar Captura. Se o print tiver só um rosto ou pet isolado e você quiser fundo transparente, o recurso nativo «Adicionar Figurinha» do Fotos também funciona sem app extra.",
+    directAnswerBullets: [
+      {
+        label: "Galeria sempre limpa",
+        text: "Você compartilha o print antes mesmo de ele ir para o rolo da câmera e apaga a captura na hora — a figurinha fica salva direto no teclado do iMessage.",
+      },
+      {
+        label: "Textos e balões preservados",
+        text: "Mantém a imagem retangular inteira com legendas, prints de conversa e contexto que o recorte automático da Apple costuma cortar.",
+      },
+    ],
+    ctaPrimary: "Baixar MemePouch — Teste grátis",
+    ctaMeta: "iPhone e iPad · iOS 16+ · Sem anúncios · Compra única ou assinatura",
+    stepsHeading: "Passo a passo: print para figurinha em 10 segundos",
+    steps: [
+      {
+        name: "Tire o print e toque na miniatura no canto inferior esquerdo",
+        text: "Pressione botão lateral + aumentar volume e toque logo na prévia flutuante. Puxe as bordas para enquadrar exatamente o meme ou trecho da conversa.",
+      },
+      {
+        name: "Compartilhe no MemePouch e apague o print",
+        text: "Toque em Compartilhar no topo direito, escolha MemePouch e toque em OK → Apagar Captura. A figurinha entra inteira no seu cofre privado sem sujar suas fotos pessoais.",
+      },
+      {
+        name: "Envie ou cole em cima das mensagens no iMessage",
+        text: "Abra qualquer chat no Mensagens, toque no MemePouch na barra de apps e clique na figurinha para mandar — figurinhas estáticas também podem ser arrastadas sobre balões de texto.",
+      },
+    ],
+    whyHeading: "Por que prints costumam falhar no recurso nativo do iPhone",
+    whyParagraphs: [
+      "O «Adicionar Figurinha» do Fotos só aparece quando o VisionKit identifica um objeto principal claro (como uma pessoa ou animal). Prints com texto, diálogos engraçados ou memes em quadrinhos frequentemente não ativam o botão — ou cortam metade da piada.",
+      "E se você já tem dezenas de prints perdidos na galeria, o MemePouch importa até 30 de uma vez (com opção de mover os originais para Apagados com 30 dias de segurança) e sincroniza tudo pelo seu iCloud privado entre iPhone e iPad.",
+    ],
+    checkerPromo: "Quer checar se seu print ou figurinha está dentro do limite de 500 KB do iMessage?",
+    checkerLinkLabel: "Testar no verificador gratuito do navegador",
+    faqHeading: "Perguntas frequentes",
+    faqs: [
+      {
+        q: "Por que não consigo fazer figurinha de print com texto no iPhone?",
+        a: "O recurso nativo da Apple depende de detecção de objeto em primeiro plano e falha com prints de texto ou conversas. Compartilhando da prévia do print para o MemePouch, qualquer recorte vira figurinha de iMessage na hora.",
+      },
+      {
+        q: "A figurinha feita de print ainda cola nos balões do iMessage?",
+        a: "Sim. Figurinhas estáticas no MemePouch usam a API oficial MSSticker (comprimidas automaticamente abaixo de 500 KB), então você pode arrastar e colar em qualquer mensagem.",
+      },
+      {
+        q: "Também dá para mandar essas figurinhas para o WhatsApp?",
+        a: "Sim! O MemePouch é focado em iMessage no iPhone e iPad, mas exporta pacotes de 3 a 30 figurinhas (estáticas ou animadas) para o WhatsApp de graça.",
+      },
+    ],
+    bottomTitle: "Transforme seu próximo print em figurinha em 10 segundos.",
+    bottomSubtitle: "Teste grátis no iPhone e iPad · Sem anúncios · Galeria limpa",
+    bottomCta: "Baixar MemePouch",
+  },
+
+  "imessage-stickers-without-auto-cutout": {
+    slug: "imessage-stickers-without-auto-cutout",
+    href: "/blog/pt-BR/imessage-stickers-without-auto-cutout",
+    lang: "pt-BR",
+    homeLabel: "Início",
+    guidesLabel: "Guias",
+    breadcrumbLabel: "Figurinhas sem recorte automático",
+    updatedLabel: "Atualizado em 2026-12-14",
+    updatedDate: "2026-12-14",
+    publishedDate: "2026-12-14",
+    h1: "Como criar figurinha no iPhone mantendo a foto inteira (sem recorte automático)",
+    headlineLd: "Como fazer figurinhas no iPhone e iPad sem a Apple cortar o fundo ou o texto do meme",
+    descriptionLd:
+      "A Apple não tem botão para desligar o recorte automático nas figurinhas do Fotos. Veja como manter a imagem inteira no iMessage sem borda branca nem cortes.",
+    imagePath: "/img/full-meme.webp",
+    directAnswerBadge: "Resposta rápida / Imagem inteira sem cortes",
+    directAnswerLead:
+      "Quando você quer criar uma figurinha no iPhone ou iPad preservando a foto inteira, legendas e fundo sem o recorte automático da Apple nem borda branca, o MemePouch (cofre privado de figurinhas e GIFs para iMessage) resolve direto: ele importa a imagem ou GIF completo via API oficial MSSticker sem passar pelo recorte do VisionKit. Já para recortes rápidos de pets ou selfies com fundo transparente, o «Adicionar Figurinha» nativo do app Fotos é grátis e dispensa apps extras.",
+    directAnswerBullets: [
+      {
+        label: "Sem opção nativa para desligar",
+        text: "O app Fotos sempre recorta o assunto principal, e o seletor dentro do Mensagens costuma pôr borda branca ou falhar em memes baixados e GIFs.",
+      },
+      {
+        label: "Quadro completo 100% no dispositivo",
+        text: "Preserva legendas, memes com duas pessoas, bordas originais e GIFs animados de até 50 fps sem enviar nada para servidores externos.",
+      },
+    ],
+    ctaPrimary: "Baixar MemePouch — Teste grátis",
+    ctaMeta: "iPhone e iPad · Quadro inteiro · Sem recorte automático · Sem anúncios",
+    stepsHeading: "Como fazer uma figurinha inteira em 15 segundos",
+    steps: [
+      {
+        name: "Importe a foto ou meme inteiro no MemePouch",
+        text: "Abra o MemePouch e toque em Importar de Fotos (até 30 por vez) ou use Compartilhar → MemePouch direto da sua galeria. A imagem inteira é salva e otimizada abaixo de 500 KB sem cortar texto nem fundo.",
+      },
+      {
+        name: "Encontre qualquer meme offline",
+        text: "Organize em até 30 categorias ou busque por texto na imagem e expressão usando a busca AI 100% offline no iPhone e iPad.",
+      },
+      {
+        name: "Envie ou cole no iMessage",
+        text: "No app Mensagens, toque no MemePouch na barra inferior e mande com um toque — ou segure e arraste figurinhas estáticas direto sobre uma mensagem.",
+      },
+    ],
+    whyHeading: "Por que a Apple corta seus memes (e por que gambiarras não funcionam)",
+    whyParagraphs: [
+      "O «Adicionar Figurinha» usa o framework Vision da Apple, treinado para isolar um único rosto ou objeto. Em memes com legenda no topo, duas pessoas ou contexto de fundo, o sistema trata o texto e metade da cena como ruído e apaga tudo.",
+      "Colocar borda transparente no Canva ou tentar pelo app Atalhos não resolve: o VisionKit analisa contraste semântico ignorando transparência, e o app Atalhos não consegue gravar figurinhas interativas na gaveta do iMessage. Só um app com extensão nativa MSSticker mantém o quadro original intacto.",
+    ],
+    checkerPromo: "Quer conferir o tamanho (500 KB / 10 MB), transparência PNG ou FPS antes de enviar?",
+    checkerLinkLabel: "Abrir verificador gratuito de figurinhas",
+    faqHeading: "Perguntas frequentes",
+    faqs: [
+      {
+        q: "Dá para desativar o recorte automático de figurinhas nos Ajustes do iPhone?",
+        a: "Não existe ajuste no iOS para desligar o recorte automático do app Fotos. Para manter a foto inteira sem borda branca (inclusive GIFs), use uma extensão de iMessage como o MemePouch.",
+      },
+      {
+        q: "Figurinhas inteiras ainda podem ser coladas em cima de mensagens no iMessage?",
+        a: "Sim — figurinhas estáticas criadas no MemePouch são objetos MSSticker oficiais e colam em qualquer balão do iMessage.",
+      },
+      {
+        q: "Quanto custa o MemePouch?",
+        a: "É grátis para testar no iPhone e iPad, sem anúncios e sem marca d'água. Para liberar stickers ilimitados, você escolhe entre compra única vitalícia ($29.99) ou assinatura mensal/anual.",
+      },
+    ],
+    bottomTitle: "Chega de deixar o iPhone cortar seus memes pela metade.",
+    bottomSubtitle: "Teste grátis no iPhone e iPad · Foto inteira · Compra única ou assinatura",
+    bottomCta: "Baixar MemePouch",
+  },
 };

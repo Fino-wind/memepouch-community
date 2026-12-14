@@ -339,6 +339,24 @@ export const POSTS: Post[] = [
     lang: "es",
     cta: "Leer guía",
   },
+  {
+    href: "/blog/es/turn-screenshots-into-imessage-stickers",
+    title: "Cómo convertir capturas en stickers de iMessage (2026)",
+    description:
+      "Convierte cualquier captura de pantalla en un sticker de iMessage en 10 segundos sin recorte automático y sin llenar tu carrete.",
+    badge: "Español",
+    lang: "es",
+    cta: "Leer guía",
+  },
+  {
+    href: "/blog/es/imessage-stickers-without-auto-cutout",
+    title: "Stickers de iMessage sin recorte automático (iPhone)",
+    description:
+      "Conserva la imagen completa, textos y bordes en tus stickers de iMessage sin que Apple recorte el fondo automáticamente.",
+    badge: "Español",
+    lang: "es",
+    cta: "Leer guía",
+  },
   // ── Português (pt-BR) ──
   {
     href: "/blog/pt-BR/save-tiktok-gifs-to-imessage",
@@ -363,6 +381,24 @@ export const POSTS: Post[] = [
     title: "Transformar vídeo em GIF no iPhone sem marca d'água",
     description:
       "Converta vídeos, gravações de tela e Live Photos em GIFs até 50 fps no iPhone sem marca d'água com Smart Loop local.",
+    badge: "Português",
+    lang: "pt-BR",
+    cta: "Ler guia",
+  },
+  {
+    href: "/blog/pt-BR/turn-screenshots-into-imessage-stickers",
+    title: "Como transformar print em figurinha no iMessage (2026)",
+    description:
+      "Transforme qualquer print de tela em figurinha no iMessage em 10 segundos sem recorte automático e sem bagunçar sua galeria.",
+    badge: "Português",
+    lang: "pt-BR",
+    cta: "Ler guia",
+  },
+  {
+    href: "/blog/pt-BR/imessage-stickers-without-auto-cutout",
+    title: "Criar figurinha no iPhone sem recorte automático (2026)",
+    description:
+      "Mantenha a imagem inteira, legendas e bordas nas figurinhas do iMessage sem o recorte automático forçado do iOS.",
     badge: "Português",
     lang: "pt-BR",
     cta: "Ler guia",
@@ -395,6 +431,24 @@ export const POSTS: Post[] = [
     lang: "ja",
     cta: "記事を読む",
   },
+  {
+    href: "/blog/ja/turn-screenshots-into-imessage-stickers",
+    title: "スクショをiMessageステッカーにする方法（10秒・写真整理不要）",
+    description:
+      "画面のスクショを切り抜いて10秒でiMessageステッカー化。自動切り抜きなし・写真アプリを散らかさず保存。",
+    badge: "日本語",
+    lang: "ja",
+    cta: "記事を読む",
+  },
+  {
+    href: "/blog/ja/imessage-stickers-without-auto-cutout",
+    title: "iPhoneステッカーを自動切り抜きなしで作る方法（画像そのまま）",
+    description:
+      "iOS標準の自動切り抜きで文字や背景が消える悩みを解決。画像全体そのままをiMessageステッカーにする手順。",
+    badge: "日本語",
+    lang: "ja",
+    cta: "記事を読む",
+  },
   // ── 한국어 (ko) ──
   {
     href: "/blog/ko/save-tiktok-gifs-to-imessage",
@@ -419,6 +473,24 @@ export const POSTS: Post[] = [
     title: "아이폰 동영상 워터마크 없이 GIF 변환 방법 (50fps)",
     description:
       "아이폰 동영상·화면 기록·Live Photo를 워터마크 없이 최대 50fps 루프 GIF로 변환 (Smart Loop 자동 보정).",
+    badge: "한국어",
+    lang: "ko",
+    cta: "가이드 읽기",
+  },
+  {
+    href: "/blog/ko/turn-screenshots-into-imessage-stickers",
+    title: "아이폰 스크린샷 아이메시지 스티커 만들기 (10초 완성)",
+    description:
+      "화면 캡처 후 10초 만에 자동 누끼 없이 아이메시지 스티커로 저장하고 사진첩까지 깔끔하게 유지하는 방법.",
+    badge: "한국어",
+    lang: "ko",
+    cta: "가이드 읽기",
+  },
+  {
+    href: "/blog/ko/imessage-stickers-without-auto-cutout",
+    title: "아이폰 스티커 자동 누끼 없이 원본 그대로 만드는 법",
+    description:
+      "애플 기본 스티커의 강제 배경 제거로 밈 자막이 잘리는 문제를 해결하고 원본 화면 전체를 그대로 저장하는 방법.",
     badge: "한국어",
     lang: "ko",
     cta: "가이드 읽기",
@@ -451,6 +523,15 @@ export const POSTS: Post[] = [
     lang: "zh-Hans",
     cta: "阅读文章",
   },
+  {
+    href: "/blog/zh/turn-screenshots-into-imessage-stickers",
+    title: "iPhone 截图怎么做成 iMessage 贴纸？10 秒不占相册",
+    description:
+      "截屏预览裁切 → 分享进 MemePouch → 直接删除截图，10 秒把屏幕上任何画面变成完整不抠图的 iMessage 贴纸。",
+    badge: "简体中文",
+    lang: "zh-Hans",
+    cta: "阅读文章",
+  },
   // ── 繁體中文現金牛補齊 (zh-Hant) ──
   {
     href: "/blog/zh-Hant/save-tiktok-gifs-to-imessage",
@@ -475,6 +556,15 @@ export const POSTS: Post[] = [
     title: "iPhone 影片轉無浮水印循環 GIF 教學（最高 50 fps）",
     description:
       "在 iPhone 本機將影片、螢幕錄影或原況照片轉為最高 50 fps 無浮水印循環 GIF，Smart Loop 自動對齊接縫並符合 10 MB 上限。",
+    badge: "繁體中文",
+    lang: "zh-Hant",
+    cta: "閱讀文章",
+  },
+  {
+    href: "/blog/zh-Hant/turn-screenshots-into-imessage-stickers",
+    title: "iPhone 截圖怎麼做成 iMessage 貼圖？10 秒不佔相簿",
+    description:
+      "截圖預覽裁切 → 分享至 MemePouch → 直接刪除截圖，10 秒把螢幕上任何畫面變成完整不去背的 iMessage 貼圖。",
     badge: "繁體中文",
     lang: "zh-Hant",
     cta: "閱讀文章",

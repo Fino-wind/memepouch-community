@@ -709,14 +709,11 @@ export default function Home() {
       {/* ───────────────────── FAQ teaser ───────────────────── */}
       <section className="max-w-3xl mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-ink text-center mb-10">Quick answers</h2>
-        <div className="space-y-4">
+        <div className="space-y-3">
           {HOME_FAQ.map((item) => (
-            <details key={item.q} data-reveal className="pouch-card group px-7 py-5 open:shadow-lifted transition-shadow">
-              <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center justify-between gap-4 font-bold text-ink text-lg">
-                {item.q}
-                <span className="text-ink-faint text-2xl leading-none group-open:rotate-45 transition-transform shrink-0" aria-hidden="true">+</span>
-              </summary>
-              <p className="mt-3 text-ink-soft leading-relaxed">{item.a}</p>
+            <details key={item.q} className="faq-item">
+              <summary className="text-base sm:text-lg">{item.q}</summary>
+              <p>{item.a}</p>
             </details>
           ))}
         </div>

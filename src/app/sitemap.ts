@@ -18,6 +18,10 @@ const ALSO_FROM: Record<string, string[]> = {
   "/tools/imessage-sticker-checker": [
     "src/app/(en)/tools/imessage-sticker-checker/StickerCheckerClient.tsx",
   ],
+  "/tools/compress-gif-for-imessage": [
+    "src/app/(en)/tools/compress-gif-for-imessage/GifCompressorClient.tsx",
+    "src/app/(en)/tools/compress-gif-for-imessage/_lib/gifEncoder.ts",
+  ],
 };
 
 function routeGroupFor(path: string): string {
@@ -26,8 +30,13 @@ function routeGroupFor(path: string): string {
 }
 
 function extraDeps(path: string): string[] {
-  const m = path.match(/^\/blog\/(es|pt-BR|ja|ko|zh|zh-Hant)\/(save-tiktok-gifs-to-imessage|save-stickers-to-camera-roll|trim-video-into-looping-gif-sticker)$/);
+  const m = path.match(
+    /^\/blog\/(es|pt-BR|ja|ko|zh|zh-Hant)\/(save-tiktok-gifs-to-imessage|save-stickers-to-camera-roll|trim-video-into-looping-gif-sticker|turn-screenshots-into-imessage-stickers|imessage-stickers-without-auto-cutout)$/,
+  );
   if (m) {
+    if (m[2] === "imessage-stickers-without-auto-cutout" && (m[1] === "zh" || m[1] === "zh-Hant")) {
+      return [];
+    }
     return [
       `src/app/blog/_lib/i18n/${m[1]}.ts`,
       "src/app/blog/_components/LocalizedGuideView.tsx",
@@ -71,7 +80,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/alternatives/topstickers", "monthly", 0.8),
     entry("/alternatives/stickies-store", "monthly", 0.8),
     entry("/alternatives/apple-stickers", "monthly", 0.8),
+    entry("/alternatives/stickergrab", "monthly", 0.8),
+    entry("/alternatives/sticker-maker-studio", "monthly", 0.8),
+    entry("/alternatives/pixtide", "monthly", 0.8),
+    entry("/alternatives/paplo", "monthly", 0.8),
     entry("/tools/imessage-sticker-checker", "monthly", 0.8),
+    entry("/tools/compress-gif-for-imessage", "monthly", 0.85),
     entry("/blog", "weekly", 0.7),
     entry("/blog/best-imessage-sticker-maker-for-ipad", "monthly", 0.9),
     entry("/blog/best-iphone-sticker-app-no-weekly-subscription", "monthly", 0.9),
@@ -114,24 +128,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/blog/zh-Hant/save-imessage-sticker-friend", "monthly", 0.6),
     entry("/blog/zh/imessage-stickers-without-auto-cutout", "monthly", 0.6),
     entry("/blog/zh-Hant/imessage-stickers-without-auto-cutout", "monthly", 0.6),
-    // Localized Top 3 Cash Cows (es, pt-BR, ja, ko, zh, zh-Hant)
+    // Localized Top 5 High-CVR Guides (es, pt-BR, ja, ko, zh, zh-Hant)
     entry("/blog/es/save-tiktok-gifs-to-imessage", "monthly", 0.8),
     entry("/blog/es/save-stickers-to-camera-roll", "monthly", 0.8),
     entry("/blog/es/trim-video-into-looping-gif-sticker", "monthly", 0.7),
+    entry("/blog/es/turn-screenshots-into-imessage-stickers", "monthly", 0.8),
+    entry("/blog/es/imessage-stickers-without-auto-cutout", "monthly", 0.8),
     entry("/blog/pt-BR/save-tiktok-gifs-to-imessage", "monthly", 0.8),
     entry("/blog/pt-BR/save-stickers-to-camera-roll", "monthly", 0.8),
     entry("/blog/pt-BR/trim-video-into-looping-gif-sticker", "monthly", 0.7),
+    entry("/blog/pt-BR/turn-screenshots-into-imessage-stickers", "monthly", 0.8),
+    entry("/blog/pt-BR/imessage-stickers-without-auto-cutout", "monthly", 0.8),
     entry("/blog/ja/save-tiktok-gifs-to-imessage", "monthly", 0.8),
     entry("/blog/ja/save-stickers-to-camera-roll", "monthly", 0.8),
     entry("/blog/ja/trim-video-into-looping-gif-sticker", "monthly", 0.7),
+    entry("/blog/ja/turn-screenshots-into-imessage-stickers", "monthly", 0.8),
+    entry("/blog/ja/imessage-stickers-without-auto-cutout", "monthly", 0.8),
     entry("/blog/ko/save-tiktok-gifs-to-imessage", "monthly", 0.8),
     entry("/blog/ko/save-stickers-to-camera-roll", "monthly", 0.8),
     entry("/blog/ko/trim-video-into-looping-gif-sticker", "monthly", 0.7),
+    entry("/blog/ko/turn-screenshots-into-imessage-stickers", "monthly", 0.8),
+    entry("/blog/ko/imessage-stickers-without-auto-cutout", "monthly", 0.8),
     entry("/blog/zh/save-tiktok-gifs-to-imessage", "monthly", 0.8),
     entry("/blog/zh/save-stickers-to-camera-roll", "monthly", 0.8),
     entry("/blog/zh/trim-video-into-looping-gif-sticker", "monthly", 0.7),
+    entry("/blog/zh/turn-screenshots-into-imessage-stickers", "monthly", 0.8),
     entry("/blog/zh-Hant/save-tiktok-gifs-to-imessage", "monthly", 0.8),
     entry("/blog/zh-Hant/save-stickers-to-camera-roll", "monthly", 0.8),
     entry("/blog/zh-Hant/trim-video-into-looping-gif-sticker", "monthly", 0.7),
+    entry("/blog/zh-Hant/turn-screenshots-into-imessage-stickers", "monthly", 0.8),
   ];
 }

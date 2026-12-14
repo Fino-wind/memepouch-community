@@ -16,7 +16,11 @@ export type AlternativeSlug =
   | "ezgif"
   | "topstickers"
   | "stickies-store"
-  | "apple-stickers";
+  | "apple-stickers"
+  | "stickergrab"
+  | "sticker-maker-studio"
+  | "pixtide"
+  | "paplo";
 
 export type ComparisonRow = {
   dimension: string;
@@ -96,6 +100,26 @@ const SIBLING_ALTERNATIVES: Array<{
     href: "/alternatives/apple-stickers",
   },
   {
+    key: "stickergrab",
+    label: "vs. StickerGrab",
+    href: "/alternatives/stickergrab",
+  },
+  {
+    key: "sticker-maker-studio",
+    label: "vs. Sticker Maker Studio",
+    href: "/alternatives/sticker-maker-studio",
+  },
+  {
+    key: "pixtide",
+    label: "vs. Pixtide",
+    href: "/alternatives/pixtide",
+  },
+  {
+    key: "paplo",
+    label: "vs. PAPLO",
+    href: "/alternatives/paplo",
+  },
+  {
     key: "sticker-ly",
     label: "vs. Sticker.ly",
     href: "/blog/sticker-ly-alternative-for-imessage",
@@ -115,6 +139,7 @@ const SIBLING_ALTERNATIVES: Array<{
 const RELATED_RESOURCES = [
   { label: "All Alternatives Hub", href: "/alternatives" },
   { label: "Full Feature Matrix", href: "/compare" },
+  { label: "Free GIF Compressor & MP4→GIF", href: "/tools/compress-gif-for-imessage" },
   { label: "Free GIF & Sticker Checker", href: "/tools/imessage-sticker-checker" },
   {
     label: "Best iMessage Sticker Apps",
@@ -278,38 +303,26 @@ export function AlternativePageLayout(props: AlternativePageProps) {
             </div>
 
             <div className="overflow-x-auto rounded-2xl border border-line bg-cream shadow-sm">
-              <table className="w-full text-left text-xs sm:text-sm border-collapse">
+              <table className="alt-tbl">
                 <thead>
                   <tr className="border-b border-line bg-paper">
-                    <th scope="col" className="py-3 px-4 font-bold text-ink min-w-[9rem]">
+                    <th scope="col" className="font-bold text-ink min-w-[9rem]">
                       Capability
                     </th>
-                    <th
-                      scope="col"
-                      className="py-3 px-4 font-bold text-ink-soft min-w-[14rem]"
-                    >
+                    <th scope="col" className="font-bold text-ink-soft min-w-[14rem]">
                       {competitorName}
                     </th>
-                    <th
-                      scope="col"
-                      className="py-3 px-4 font-bold text-pouch-deep min-w-[14.5rem]"
-                    >
+                    <th scope="col" className="font-bold text-pouch-deep min-w-[14.5rem]">
                       MemePouch (v2.24)
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-line">
+                <tbody>
                   {comparisonRows.map((row) => (
                     <tr key={row.dimension}>
-                      <td className="py-3 px-4 font-semibold text-ink align-top">
-                        {row.dimension}
-                      </td>
-                      <td className="py-3 px-4 text-ink-soft align-top">
-                        {row.competitor}
-                      </td>
-                      <td className="py-3 px-4 font-medium text-ink align-top">
-                        {row.memepouch}
-                      </td>
+                      <td>{row.dimension}</td>
+                      <td>{row.competitor}</td>
+                      <td>{row.memepouch}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -480,18 +493,9 @@ export function AlternativePageLayout(props: AlternativePageProps) {
 
             <div className="space-y-3">
               {faqs.map((item, idx) => (
-                <details
-                  key={item.q}
-                  open={idx === 0}
-                  className="rounded-2xl border border-line bg-cream px-5 py-4"
-                >
-                  <summary className="cursor-pointer list-none font-semibold text-ink text-sm sm:text-base flex items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                    <span>{item.q}</span>
-                    <span aria-hidden="true" className="text-ink-faint text-lg leading-none">
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">{item.a}</p>
+                <details key={item.q} open={idx === 0} className="faq-item">
+                  <summary className="text-sm sm:text-base">{item.q}</summary>
+                  <p className="text-sm">{item.a}</p>
                 </details>
               ))}
             </div>
@@ -501,33 +505,21 @@ export function AlternativePageLayout(props: AlternativePageProps) {
               className="mt-10 border-t border-line pt-8"
             >
               <h2 className="text-lg font-bold text-ink mb-3">More comparisons</h2>
-              <div className="flex flex-wrap gap-2">
-                {SIBLING_ALTERNATIVES.map((item) => {
-                  const isCurrent = item.key === slug;
-                  return (
-                    <Link
-                      key={item.key}
-                      href={item.href}
-                      aria-current={isCurrent ? "page" : undefined}
-                      className={`rounded-full border px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
-                        isCurrent
-                          ? "border-ink bg-ink text-paper"
-                          : "border-line bg-cream text-ink-soft hover:border-ink hover:text-ink"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                })}
+              <div className="alt-pills">
+                {SIBLING_ALTERNATIVES.map((item) => (
+                  <Link
+                    key={item.key}
+                    href={item.href}
+                    aria-current={item.key === slug ? "page" : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm">
+              <div className="alt-res">
                 {RELATED_RESOURCES.map((res) => (
-                  <Link
-                    key={res.href}
-                    href={res.href}
-                    className="font-semibold text-pouch-deep hover:text-ink transition-colors"
-                  >
+                  <Link key={res.href} href={res.href}>
                     {res.label} →
                   </Link>
                 ))}

@@ -138,22 +138,13 @@ export default function FAQPage() {
         meta="iPhone & iPad · iOS 16+ · Free to try · Buy once or subscribe"
         location="faq_cta"
       />
-      <div className="space-y-3.5">
+      <div className="space-y-3">
         {QA.map(({ q, a }) => (
-          <details
-            key={q}
-            className="pouch-card group px-6 py-4 open:shadow-lifted transition-shadow"
-          >
-            <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-start justify-between gap-4 font-bold text-ink text-lg leading-snug">
+          <details key={q} className="faq-item">
+            <summary>
               <h2 className="text-base sm:text-lg font-bold">{q}</h2>
-              <span
-                className="text-ink-faint text-2xl leading-none group-open:rotate-45 transition-transform shrink-0 mt-0.5"
-                aria-hidden="true"
-              >
-                +
-              </span>
             </summary>
-            <p className="mt-3 text-ink-soft leading-relaxed">{a}</p>
+            <p>{a}</p>
           </details>
         ))}
       </div>

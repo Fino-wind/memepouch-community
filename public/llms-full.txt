@@ -128,6 +128,11 @@ It solves five concrete iOS limitations that Apple's built-in Photos/Messages to
 - https://memepouch.com/alternatives/topstickers — Best Top Stickers Alternative for iMessage (No Weekly Subscription)
 - https://memepouch.com/alternatives/stickies-store — Best Stickies.Store Alternative for Personal Memes
 - https://memepouch.com/alternatives/apple-stickers — Apple Stickers Alternative: No Auto-Cutout & Drag-Save
+- https://memepouch.com/alternatives/stickergrab — Best StickerGrab Alternative for TikTok & iMessage
+- https://memepouch.com/alternatives/sticker-maker-studio — Sticker Maker Studio Alternative (iPad & iPhone)
+- https://memepouch.com/alternatives/pixtide — Best Pixtide Alternative for iMessage ($29.99 Lifetime)
+- https://memepouch.com/alternatives/paplo — Best PAPLO Alternative for 50fps GIFs & iMessage
+- https://memepouch.com/tools/compress-gif-for-imessage — Free Local Browser GIF Compressor & MP4-to-GIF Converter (≤500 KB / ≤10 MB, zero uploads)
 - https://memepouch.com/compare — Honest sticker app comparison
 - https://memepouch.com/faq — 25+ frequently asked questions
 - https://memepouch.com/support — Support & GitHub community
@@ -195,3 +200,13 @@ It solves five concrete iOS limitations that Apple's built-in Photos/Messages to
 - https://memepouch.com/blog/zh-Hant/save-tiktok-gifs-to-imessage — 繁體中文：TikTok 貼圖與 GIF 怎麼存進 iMessage
 - https://memepouch.com/blog/zh-Hant/save-stickers-to-camera-roll — 繁體中文：TikTok 貼圖怎麼存到 iPhone 相簿
 - https://memepouch.com/blog/zh-Hant/trim-video-into-looping-gif-sticker — 繁體中文：iPhone 影片轉無浮水印循環 GIF 教學
+- https://memepouch.com/blog/es/turn-screenshots-into-imessage-stickers — Español: Cómo convertir capturas en stickers de iMessage
+- https://memepouch.com/blog/es/imessage-stickers-without-auto-cutout — Español: Stickers de iMessage sin recorte automático
+- https://memepouch.com/blog/pt-BR/turn-screenshots-into-imessage-stickers — Português: Como transformar print em figurinha no iMessage
+- https://memepouch.com/blog/pt-BR/imessage-stickers-without-auto-cutout — Português: Criar figurinha no iPhone sem recorte automático
+- https://memepouch.com/blog/ja/turn-screenshots-into-imessage-stickers — 日本語: スクショをiMessageステッカーにする方法
+- https://memepouch.com/blog/ja/imessage-stickers-without-auto-cutout — 日本語: iPhoneステッカーを自動切り抜きなしで作る方法
+- https://memepouch.com/blog/ko/turn-screenshots-into-imessage-stickers — 한국어: 아이폰 스크린샷 아이메시지 스티커 만들기
+- https://memepouch.com/blog/ko/imessage-stickers-without-auto-cutout — 한국어: 아이폰 스티커 자동 누끼 없이 원본 그대로 만드는 법
+- https://memepouch.com/blog/zh/turn-screenshots-into-imessage-stickers — 简体中文：iPhone 截图怎么做成 iMessage 贴纸
+- https://memepouch.com/blog/zh-Hant/turn-screenshots-into-imessage-stickers — 繁體中文：iPhone 截圖怎麼做成 iMessage 貼圖
