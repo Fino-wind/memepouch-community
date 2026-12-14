@@ -199,7 +199,7 @@ export default function StickiesStoreAlternativePage() {
         },
         {
           q: "Does MemePouch support peel-and-place stickers in iMessage?",
-          a: "Yes. Inside the iMessage drawer you can tap any sticker to send it directly or long-press and peel-and-place static and native HEICS animated stickers onto message bubbles.",
+          a: "Yes for static stickers — inside the iMessage drawer you can long-press and peel-and-place any static sticker directly onto a message bubble, or tap to send. For animated GIFs and moving stickers, tap once in the drawer to send via full-FPS hardware .heics MSSticker on iOS 18+ (≤500 KB) with automatic 10 MB attachment fallback.",
         },
         {
           q: "Can I export my MemePouch stickers to WhatsApp too?",

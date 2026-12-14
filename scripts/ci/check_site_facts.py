@@ -66,6 +66,8 @@ BANNED = {
     # v2.24 起已原生支持 iPhone & iPad（TARGETED_DEVICE_FAMILY=1,2），禁再写仅 iPhone / 兼容模式
     r"iPhone[- ]only|iPhone\s+compatibility\s+mode|designed\s+for\s+portrait\s+iPhone": "v2.24 起已原生适配 iPhone 与 iPad（TARGETED_DEVICE_FAMILY=1,2），禁止再写仅限 iPhone 或兼容模式",
     r"iPhone\s*専用|아이폰\s*전용|iPhone\s*전용|iPhone\s*专属|iPhone\s*專屬": "v2.24 起已原生适配 iPhone & iPad，多语种页禁用「仅 iPhone/iPhone 专属」过时说法",
+    # #167 动图抽屉撕贴尚未上线（v2.24 仅静图支持抽屉长按撕贴，动图点发走 iOS 18+ .heics MSSticker / 10 MB 回落）
+    r"(?:HEICS\s+native\s+animated\s+stickers\s+with\s+peel|peel-and-place\s+static\s+and\s+native\s+HEICS\s+animated)": "v2.24 仅静态贴纸支持抽屉长按撕贴（#167 未上线），动图是点发走 iOS 18+ .heics MSSticker + 10 MB 回落",
     # 中文站防过时断言
     r"没有\s*订阅|沒有\s*訂閱|无\s*订阅|無\s*訂閱": "2.15 起已同时支持订阅与买断，不要写无订阅",
     r"没有\s*分析追踪|沒有\s*分析追蹤": "PostHog 匿名使用分析在运行；只可写无第三方广告追踪",
@@ -270,6 +272,7 @@ def main() -> int:
             ("英文过时断言（仅 iMessage）", "MemePouch keeps the whole image, works only in iMessage."),
             ("过时平台断言（iPad 兼容模式）", "Runs on iPad in iPhone compatibility mode."),
             ("过时多语种平台断言（iPhone 专属）", "iPhone専用 · iOS 16以降"),
+            ("未上线动图撕贴断言（#167）", "MemePouch delivers full-FPS hardware HEICS native animated stickers with peel-and-place support."),
             ("旧 fps 档位", "<li><strong>15 fps</strong>, max 300 px on the longest edge</li>"),
         ]
         failed = []

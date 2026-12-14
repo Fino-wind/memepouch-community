@@ -40,7 +40,7 @@ const FACT_ROWS: ReadonlyArray<{ label: string; value: string }> = [
   {
     label: "Latest release",
     value:
-      "v2.24 (live on the App Store; verified 2026-12-14). Native iPhone & iPad universal binary (TARGETED_DEVICE_FAMILY=1,2).",
+      "v2.24 (live on the App Store; verified 2026-12-14). Universal iPhone & iPad app.",
   },
   {
     label: "Platforms & layout",

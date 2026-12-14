@@ -201,11 +201,11 @@ export default function AppleStickersAlternativePage() {
         },
         {
           q: "Do MemePouch stickers sync across my iPhone and iPad like Apple Stickers?",
-          a: "Yes. MemePouch uses your own private Apple iCloud container to sync stickers, categories, and tags between your iPhone and iPad automatically — no account signup and no server of ours.",
+          a: "Yes. MemePouch uses your own private Apple iCloud container to sync stickers, categories, pinned order, and 30-day Recently Deleted between your iPhone and iPad automatically — no account signup and no server of ours.",
         },
         {
           q: "Will my full-frame memes stay animated in iMessage?",
-          a: "Yes. On iOS 18+, MemePouch delivers full-FPS hardware HEICS native animated stickers with peel-and-place support, and automatically falls back cleanly to Messages' 10 MB animated attachment pipeline whenever needed.",
+          a: "Yes. Static stickers peel and stick directly onto chat bubbles via MSSticker (≤500 KB). When you tap an animated GIF, APNG, WebP, or HEICS sticker on iOS 18+, MemePouch hardware-encodes a full-FPS .heics MSSticker (≤500 KB) for crisp native sticker sizing, and automatically falls back to Messages' unmodified 10 MB attachment pipeline on iOS 16/17 or whenever a clip exceeds 200 frames or 500 KB.",
         },
       ]}
     />
