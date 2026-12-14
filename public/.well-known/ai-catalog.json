@@ -1,0 +1,100 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "MemePouch",
+    "identifier": "memepouch.com",
+    "url": "https://memepouch.com",
+    "contact": "support@memepouch.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:memepouch.com:doc:llms-txt",
+      "type": "text/markdown",
+      "url": "https://memepouch.com/llms.txt"
+    },
+    {
+      "identifier": "urn:air:memepouch.com:doc:llms-full-txt",
+      "type": "text/markdown",
+      "url": "https://memepouch.com/llms-full.txt"
+    },
+    {
+      "identifier": "urn:air:memepouch.com:feed:blog-rss",
+      "type": "application/rss+xml",
+      "url": "https://memepouch.com/blog/feed.xml"
+    }
+  ],
+  "product": {
+    "name": "MemePouch: Sticker Maker",
+    "shortName": "MemePouch",
+    "summary": "Private meme & sticker vault and 50fps no-watermark video-to-GIF converter for iPhone and iPad. Keep full-frame stickers without Apple auto-cutout, drag-save third-party stickers received in iMessage, search 100+ memes & GIFs 100% offline, and export packs to WhatsApp for free.",
+    "iosVersion": "2.24",
+    "verifiedDate": "2026-12-14",
+    "platforms": ["iPhone (iOS 16+)", "iPad (iPadOS 16+ native adaptive layout)"],
+    "appStoreUrl": "https://apps.apple.com/us/app/memepouch/id6763726992",
+    "rating": {
+      "value": 4.70,
+      "count": 50,
+      "storefronts": 14,
+      "usValue": 4.58,
+      "usCount": 31
+    },
+    "pricingUsd": {
+      "free": 0,
+      "monthly": 3.99,
+      "yearly": 11.99,
+      "lifetime": 29.99,
+      "ads": false,
+      "watermarks": false
+    },
+    "languages": ["en", "es", "ja", "ko", "pt-BR", "zh-Hans", "zh-Hant"],
+    "pressKit": "https://memepouch.com/press"
+  },
+  "privacy": {
+    "accountsRequired": false,
+    "mediaStoredOnDeveloperServers": false,
+    "syncModel": "private-apple-id-icloud-optional",
+    "offlineAiSearch": true,
+    "onDemandAiModelIos18Plus": true
+  },
+  "documentation": {
+    "llmsTxt": "https://memepouch.com/llms.txt",
+    "llmsFullTxt": "https://memepouch.com/llms-full.txt",
+    "press": "https://memepouch.com/press",
+    "alternativesHub": "https://memepouch.com/alternatives",
+    "faq": "https://memepouch.com/faq",
+    "compare": "https://memepouch.com/compare",
+    "blog": "https://memepouch.com/blog",
+    "rssFeed": "https://memepouch.com/blog/feed.xml",
+    "stickerCheckerTool": "https://memepouch.com/tools/imessage-sticker-checker",
+    "privacy": "https://memepouch.com/privacy",
+    "support": "https://memepouch.com/support"
+  },
+  "comparisons": {
+    "hub": "https://memepouch.com/alternatives",
+    "imgplay": "https://memepouch.com/alternatives/imgplay",
+    "ezgif": "https://memepouch.com/alternatives/ezgif",
+    "topstickers": "https://memepouch.com/alternatives/topstickers",
+    "stickiesStore": "https://memepouch.com/alternatives/stickies-store",
+    "appleStickers": "https://memepouch.com/alternatives/apple-stickers",
+    "stickerLy": "https://memepouch.com/blog/sticker-ly-alternative-for-imessage",
+    "gifit": "https://memepouch.com/blog/gifit-alternative-iphone-imessage",
+    "giphy": "https://memepouch.com/blog/giphy-alternative-save-own-gifs-imessage"
+  },
+  "featuredGuides": {
+    "ipadStickerMaker": "https://memepouch.com/blog/best-imessage-sticker-maker-for-ipad",
+    "noWeeklySubscription": "https://memepouch.com/blog/best-iphone-sticker-app-no-weekly-subscription",
+    "compressGifUnder10mb": "https://memepouch.com/blog/compress-gif-for-imessage-under-10mb-iphone",
+    "snapchatToImessage": "https://memepouch.com/blog/save-snapchat-stickers-and-gifs-to-imessage",
+    "telegramToImessage": "https://memepouch.com/blog/save-telegram-stickers-to-imessage-iphone",
+    "gifsStopMoving": "https://memepouch.com/blog/why-imessage-gifs-stop-moving-send-as-still-image",
+    "offlineAiSearch": "https://memepouch.com/blog/search-imessage-stickers-and-gifs-offline"
+  },
+  "localizedGuides": {
+    "es": "https://memepouch.com/blog/es/save-tiktok-gifs-to-imessage",
+    "pt-BR": "https://memepouch.com/blog/pt-BR/save-tiktok-gifs-to-imessage",
+    "ja": "https://memepouch.com/blog/ja/save-tiktok-gifs-to-imessage",
+    "ko": "https://memepouch.com/blog/ko/save-tiktok-gifs-to-imessage",
+    "zh-Hans": "https://memepouch.com/blog/zh/save-tiktok-gifs-to-imessage",
+    "zh-Hant": "https://memepouch.com/blog/zh-Hant/save-tiktok-gifs-to-imessage"
+  }
+}

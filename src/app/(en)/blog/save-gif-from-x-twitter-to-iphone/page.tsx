@@ -118,20 +118,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
-      />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="Save a GIF from X on iPhone"
         currentHref="/blog/save-gif-from-x-twitter-to-iphone"
       />
@@ -158,27 +145,27 @@ export default function ArticlePage() {
           <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-3">
             X converts every GIF into a looping MP4 video and has no native &quot;Save
             GIF&quot; button on iPhone. Instead of pasting links into ad-filled downloader sites or
-            tagging public reply bots, use <strong>MemePouch</strong> (a video-to-GIF converter and
+            tagging public reply bots, use <strong>MemePouch</strong>{" "}(a video-to-GIF converter and
             private iMessage meme vault for iPhone):
           </p>
           <ul className="space-y-2 text-sm sm:text-base text-slate-800 mb-5 list-disc pl-5">
             <li>
-              <strong>Animated X GIF → iMessage &amp; Camera Roll:</strong> Screen-record the GIF on
+              <strong>Animated X GIF → iMessage &amp; Camera Roll:</strong>{" "}Screen-record the GIF on
               X → crop edges in Photos (optional) → <strong>Share → MemePouch</strong> → trim with{" "}
-              <strong>Smart Loop</strong> (up to 50 fps, &lt;10 MB, no watermark). Send straight from
-              your iMessage drawer, or long-press → <strong>Save to Photos</strong> to export a real
-              looping <code className="text-xs bg-blue-100 px-1 py-0.5 rounded">.gif</code> to Camera
+              <strong>Smart Loop</strong>{" "}(up to 50 fps, &lt;10 MB, no watermark). Send straight from
+              your iMessage drawer, or long-press → <strong>Save to Photos</strong>{" "}to export a real
+              looping <code className="text-xs bg-blue-100 px-1 py-0.5 rounded">.gif</code>{" "}to Camera
               Roll.
             </li>
             <li>
-              <strong>Static X reply meme → iMessage (10s):</strong> Screenshot → tap preview → crop
+              <strong>Static X reply meme → iMessage (10s):</strong>{" "}Screenshot → tap preview → crop
               → <strong>Share → MemePouch</strong> → Delete Screenshot. Keeps the full caption and
               never clutters Photos.
             </li>
           </ul>
           <p className="text-sm text-slate-700 font-semibold mb-5 leading-relaxed">
-            <strong>Verdict:</strong> Because X serves GIFs as MP4 streams with no native export,
-            screen-recording into <strong>MemePouch</strong> works on public posts, replies, DMs,
+            <strong>Verdict:</strong>{" "}Because X serves GIFs as MP4 streams with no native export,
+            screen-recording into <strong>MemePouch</strong>{" "}works on public posts, replies, DMs,
             and locked accounts alike — turning any X GIF into a real 50 fps looping GIF ready in
             iMessage, Camera Roll, and WhatsApp.
           </p>
@@ -254,16 +241,16 @@ export default function ArticlePage() {
           3. Share straight into MemePouch &amp; let Smart Loop align the seam
         </h3>
         <p className="text-slate-700 leading-relaxed mb-6">
-          Tap <strong>Share → MemePouch</strong> right from Photos — MemePouch hands the video
+          Tap <strong>Share → MemePouch</strong>{" "}right from Photos — MemePouch hands the video
           straight into its trim editor (native HEVC reading, no slow transcoding wait). Drag the
           Start and End handles around one loop (up to 10 seconds; most X reaction GIFs sit at{" "}
-          <strong>1.5–4 seconds</strong>). Keep <strong>Smart Loop</strong> turned on so MemePouch
+          <strong>1.5–4 seconds</strong>). Keep <strong>Smart Loop</strong>{" "}turned on so MemePouch
           runs 64-bit perceptual dHash matching to snap to the smoothest seam automatically (falling
           back to Boomerang if the clip doesn&apos;t cycle), then tap{" "}
           <strong>Create GIF Sticker</strong>.
         </p>
         <p className="text-slate-700 leading-relaxed mb-6">
-          MemePouch encodes up to <strong>50 fps / 600 px</strong> through a 7-step size cascade so
+          MemePouch encodes up to <strong>50 fps / 600 px</strong>{" "}through a 7-step size cascade so
           the file always stays crisp under iMessage&apos;s 10 MB attachment ceiling — with zero
           watermarks and zero server uploads.
         </p>
@@ -287,11 +274,11 @@ export default function ArticlePage() {
           <li>
             <strong>Save to iPhone Camera Roll:</strong> Long-press the GIF inside MemePouch and tap{" "}
             <strong>Save to Photos</strong> to write an actual animated{" "}
-            <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.gif</code> file into your
+            <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.gif</code>{" "}file into your
             Camera Roll.
           </li>
           <li>
-            <strong>Use in WhatsApp too:</strong> Export 3–30 static or animated stickers from the
+            <strong>Use in WhatsApp too:</strong>{" "}Export 3–30 static or animated stickers from the
             same vault to WhatsApp for free (
             <Link
               href="/blog/make-whatsapp-stickers-iphone"
@@ -346,18 +333,18 @@ export default function ArticlePage() {
         </div>
         <ul className="text-slate-700 leading-relaxed mb-8 list-disc pl-6 space-y-3">
           <li>
-            <strong>1. Pasting links into X GIF downloader websites:</strong> Every time you
+            <strong>1. Pasting links into X GIF downloader websites:</strong>{" "}Every time you
             spot a funny reaction, you have to copy the URL, leave X, dodge full-screen ads in
             Safari, and still end up with an MP4 file in Downloads that won&apos;t loop inside your
             iMessage sticker keyboard.
           </li>
           <li>
-            <strong>2. Tagging @downloader bots in replies:</strong> Replying to a thread with a
+            <strong>2. Tagging @downloader bots in replies:</strong>{" "}Replying to a thread with a
             download bot notifies everyone that you&apos;re saving the meme, breaks whenever X
             throttles bot APIs, and still gives you a link to an MP4.
           </li>
           <li>
-            <strong>3. Sending a raw screen recording directly in Messages:</strong> Raw videos
+            <strong>3. Sending a raw screen recording directly in Messages:</strong>{" "}Raw videos
             send as regular video attachments with play controls and scrub bars instead of seamless
             looping GIFs, and they stay buried in your photo library instead of living in a
             searchable meme drawer.
@@ -433,6 +420,19 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/save-gif-from-x-twitter-to-iphone" />
       </article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+      />
+
     </div>
   );
 }

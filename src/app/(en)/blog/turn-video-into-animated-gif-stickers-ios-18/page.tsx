@@ -109,20 +109,7 @@ export default function VideoToGifStickerPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
-      />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="Video to Animated GIF Stickers"
         currentHref="/blog/turn-video-into-animated-gif-stickers-ios-18"
       />
@@ -150,7 +137,7 @@ export default function VideoToGifStickerPage() {
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
           iOS 18 and iOS 26 still lack
-          <strong> native support for standard video files and screen recordings</strong> in the Messages sticker drawer.
+          <strong> native support for standard video files and screen recordings</strong>{" "}in the Messages sticker drawer.
           If you have a 3-second screen recording of a gaming fail, an Instagram reel, or a
           TikTok meme in your camera roll, long-pressing it does nothing. Apple only supports
           Live Photos.
@@ -171,19 +158,19 @@ export default function VideoToGifStickerPage() {
         </p>
         <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
           <li>
-            <strong>Format lock-in:</strong> Apple&apos;s native &quot;Create Sticker&quot; pipeline
+            <strong>Format lock-in:</strong>{" "}Apple&apos;s native &quot;Create Sticker&quot; pipeline
             only parses metadata from <code>PHAssetPlaybackStyleLivePhoto</code>. Standard MP4 or MOV
             files are ignored entirely.
           </li>
           <li>
-            <strong>The 500KB MSSticker ceiling:</strong> Apple&apos;s native bubble sticker format
+            <strong>The 500KB MSSticker ceiling:</strong>{" "}Apple&apos;s native bubble sticker format
             (<code>MSSticker</code>) enforces a hard 500KB cap. If an animated GIF exceeds 500KB,
             the system throws an initialization error and refuses to send it, or strips subsequent frames
             and renders only a static picture.
           </li>
         </ul>
         <p className="text-slate-700 leading-relaxed mb-6">
-          MemePouch solves this by transmitting animations through a dedicated <strong>10MB attachment route</strong> (<code>conversation.insertAttachment</code>).
+          MemePouch solves this by transmitting animations through a dedicated <strong>10MB attachment route</strong>{" "}(<code>conversation.insertAttachment</code>).
           This bypasses the fragile 500KB MSSticker barrier, unlocking high-framerate playback up to 50fps with uncompressed retina resolution.
         </p>
 
@@ -287,6 +274,19 @@ export default function VideoToGifStickerPage() {
 
         <RelatedGuides href="/blog/turn-video-into-animated-gif-stickers-ios-18" />
       </article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+      />
+
     </div>
   );
 }

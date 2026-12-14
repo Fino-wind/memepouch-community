@@ -116,11 +116,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24 prose prose-slate prose-lg">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="Live Photo to GIF Sticker"
         currentHref="/blog/live-photo-to-gif-sticker"
       />
@@ -234,19 +230,19 @@ export default function ArticlePage() {
       </p>
       <ul className="list-disc pl-6 space-y-2 text-slate-700 leading-relaxed">
         <li>
-          <strong>Forced subject cutout.</strong> Apple&apos;s Live Stickers run the same
+          <strong>Forced subject cutout.</strong>{" "}Apple&apos;s Live Stickers run the same
           on-device foreground-subject detection model that Photos uses for &quot;lift subject.&quot;
           The background is removed and only the foreground is kept as the sticker. For a meme
           Live Photo where the background or surrounding context is the joke, that destroys
           the punchline. MemePouch keeps the whole frame.
         </li>
         <li>
-          <strong>System-compressed for in-line use.</strong> Apple hasn&apos;t published the
+          <strong>System-compressed for in-line use.</strong>{" "}Apple hasn&apos;t published the
           system Live Sticker size cap, but the result is visibly compressed for sending in
           line. MemePouch&apos;s 10 MB attachment route preserves much higher fidelity.
         </li>
         <li>
-          <strong>Native sticker drawer attach vs attachment send.</strong> Apple&apos;s Live
+          <strong>Native sticker drawer attach vs attachment send.</strong>{" "}Apple&apos;s Live
           Stickers can peel onto message bubbles like a regular MSSticker. MemePouch&apos;s
           GIF stickers send as their own bubble (attachment route) because the 500 KB MSSticker
           cap can&apos;t hold a sharp 2-second motion video. Trade-offs of the architecture,
@@ -283,6 +279,10 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/live-photo-to-gif-sticker" />
       </article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+
     </div>
   );
 }

@@ -141,11 +141,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24" lang="zh-Hans">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
-
-      <article>
+<article>
         <BlogBreadcrumbs
           current="不自动去背的 iMessage 贴纸"
           currentHref="/blog/zh/imessage-stickers-without-auto-cutout"
@@ -234,7 +230,7 @@ export default function ArticlePage() {
             被 Vision 简化成它认为最显眼的那一块形状。
           </li>
           <li>
-            <strong>双人迷因坏掉。</strong>
+            <strong>双人迷因坏掉。</strong>{" "}
             Drake 迷因、Distracted Boyfriend、Expanding Brain——
             Vision 只会挑一个主体，另一个就被遮掉，但笑点创建在「两个都在画面里」。
           </li>
@@ -263,7 +259,7 @@ export default function ArticlePage() {
         </h2>
         <p className="text-slate-700 leading-relaxed mb-4">
           贴纸包 App 是以 iMessage 扩充功能的形式出货的，会在 iMessage 抽屉里注册自己的网格。
-          它们用公开的 <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code> API，
+          它们用公开的 <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code>{" "}API，
           这个 API 接受一个原始的图档，把它注册成贴纸。
           没有 Vision 调用、没有主体侦测、没有自动裁切。你放什么进去，朋友就看到什么。
         </p>
@@ -474,6 +470,10 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/zh/imessage-stickers-without-auto-cutout" />
       </article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+
     </div>
   );
 }

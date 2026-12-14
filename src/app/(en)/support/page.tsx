@@ -71,25 +71,25 @@ export default function Support() {
             <div className="pouch-card p-8">
               <h3 className="font-bold text-slate-900 mb-3 text-lg">How do I make a GIF from a video?</h3>
               <p className="text-slate-600 leading-relaxed">
-                Tap <strong>Turn a video into a GIF</strong> and select a video or Live Photo. You will see a timeline editor where you can trim the clip to your favorite moment (up to 10 seconds). MemePouch encodes a smooth looping GIF (up to 50 fps, under 10 MB, no watermark) — on iOS 18+ it sends via full-FPS native animated stickers and automatically falls back to the 10 MB attachment track whenever needed.
+                Tap <strong>Turn a video into a GIF</strong>{" "}and select a video or Live Photo. You will see a timeline editor where you can trim the clip to your favorite moment (up to 10 seconds). MemePouch encodes a smooth looping GIF (up to 50 fps, under 10 MB, no watermark) — on iOS 18+ it sends via full-FPS native animated stickers and automatically falls back to the 10 MB attachment track whenever needed.
               </p>
             </div>
             <div className="pouch-card p-8">
               <h3 className="font-bold text-slate-900 mb-3 text-lg">What does Auto-Delete do?</h3>
               <p className="text-slate-600 leading-relaxed">
-                When enabled in Settings, importing images through the <strong>Import from Photos</strong> picker asks iOS to move those originals into your Photos app&apos;s Recently Deleted folder (iOS always asks you to confirm, and you get 30 days to restore them). It&apos;s a simple way to keep your camera roll clean from random memes.
+                When enabled in Settings, importing images through the <strong>Import from Photos</strong>{" "}picker asks iOS to move those originals into your Photos app&apos;s Recently Deleted folder (iOS always asks you to confirm, and you get 30 days to restore them). It&apos;s a simple way to keep your camera roll clean from random memes.
               </p>
             </div>
             <div className="pouch-card p-8">
               <h3 className="font-bold text-slate-900 mb-3 text-lg">How do I search 100+ stickers or add custom tags?</h3>
               <p className="text-slate-600 leading-relaxed">
-                Tap the search bar at the top of the app or inside the iMessage drawer and describe any mood, scene, or text inside a meme in your own words — works offline for both static memes and animated GIFs. Long-press any sticker (or select a batch) to add custom tags, and tap the <strong>AI Index</strong> pill in your library or Settings → <strong>Smart Search</strong> to inspect searchable coverage.
+                Tap the search bar at the top of the app or inside the iMessage drawer and describe any mood, scene, or text inside a meme in your own words — works offline for both static memes and animated GIFs. Long-press any sticker (or select a batch) to add custom tags, and tap the <strong>AI Index</strong>{" "}pill in your library or Settings → <strong>Smart Search</strong>{" "}to inspect searchable coverage.
               </p>
             </div>
             <div className="pouch-card p-8">
               <h3 className="font-bold text-slate-900 mb-3 text-lg">How do I access stickers in iMessage?</h3>
               <p className="text-slate-600 leading-relaxed">
-                Open a conversation in the Messages app on iPhone or iPad. Tap the <strong>+</strong> button next to the message field (or the App Store icon on iOS 16), then select <strong>MemePouch</strong>. All your imported stickers and GIFs will be waiting for you.
+                Open a conversation in the Messages app on iPhone or iPad. Tap the <strong>+</strong>{" "}button next to the message field (or the App Store icon on iOS 16), then select <strong>MemePouch</strong>. All your imported stickers and GIFs will be waiting for you.
               </p>
             </div>
           </div>

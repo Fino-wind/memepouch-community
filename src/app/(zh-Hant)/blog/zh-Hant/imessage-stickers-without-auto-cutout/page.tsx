@@ -141,11 +141,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24" lang="zh-Hant">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
-
-      <article>
+<article>
         <BlogBreadcrumbs
           current="不自動去背的 iMessage 貼圖"
           currentHref="/blog/zh-Hant/imessage-stickers-without-auto-cutout"
@@ -234,7 +230,7 @@ export default function ArticlePage() {
             被 Vision 簡化成它認為最顯眼的那一塊形狀。
           </li>
           <li>
-            <strong>雙人迷因壞掉。</strong>
+            <strong>雙人迷因壞掉。</strong>{" "}
             Drake 迷因、Distracted Boyfriend、Expanding Brain——
             Vision 只會挑一個主體，另一個就被遮掉，但笑點建立在「兩個都在畫面裡」。
           </li>
@@ -263,7 +259,7 @@ export default function ArticlePage() {
         </h2>
         <p className="text-slate-700 leading-relaxed mb-4">
           貼圖包 App 是以 iMessage 擴充功能的形式出貨的，會在 iMessage 抽屜裡註冊自己的網格。
-          它們用公開的 <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code> API，
+          它們用公開的 <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code>{" "}API，
           這個 API 接受一個原始的圖檔，把它註冊成貼圖。
           沒有 Vision 呼叫、沒有主體偵測、沒有自動裁切。你放什麼進去，朋友就看到什麼。
         </p>
@@ -474,6 +470,10 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/zh-Hant/imessage-stickers-without-auto-cutout" />
       </article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+
     </div>
   );
 }

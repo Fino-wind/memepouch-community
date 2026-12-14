@@ -118,20 +118,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
-      />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="Save Instagram Stickers & GIFs"
         currentHref="/blog/save-stickers-and-gifs-from-instagram-to-imessage"
       />
@@ -158,18 +145,18 @@ export default function ArticlePage() {
           <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-3">
             Instagram locks comment stickers and DM GIFs inside its own app — there is no native
             export to iPhone Photos or iMessage. The fastest way to pull them into your personal
-            collection is with <strong>MemePouch</strong> (a private iMessage sticker vault and
+            collection is with <strong>MemePouch</strong>{" "}(a private iMessage sticker vault and
             video-to-GIF converter for iPhone):
           </p>
           <ul className="space-y-2 text-sm sm:text-base text-slate-800 mb-5 list-disc pl-5">
             <li>
-              <strong>Static Instagram comment sticker (10s):</strong> Screenshot → tap floating
+              <strong>Static Instagram comment sticker (10s):</strong>{" "}Screenshot → tap floating
               thumbnail → crop → <strong>Share → MemePouch</strong> → Done → Delete Screenshot.
               Keeps every caption and border (no Apple auto-cutout) and never pollutes your Camera
               Roll.
             </li>
             <li>
-              <strong>Moving Instagram GIF / Reels reaction:</strong> Screen-record → crop in Photos
+              <strong>Moving Instagram GIF / Reels reaction:</strong>{" "}Screen-record → crop in Photos
               → <strong>Share → MemePouch</strong> → trim up to 10s with <strong>Smart Loop</strong>{" "}
               (up to 50 fps, no watermark) → send from your iMessage keyboard drawer or long-press →{" "}
               <strong>Save to Photos</strong> for a real Camera Roll GIF.
@@ -195,15 +182,15 @@ export default function ArticlePage() {
         </h2>
         <ol className="text-slate-700 leading-relaxed mb-6 list-decimal pl-6 space-y-3">
           <li>
-            <strong>Take a screenshot</strong> of the Instagram comment or DM meme (Side button +
+            <strong>Take a screenshot</strong>{" "}of the Instagram comment or DM meme (Side button +
             Volume Up), then immediately tap the thumbnail in the bottom-left corner.
           </li>
           <li>
-            <strong>Crop tightly</strong> around the sticker right inside the iOS screenshot
+            <strong>Crop tightly</strong>{" "}around the sticker right inside the iOS screenshot
             preview.
           </li>
           <li>
-            Tap <strong>Share</strong> (top-right) and pick <strong>MemePouch</strong>. It saves the
+            Tap <strong>Share</strong>{" "}(top-right) and pick <strong>MemePouch</strong>. It saves the
             complete rectangular image — text captions, borders, and reaction framing untouched.
           </li>
           <li>
@@ -288,23 +275,23 @@ export default function ArticlePage() {
         <ol className="text-slate-700 leading-relaxed mb-6 list-decimal pl-6 space-y-3">
           <li>
             <strong>Screen-record the GIF:</strong> Open Control Center →{" "}
-            <strong>Screen Recording</strong> while the Instagram comment GIF or DM animation plays
+            <strong>Screen Recording</strong>{" "}while the Instagram comment GIF or DM animation plays
             for 2–4 seconds, then stop.
           </li>
           <li>
-            <strong>Crop out the Instagram UI in Photos:</strong> Open the recording in Apple
+            <strong>Crop out the Instagram UI in Photos:</strong>{" "}Open the recording in Apple
             Photos, tap <strong>Edit → Crop</strong> to frame only the GIF, and save.
           </li>
           <li>
             <strong>Share into MemePouch &amp; trim:</strong> Tap <strong>Share → MemePouch</strong>
             . Drag the Start and End handles to select one clean cycle (up to 10 seconds), leave{" "}
-            <strong>Smart Loop</strong> on for automatic dHash seam matching (with Boomerang
+            <strong>Smart Loop</strong>{" "}on for automatic dHash seam matching (with Boomerang
             fallback), and tap <strong>Create GIF Sticker</strong>.
           </li>
           <li>
-            <strong>Send in iMessage (or save to Photos / WhatsApp):</strong> Tap your new GIF in
+            <strong>Send in iMessage (or save to Photos / WhatsApp):</strong>{" "}Tap your new GIF in
             the MemePouch iMessage drawer and the keyboard auto-collapses straight back to your
-            chat. Need the <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.gif</code> in
+            chat. Need the <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.gif</code>{" "}in
             Camera Roll too? Long-press it in MemePouch → <strong>Save to Photos</strong>.
           </li>
         </ol>
@@ -314,17 +301,17 @@ export default function ArticlePage() {
         </h2>
         <ul className="text-slate-700 leading-relaxed mb-8 list-disc pl-6 space-y-3">
           <li>
-            <strong>Instagram link downloader sites:</strong> They only accept public post/Reel
+            <strong>Instagram link downloader sites:</strong>{" "}They only accept public post/Reel
             URLs — they have no way to extract a sticker inside a comment thread or a GIF in a
             private DM.
           </li>
           <li>
-            <strong>Saving to Camera Roll + Apple &quot;Add Sticker&quot;:</strong> Apple&apos;s
+            <strong>Saving to Camera Roll + Apple &quot;Add Sticker&quot;:</strong>{" "}Apple&apos;s
             built-in tool forces foreground cutout on every photo (eating meme captions) and refuses
             standard screen-recorded videos.
           </li>
           <li>
-            <strong>Trying to hunt down the GIF again on GIPHY:</strong> Custom Instagram user
+            <strong>Trying to hunt down the GIF again on GIPHY:</strong>{" "}Custom Instagram user
             stickers and niche reaction clips often aren&apos;t indexed on GIPHY at all, and
             re-searching every time you want to reply breaks chat momentum. With MemePouch v2.22,
             your entire saved library is searchable{" "}
@@ -368,7 +355,7 @@ export default function ArticlePage() {
             </h3>
             <p className="text-slate-700 leading-relaxed">
               Static stickers imported into MemePouch use Apple&apos;s native{" "}
-              <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code> route, so
+              <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code>{" "}route, so
               you can drag and stick them directly onto any iMessage bubble. Animated GIFs send as
               high-quality looping attachments up to 10 MB.
             </p>
@@ -404,6 +391,19 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/save-stickers-and-gifs-from-instagram-to-imessage" />
       </article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+      />
+
     </div>
   );
 }

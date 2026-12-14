@@ -118,20 +118,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
-      />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="Save GIFs from YouTube Comments"
         currentHref="/blog/save-gifs-from-youtube-comments-to-imessage"
       />
@@ -159,7 +146,7 @@ export default function ArticlePage() {
             YouTube gives you no button to download comment GIFs on iPhone, and even YouTube
             Premium keeps offline videos locked inside YouTube&apos;s app. The fastest way to turn a
             YouTube comment GIF or Shorts reaction into a looping iMessage GIF is with{" "}
-            <strong>MemePouch</strong> (a video-to-GIF converter and private meme vault for iPhone):
+            <strong>MemePouch</strong>{" "}(a video-to-GIF converter and private meme vault for iPhone):
           </p>
           <ol className="space-y-2 text-sm sm:text-base text-slate-800 mb-5 list-decimal pl-5">
             <li>
@@ -170,7 +157,7 @@ export default function ArticlePage() {
               <strong>Share → MemePouch</strong>.
             </li>
             <li>
-              Trim up to 10 seconds with <strong>Smart Loop</strong> on (up to 50 fps, &lt;10 MB, no
+              Trim up to 10 seconds with <strong>Smart Loop</strong>{" "}on (up to 50 fps, &lt;10 MB, no
               watermark) → send in one tap from your <strong>iMessage drawer</strong>, or long-press
               → <strong>Save to Photos</strong> to export a real{" "}
               <code className="text-xs bg-blue-100 px-1 py-0.5 rounded">.gif</code> to Camera Roll.
@@ -186,7 +173,7 @@ export default function ArticlePage() {
         </p>
         <p className="text-lg text-slate-700 mb-8 leading-relaxed">
           Capturing on-device with screen recording and handing off straight into{" "}
-          <strong>MemePouch</strong> skips URL scrapers completely, works on both YouTube comment
+          <strong>MemePouch</strong>{" "}skips URL scrapers completely, works on both YouTube comment
           GIFs and any 2–10 second moment inside a Short or regular video, and puts the finished
           loop one tap away in iMessage.
         </p>
@@ -250,10 +237,10 @@ export default function ArticlePage() {
           3. Share into MemePouch &amp; let Smart Loop find the cleanest seam
         </h3>
         <p className="text-slate-700 leading-relaxed mb-6">
-          Tap <strong>Share → MemePouch</strong> right from Photos. MemePouch reads native HEVC
+          Tap <strong>Share → MemePouch</strong>{" "}right from Photos. MemePouch reads native HEVC
           directly without waiting on slow H.264 re-encoding and drops you into the trim editor.
           Drag the Start and End handles to select up to 10 seconds (2–4 seconds feels snappiest),
-          leave <strong>Smart Loop</strong> on so 64-bit dHash seam matching eliminates the jump at
+          leave <strong>Smart Loop</strong>{" "}on so 64-bit dHash seam matching eliminates the jump at
           the end of the loop (with automatic Boomerang fallback), and tap{" "}
           <strong>Create GIF Sticker</strong>.
         </p>
@@ -263,18 +250,18 @@ export default function ArticlePage() {
         </h3>
         <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
           <li>
-            <strong>One-tap iMessage sending:</strong> Tap <strong>MemePouch</strong> in the
+            <strong>One-tap iMessage sending:</strong> Tap <strong>MemePouch</strong>{" "}in the
             iMessage app drawer and tap your GIF — the drawer collapses straight back to your chat
             so you just hit Send.
           </li>
           <li>
             <strong>Real Camera Roll GIF:</strong> Long-press any GIF in MemePouch →{" "}
             <strong>Save to Photos</strong> to save an actual looping{" "}
-            <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.gif</code> to your iPhone
+            <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.gif</code>{" "}to your iPhone
             Photos library.
           </li>
           <li>
-            <strong>Free WhatsApp export &amp; offline AI search:</strong> Export 3–30 static or
+            <strong>Free WhatsApp export &amp; offline AI search:</strong>{" "}Export 3–30 static or
             animated stickers to WhatsApp for free, and search 100+ saved memes and animated GIFs by
             mood or text 100% offline with{" "}
             <Link
@@ -292,7 +279,7 @@ export default function ArticlePage() {
         </h2>
         <ul className="text-slate-700 leading-relaxed mb-8 list-disc pl-6 space-y-3">
           <li>
-            <strong>Online YouTube-to-GIF websites:</strong> Completely blind to GIFs posted inside
+            <strong>Online YouTube-to-GIF websites:</strong>{" "}Completely blind to GIFs posted inside
             YouTube comments; for main videos they are cluttered with pop-ups, frequently stamp
             watermarks, can crash iPhone Safari on high-res clips due to WebAssembly memory ceilings
             (see{" "}
@@ -305,11 +292,11 @@ export default function ArticlePage() {
             ), and never put the GIF inside your iMessage keyboard.
           </li>
           <li>
-            <strong>Sending the raw screen recording in Messages:</strong> Sends as a heavy video
+            <strong>Sending the raw screen recording in Messages:</strong>{" "}Sends as a heavy video
             bubble with play controls rather than an auto-looping reaction GIF.
           </li>
           <li>
-            <strong>Apple Photos Live Stickers:</strong> Native iOS Live Stickers only accept Live
+            <strong>Apple Photos Live Stickers:</strong>{" "}Native iOS Live Stickers only accept Live
             Photos from your camera — not screen recordings or MP4 clips — and enforce subject
             auto-cutout that wipes out captions and background context.
           </li>
@@ -323,7 +310,7 @@ export default function ArticlePage() {
             </h3>
             <p className="text-slate-700 leading-relaxed">
               No. MemePouch encodes through a 7-step quality cascade starting at{" "}
-              <strong>50 fps / 600 px</strong> and picks the highest tier that fits cleanly under
+              <strong>50 fps / 600 px</strong>{" "}and picks the highest tier that fits cleanly under
               iMessage&apos;s 10 MB attachment limit — with zero watermarks.
             </p>
           </div>
@@ -367,6 +354,19 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/save-gifs-from-youtube-comments-to-imessage" />
       </article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+      />
+
     </div>
   );
 }

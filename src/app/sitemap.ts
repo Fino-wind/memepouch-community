@@ -33,6 +33,9 @@ function extraDeps(path: string): string[] {
       "src/app/blog/_components/LocalizedGuideView.tsx",
     ];
   }
+  if (path.startsWith("/alternatives/")) {
+    return ["src/app/(en)/alternatives/_components/AlternativePageLayout.tsx"];
+  }
   return ALSO_FROM[path] ?? [];
 }
 
@@ -61,8 +64,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/privacy", "yearly", 0.3),
     entry("/faq", "monthly", 0.8),
     entry("/compare", "monthly", 0.7),
+    entry("/press", "monthly", 0.7),
+    entry("/alternatives", "monthly", 0.8),
+    entry("/alternatives/imgplay", "monthly", 0.8),
+    entry("/alternatives/ezgif", "monthly", 0.8),
+    entry("/alternatives/topstickers", "monthly", 0.8),
+    entry("/alternatives/stickies-store", "monthly", 0.8),
+    entry("/alternatives/apple-stickers", "monthly", 0.8),
     entry("/tools/imessage-sticker-checker", "monthly", 0.8),
     entry("/blog", "weekly", 0.7),
+    entry("/blog/best-imessage-sticker-maker-for-ipad", "monthly", 0.9),
+    entry("/blog/best-iphone-sticker-app-no-weekly-subscription", "monthly", 0.9),
+    entry("/blog/compress-gif-for-imessage-under-10mb-iphone", "monthly", 0.9),
+    entry("/blog/save-snapchat-stickers-and-gifs-to-imessage", "monthly", 0.8),
+    entry("/blog/save-telegram-stickers-to-imessage-iphone", "monthly", 0.8),
     entry("/blog/why-imessage-gifs-stop-moving-send-as-still-image", "monthly", 0.9),
     entry("/blog/search-imessage-stickers-and-gifs-offline", "monthly", 0.9),
     entry("/blog/best-video-to-gif-apps-iphone-no-watermark", "monthly", 0.9),

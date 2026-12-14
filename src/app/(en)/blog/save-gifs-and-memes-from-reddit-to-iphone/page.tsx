@@ -118,20 +118,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
-      />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="Save Reddit GIFs & Memes on iPhone"
         currentHref="/blog/save-gifs-and-memes-from-reddit-to-iphone"
       />
@@ -158,19 +145,19 @@ export default function ArticlePage() {
             Reddit has no native &quot;Save GIF&quot; button for comment threads (long-pressing
             collapses the comment), stores post GIFs as <code className="text-xs bg-blue-100 px-1 py-0.5 rounded">v.redd.it</code>{" "}
             MP4 streams, and stamps attribution borders on saved images. To save any Reddit GIF or
-            meme cleanly on iPhone, use <strong>MemePouch</strong> (a video-to-GIF converter and
+            meme cleanly on iPhone, use <strong>MemePouch</strong>{" "}(a video-to-GIF converter and
             private iMessage meme vault):
           </p>
           <ul className="space-y-2 text-sm sm:text-base text-slate-800 mb-5 list-disc pl-5">
             <li>
-              <strong>Reddit post or comment GIF → iMessage &amp; Camera Roll:</strong> Screen-record
+              <strong>Reddit post or comment GIF → iMessage &amp; Camera Roll:</strong>{" "}Screen-record
               the loop → crop Reddit&apos;s UI in Photos → <strong>Share → MemePouch</strong> → trim
-              with <strong>Smart Loop</strong> (up to 50 fps, &lt;10 MB, no watermark). Send from
+              with <strong>Smart Loop</strong>{" "}(up to 50 fps, &lt;10 MB, no watermark). Send from
               your iMessage drawer or long-press → <strong>Save to Photos</strong> for a real{" "}
               <code className="text-xs bg-blue-100 px-1 py-0.5 rounded">.gif</code> file.
             </li>
             <li>
-              <strong>Static Reddit meme (no Reddit banner, no Apple cutout):</strong> Screenshot →
+              <strong>Static Reddit meme (no Reddit banner, no Apple cutout):</strong>{" "}Screenshot →
               crop in the preview → <strong>Share → MemePouch</strong> → Done → Delete Screenshot.
             </li>
           </ul>
@@ -225,7 +212,7 @@ export default function ArticlePage() {
         </h2>
         <ol className="text-slate-700 leading-relaxed mb-6 list-decimal pl-6 space-y-3">
           <li>
-            <strong>Screen-record the loop:</strong> Open the Reddit post or comment thread, pull
+            <strong>Screen-record the loop:</strong>{" "}Open the Reddit post or comment thread, pull
             down Control Center, tap <strong>Screen Recording</strong>, let the GIF play cleanly for
             2–5 seconds, and stop. (If the post already has Reddit&apos;s native Download video
             option, you can share that saved clip into MemePouch directly too.)
@@ -238,14 +225,14 @@ export default function ArticlePage() {
           <li>
             <strong>Share into MemePouch &amp; trim with Smart Loop:</strong> Tap{" "}
             <strong>Share → MemePouch</strong>. Drag Start and End handles around one cycle (up to
-            10 seconds), leave <strong>Smart Loop</strong> on for automatic 64-bit dHash seam
+            10 seconds), leave <strong>Smart Loop</strong>{" "}on for automatic 64-bit dHash seam
             alignment (with Boomerang fallback), and tap <strong>Create GIF Sticker</strong>.
           </li>
           <li>
-            <strong>Send in iMessage, save to Photos, or export to WhatsApp:</strong> Tap your GIF
+            <strong>Send in iMessage, save to Photos, or export to WhatsApp:</strong>{" "}Tap your GIF
             inside MemePouch&apos;s iMessage drawer for one-tap sending with auto-collapse,
             long-press → <strong>Save to Photos</strong> for a real{" "}
-            <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.gif</code> in Camera Roll,
+            <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.gif</code>{" "}in Camera Roll,
             or export 3–30 stickers to WhatsApp for free.
           </li>
         </ol>
@@ -362,6 +349,19 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/save-gifs-and-memes-from-reddit-to-iphone" />
       </article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+      />
+
     </div>
   );
 }

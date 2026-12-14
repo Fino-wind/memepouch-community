@@ -19,7 +19,7 @@ export const ZH_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
     imagePath: "/img/full-meme.webp",
     directAnswerBadge: "一句话答案 / 10 秒实操流",
     directAnswerLead:
-      "TikTok 不支持直接导出贴纸到 iMessage，而 iPhone 相册自带的「添加贴纸」会强制抠图切掉配文、且不支持普通视频。用 MemePouch（专为 iPhone 打造的 iMessage 贴纸与 GIF 私人百宝箱）最快 10 秒搞定：",
+      "TikTok 不支持直接导出贴纸到 iMessage，而 iPhone 相册自带的「添加贴纸」会强制抠图切掉配文、且不支持普通视频。用 MemePouch（专为 iPhone 与 iPad 打造的 iMessage 贴纸与 GIF 私人百宝箱）最快 10 秒搞定：",
     directAnswerBullets: [
       {
         label: "TikTok 评论区静态贴纸",

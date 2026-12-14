@@ -127,12 +127,7 @@ export default function SearchStickersOfflinePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA_GRAPH) }}
-      />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="Search Stickers & GIFs Offline"
         currentHref="/blog/search-imessage-stickers-and-gifs-offline"
       />
@@ -158,7 +153,7 @@ export default function SearchStickersOfflinePage() {
           </p>
           <p className="text-base sm:text-lg font-medium text-ink leading-snug mb-3">
             Once you save 100+ reaction memes and GIFs, scrolling through an iMessage tray kills the joke.{" "}
-            <strong>MemePouch</strong> (a private iMessage meme vault and video-to-GIF app for iPhone) lets you{" "}
+            <strong>MemePouch</strong>{" "}(a private iMessage meme vault and video-to-GIF app for iPhone) lets you{" "}
             <strong>search static memes, animated GIFs, and text inside images in your own natural words — 100% offline</strong>{" "}
             right inside the iMessage keyboard drawer, with automatic phrasing learning and custom batch tags.
           </p>
@@ -306,7 +301,7 @@ export default function SearchStickersOfflinePage() {
             </h3>
             <p className="text-ink-soft leading-relaxed">
               Want deterministic shortcuts? Long-press any sticker — or select a whole batch at
-              once — and tap <strong>Edit Tags</strong> to add or remove custom tags across one or
+              once — and tap <strong>Edit Tags</strong>{" "}to add or remove custom tags across one or
               dozens of stickers. When editing a single sticker, MemePouch also shows a preview of
               the image text and auto-tags already indexed so you know what is already searchable.
             </p>
@@ -323,7 +318,7 @@ export default function SearchStickersOfflinePage() {
           automatically collapses back to your chat so you can send without losing momentum.
         </p>
         <p className="text-ink-soft leading-relaxed mb-8">
-          Prefer to check which stickers are indexed? Tap the <strong>AI Index</strong> pill in the
+          Prefer to check which stickers are indexed? Tap the <strong>AI Index</strong>{" "}pill in the
           MemePouch library header (or visit <strong>Settings → Smart Search</strong>) to inspect
           searchable coverage, detected image text, and optional on-device Apple Intelligence tag
           enrichment on supported devices.
@@ -334,18 +329,18 @@ export default function SearchStickersOfflinePage() {
         </h2>
         <ul className="list-disc pl-6 space-y-3 mb-8 text-ink-soft leading-relaxed">
           <li>
-            <strong>One-time local warm-up:</strong> Because MemePouch runs AI models on your
+            <strong>One-time local warm-up:</strong>{" "}Because MemePouch runs AI models on your
             iPhone rather than a remote server, first-time library indexing takes roughly{" "}
-            <strong>10–20 seconds once</strong> with a live staged progress bar, and the first
-            search after opening the app or iMessage drawer takes <strong>~2–3 seconds</strong> to
+            <strong>10–20 seconds once</strong>{" "}with a live staged progress bar, and the first
+            search after opening the app or iMessage drawer takes <strong>~2–3 seconds</strong>{" "}to
             wake the model up. After that, searches run in milliseconds.
           </li>
           <li>
-            <strong>Works in Airplane Mode:</strong> Zero network connection required for searching,
+            <strong>Works in Airplane Mode:</strong>{" "}Zero network connection required for searching,
             tagging, or browsing your vault.
           </li>
           <li>
-            <strong>Strict local privacy:</strong> Stickers, extracted image text, custom tags,
+            <strong>Strict local privacy:</strong>{" "}Stickers, extracted image text, custom tags,
             search vectors, and search queries stay inside your iPhone&apos;s local container —
             never uploaded to our servers, never synced to CloudKit, and never recorded in usage
             analytics. See our{" "}
@@ -464,6 +459,11 @@ export default function SearchStickersOfflinePage() {
 
         <RelatedGuides href="/blog/search-imessage-stickers-and-gifs-offline" />
       </article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA_GRAPH) }}
+      />
+
     </div>
   );
 }

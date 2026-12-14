@@ -109,20 +109,7 @@ export default function TransparentStickersPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
-      />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="Transparent Stickers in iMessage"
         currentHref="/blog/how-to-save-transparent-stickers-in-imessage"
       />
@@ -163,17 +150,17 @@ export default function TransparentStickersPage() {
         </p>
         <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
           <li>
-            <strong>It assumes every photo is a portrait:</strong> It actively looks for dogs, cats,
+            <strong>It assumes every photo is a portrait:</strong>{" "}It actively looks for dogs, cats,
             or people. When given a transparent graphic or a meme with text, the model gets confused
             and crops out text captions because it doesn&apos;t recognize text as a &quot;subject&quot;.
           </li>
           <li>
-            <strong>Forced solid canvas fill:</strong> If an image already has an alpha channel (transparent
+            <strong>Forced solid canvas fill:</strong>{" "}If an image already has an alpha channel (transparent
             background), Apple&apos;s sticker compiler flattens it onto a 24-bit RGB canvas with an opaque
             white fill.
           </li>
           <li>
-            <strong>There is no disable switch:</strong> Apple provides no setting to say &quot;keep
+            <strong>There is no disable switch:</strong>{" "}Apple provides no setting to say &quot;keep
             this PNG exactly as it is&quot;.
           </li>
         </ul>
@@ -269,6 +256,19 @@ export default function TransparentStickersPage() {
 
         <RelatedGuides href="/blog/how-to-save-transparent-stickers-in-imessage" />
       </article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+      />
+
     </div>
   );
 }

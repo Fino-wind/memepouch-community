@@ -3,17 +3,17 @@ import { buildArticleMetadata } from "@/app/_lib/metadata";
 import Link from "next/link";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
 export const metadata: Metadata = buildArticleMetadata({
   path: "/blog/turn-screenshots-into-imessage-stickers",
-  title: "Turn Screenshots into iMessage Stickers (No Cutout)",
+  title: "Turn iPhone Screenshots into iMessage Stickers (2026)",
   description:
-    "Apple's Add Sticker clips meme captions and context. Turn any iPhone screenshot into a full-frame iMessage sticker — zero auto-cutout, no watermarks.",
+    "Turn any iPhone or iPad screenshot into an iMessage sticker in 10s from the preview thumbnail — crop, Share → MemePouch, delete screenshot. Zero clutter.",
   publishedTime: "2026-05-14",
-  modifiedTime: "2026-12-05",
+  modifiedTime: "2026-12-14",
 });
 
 export default function ArticlePage() {
@@ -21,12 +21,12 @@ export default function ArticlePage() {
     "@context": "https://schema.org",
     "@type": "Article",
     inLanguage: "en",
-    headline: "Turn screenshots into iMessage stickers without Apple's auto-cutout (2026)",
+    headline: "How to Turn iPhone Screenshots into iMessage Stickers in 10 Seconds (2026)",
     description:
-      "How to make whole-image iMessage stickers from screenshots when Apple's built-in long-press auto-cutout breaks your meme. Step-by-step guide with MemePouch.",
+      "Turn any iPhone or iPad screenshot (chat quotes, reaction panels, TikTok or Instagram comments) into a crisp iMessage sticker right from the floating screenshot preview with zero Camera Roll clutter.",
     datePublished: "2026-05-14",
-    dateModified: "2026-12-05",
-    author: { "@id": ORG_ID },
+    dateModified: "2026-12-14",
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/img/screenshot-crop-vault.webp"),
@@ -36,26 +36,29 @@ export default function ArticlePage() {
   const HOWTO_LD = {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: "Turn a screenshot into a whole-image iMessage sticker",
+    name: "Turn an iPhone screenshot into an iMessage sticker without cluttering Photos",
     description:
-      "Save a screenshot as an iMessage sticker without Apple's auto-cutout removing the background, text overlay, or surrounding context.",
+      "Crop a fresh screenshot in the floating iOS preview, tap Share → MemePouch, and tap Delete Screenshot so it lands straight in your iMessage drawer with zero Photos clutter.",
     totalTime: "PT15S",
-    tool: [{ "@type": "HowToTool", name: "iPhone running iOS 16 or later" }, { "@type": "HowToTool", name: "MemePouch (free to try)" }],
+    tool: [
+      { "@type": "HowToTool", name: "iPhone or iPad running iOS 16 / iPadOS 16 or later" },
+      { "@type": "HowToTool", name: "MemePouch (free to try)" },
+    ],
     step: [
       {
         "@type": "HowToStep",
-        name: "Take a screenshot and tap the preview",
-        text: "Take the screenshot you want as a sticker (Side + Volume Up) and tap the floating preview thumbnail in the bottom-left corner, then tighten the crop handles to keep the exact meme frame and text.",
+        name: "Take a screenshot and tap the floating thumbnail",
+        text: "Press Side + Volume Up and immediately tap the floating screenshot thumbnail in the bottom-left corner, then drag the crop corners tightly around your reaction meme or text quote.",
       },
       {
         "@type": "HowToStep",
-        name: "Share directly to MemePouch and delete the screenshot",
-        text: "Tap Share → MemePouch right from the screenshot preview, then tap Done → Delete Screenshot. The full-frame image lands straight in your MemePouch library with zero auto-cutout and never clutters Photos.",
+        name: "Tap Share → MemePouch, then Delete Screenshot",
+        text: "Tap the Share icon in the top-right corner of the screenshot editor, choose MemePouch, and tap Done → Delete Screenshot. Your sticker is saved cleanly with full text and borders intact and never clutters Photos.",
       },
       {
         "@type": "HowToStep",
-        name: "Send from iMessage",
-        text: "In any iMessage conversation, tap the MemePouch icon in the app drawer (next to the keyboard), tap your screenshot sticker, and send. Static screenshots can also be dragged onto a message bubble like Apple's system stickers.",
+        name: "Send or peel from the iMessage drawer",
+        text: "In any Messages chat, tap MemePouch in the app drawer, tap your screenshot sticker to send, or drag it onto a message bubble.",
       },
     ],
   };
@@ -66,50 +69,34 @@ export default function ArticlePage() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "Why can't I make stickers out of screenshots on iPhone?",
+        name: "Why can't I make stickers out of text or chat screenshots on iPhone?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "iOS only enables the built-in Add Sticker option when Apple's VisionKit detects a clear foreground subject (like a person, animal, or single object). Text screenshots, chat quotes, reaction panels, and cropped comment memes often fail subject detection altogether — so long-pressing does nothing or highlights the wrong sliver. Sharing the screenshot from the preview (or Photos) straight into MemePouch bypasses VisionKit completely and turns any screenshot into a full-frame iMessage sticker.",
+          text: "Apple's built-in Photos Add Sticker only activates when VisionKit detects a single isolated foreground object (a face or pet). Text screenshots, funny chat quotes, and comment memes often fail detection completely or get sliced in half. Cropping in the screenshot preview and tapping Share → MemePouch turns any screenshot into a crisp iMessage sticker in 10 seconds.",
         },
       },
       {
         "@type": "Question",
-        name: "Why does Apple's built-in sticker maker cut off parts of my screenshot?",
+        name: "Can I turn a screenshot into a sticker without saving it to my Camera Roll?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "iOS's long-press 'lift subject' feature uses on-device subject detection to extract what it thinks is the foreground object. On a clean photo of a person or pet it works well; on a meme screenshot with text overlays, multiple subjects, transparent UI chrome, or a busy background, the detection often clips the wrong region — cutting off a hand, the caption text, or the surrounding context that makes the joke land. There's no way to turn the cutout off — it's the only path the system exposes.",
+          text: "Yes. Tap the floating screenshot thumbnail before it saves to Photos, crop tightly, tap Share → MemePouch, and tap Done → Delete Screenshot. Your sticker goes straight into your iMessage drawer with zero Camera Roll clutter.",
         },
       },
       {
         "@type": "Question",
-        name: "Can I save a screenshot as an iMessage sticker without auto-cutout?",
+        name: "Will a screenshot sticker still peel onto iMessage bubbles?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes — by using an uncropped iMessage sticker app like MemePouch. Unlike Apple's built-in cutout tool, MemePouch imports raw full-frame screenshots without subject extraction, preserving all text, borders, and UI elements.",
+          text: "Yes — static screenshot stickers in MemePouch use Apple's MSSticker API (auto-compressed ≤500 KB), so you can peel and stick them onto any iMessage bubble.",
         },
       },
       {
         "@type": "Question",
-        name: "Will the sticker still attach to message bubbles like Apple's system stickers?",
+        name: "Does MemePouch require a subscription?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes for static screenshots (PNG/JPEG). Long-press, drag, and drop onto any iMessage bubble — same behavior as a system sticker. Animated GIF stickers send as high-quality attachments instead, because Apple caps system sticker files at 500 KB and a useful GIF needs more headroom.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does MemePouch need a subscription?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "No. It's free to try. A one-time unlock removes the limit forever, or you can subscribe. No ads either way.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does this work for screenshots of stickers other people sent me?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "It works, but there's a better way for that specific case. Instead of screenshotting and re-importing (which loses animation for GIF stickers), open MemePouch in the iMessage drawer below the chat, then long-press the sticker and drag it straight down onto the grid. MemePouch keeps it intact — animation included.",
+          text: "No — MemePouch is free to try on iPhone and iPad with zero ads. Unlock unlimited stickers with a $29.99 one-time Lifetime unlock or an optional monthly ($3.99/mo) or yearly ($11.99/yr) subscription.",
         },
       },
     ],
@@ -117,10 +104,6 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
-
       <BlogBreadcrumbs
         current="Screenshots to iMessage Stickers"
         currentHref="/blog/turn-screenshots-into-imessage-stickers"
@@ -128,104 +111,83 @@ export default function ArticlePage() {
 
       <article>
         <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900 leading-tight">
-          Turn Screenshots into iMessage Stickers Without Auto-Cutout
+          Turn iPhone Screenshots into iMessage Stickers in 10 Seconds
         </h1>
-        <p className="text-xs sm:text-sm text-ink-soft mb-4"><time dateTime="2026-12-05">Last updated 2026-12-05</time> · iOS 16 – iOS 26</p>
+        <p className="text-xs sm:text-sm text-ink-soft mb-4">
+          <time dateTime="2026-12-14">Last updated 2026-12-14</time> · By Fino-Wind · iPhone &amp; iPad (iOS 16 – iOS 26)
+        </p>
 
         <AboveFoldCta
           label="Download MemePouch Free"
-          meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+          meta="iPhone & iPad · iOS 16+ · Free to try · Buy once or subscribe"
           location="blog_above_fold"
         />
 
         <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-5 sm:p-7 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
-            Direct Answer / Keep the Whole Screenshot
+            Direct Answer / 10-Second Zero-Clutter Screenshot Flow
           </p>
           <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-3">
-            Apple&apos;s built-in <strong>Add Sticker</strong> forces subject cutout on every screenshot (there is no setting to turn it off). To turn a meme screenshot into an uncropped iMessage sticker with all text and background intact, crop from the preview and tap <strong>Share → MemePouch</strong>.
+            The fastest way to turn any iPhone or iPad screenshot (chat quotes, tweets, TikTok or
+            Instagram comments, movie frames) into a clean iMessage sticker without cluttering your
+            Photos library is <strong>MemePouch</strong>: take the screenshot, tap the floating
+            bottom-left thumbnail, crop tightly, tap <strong>Share → MemePouch</strong>, and tap{" "}
+            <strong>Done → Delete Screenshot</strong>. For a screenshot of a single isolated person
+            or pet where you want a transparent cutout, Apple&apos;s built-in Photos long-press{" "}
+            <strong>Add Sticker</strong> also works natively.
+          </p>
+          <p className="pt-3 border-t border-blue-100 text-xs sm:text-sm text-slate-600">
+            Looking specifically to stop Apple&apos;s forced auto-cutout on regular photos and
+            memes? Read our dedicated{" "}
+            <Link
+              href="/blog/imessage-stickers-without-auto-cutout"
+              className="font-semibold text-blue-700 hover:underline"
+            >
+              How to Make an iPhone Sticker Keep the Whole Picture Without Auto-Cutout →
+            </Link>
           </p>
         </aside>
 
-        <p className="text-lg text-slate-700 mb-6 leading-relaxed">
-          If you&apos;ve tried iOS&apos;s &quot;long-press to lift subject&quot; trick on a meme screenshot,
-          you already know the problem: Apple&apos;s sticker maker tries to be smart and cuts out
-          what <em>it</em> thinks is the subject. Half the time, the result is wrong — the punchline
-          text is gone, a hand is sliced off, the half of the panel that makes the joke land is
-          missing. There&apos;s no setting to turn the cutout off. It&apos;s the only path Apple gives you.
-        </p>
-        <p className="text-lg text-slate-700 mb-10 leading-relaxed">
-          <strong>MemePouch keeps the whole image.</strong> Import a screenshot, get a whole-image
-          iMessage sticker. No background removal, no unwanted cropping, no &quot;why is half my meme gone.&quot; The
-          app is free to try — a one-time unlock or subscription removes the cap.
-        </p>
-
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          Why Apple&apos;s long-press cutout breaks memes
+        <h2 className="text-2xl font-semibold mt-10 mb-4 text-slate-900">
+          Why screenshots break in Apple&apos;s default sticker picker
         </h2>
         <p className="text-slate-700 leading-relaxed mb-4">
-          iOS 16 added &quot;lift subject from background,&quot; and iOS 17 extended it into a Stickers
-          drawer. On the surface it&apos;s amazing — on-device ML, instant, no editing app required.
-          In practice, here&apos;s where it falls apart:
+          Screenshots rarely contain a single isolated portrait. They contain chat bubbles,
+          timestamps, reaction panels, captions, and UI context. When you long-press a screenshot in
+          Photos, Apple&apos;s VisionKit either refuses to trigger <strong>Add Sticker</strong>{" "}at
+          all or slices off the punchline text. Even worse, saving raw screenshots fills your Camera
+          Roll with clutter.
         </p>
-        <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
-          <li>
-            <strong>Text overlays.</strong> Subject detection often treats meme caption text as
-            &quot;not part of the subject&quot; and clips it out. The image is half the joke; the text is the
-            other half.
-          </li>
-          <li>
-            <strong>Multiple subjects.</strong> A reaction screenshot with two people, or a person
-            and a sign, picks one. The one Apple chooses is rarely the one you wanted.
-          </li>
-          <li>
-            <strong>UI chrome.</strong> A funny iMessage exchange screenshot includes bubbles,
-            timestamps, names — context that makes the screenshot funny. Apple sees it as
-            background and removes it.
-          </li>
-          <li>
-            <strong>Busy or low-contrast backgrounds.</strong> Detection edges go ragged. You get
-            jagged outlines that look like a poorly cut-out PNG from 2005.
-          </li>
-          <li>
-            <strong>No way to disable it.</strong> There is no toggle for &quot;just keep the whole
-            image, please.&quot; You either use the cutout or you don&apos;t make a sticker.
-          </li>
-        </ul>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          The MemePouch approach: full image, every time
+        <h2 className="text-2xl font-semibold mt-10 mb-4 text-slate-900">
+          Step-by-step: Screenshot → Crop → Share → Delete (zero Photos clutter)
         </h2>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          MemePouch was built around this specific frustration. Screenshots imported into MemePouch
-          stay whole — exactly the rectangle you screenshotted, with whatever text, UI, multiple
-          subjects, or backgrounds are in it. That&apos;s the entire promise. It&apos;s not a fancier
-          cutout. It&apos;s the opposite — <strong>no cutout</strong>.
-        </p>
-
-        <h3 className="text-xl font-semibold mt-8 mb-3 text-slate-900">Step-by-step</h3>
         <ol className="text-slate-700 leading-relaxed mb-6 list-decimal pl-6 space-y-3">
           <li>
-            Take the screenshot you want. Keep the whole frame — you don&apos;t need to crop down
-            to a floating subject, and you don&apos;t have to fight Apple&apos;s cutout tool.
+            <strong>Take the screenshot</strong>{" "}(Side + Volume Up) and tap the floating thumbnail
+            in the bottom-left corner before it disappears.
           </li>
           <li>
-            <strong>Fastest zero-clutter flow:</strong> Tap the floating screenshot thumbnail in the
-            bottom-left corner, tighten the crop corners if you want, tap{" "}
-            <strong>Share → MemePouch</strong>, then tap <strong>Done → Delete Screenshot</strong>.
-            The meme goes straight into your vault without cluttering Photos.
+            <strong>Crop tightly</strong> around the exact quote, reaction panel, or meme frame.
           </li>
           <li>
-            <strong>Already saved screenshots in Photos?</strong> Open <strong>MemePouch</strong>,
-            tap <em>Import from Photos</em>, and select up to 30 screenshots at once (with optional{" "}
-            <em>Auto-Delete Original</em> cleanup).
+            Tap <strong>Share → MemePouch</strong> in the top-right corner, then tap{" "}
+            <strong>Done → Delete Screenshot</strong>. The full cropped frame imports directly into
+            your vault — never touching your Camera Roll.
           </li>
           <li>
-            In any iMessage chat, tap the <strong>MemePouch icon in the app drawer</strong> next to
-            the keyboard. Your screenshot sticker is right there — tap to send, or{" "}
-            <strong>drag onto a message bubble</strong> like a system sticker.
+            Open any Messages chat, tap <strong>MemePouch</strong>{" "}in the iMessage drawer, and tap
+            to send (or peel and stick onto a message bubble).
           </li>
         </ol>
+        <p className="text-slate-700 leading-relaxed mb-6">
+          <strong>Already saved dozens of screenshots to Photos?</strong> Open MemePouch →{" "}
+          <em>Import from Photos</em>{" "}(up to 30 at once) with optional{" "}
+          <Link href="/blog/auto-delete-photos-after-sticker-import" className="text-pouch-deep underline">
+            Auto-Delete Original
+          </Link>{" "}
+          enabled (30-day Recently Deleted safety net).
+        </p>
 
         <figure className="not-prose my-10 rounded-3xl bg-ink p-6 sm:p-8 shadow-sm">
           <div className="mx-auto max-w-[236px] rounded-[2.1rem] bg-paper/15 p-[5px] shadow-[0_18px_48px_-14px_rgba(0,0,0,0.45)]">
@@ -237,143 +199,81 @@ export default function ArticlePage() {
             />
           </div>
           <figcaption className="mt-4 text-center text-xs text-paper/80">
-            Crop in the floating screenshot preview, share straight into MemePouch, and delete the screenshot before it clutters Photos.
+            Crop in the floating screenshot preview, share straight into MemePouch, and delete the
+            screenshot before it clutters Photos.
           </figcaption>
         </figure>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          Other things MemePouch covers
-        </h2>
-        <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
-          <li>
-            <strong>Live Photos and short videos → GIF stickers</strong>. Trim up to 10 seconds.
-            See the{" "}
-            <Link href="/blog/make-gif-stickers-for-imessage" className="text-pouch-deep underline">
-              GIF sticker guide
-            </Link>
-            .
-          </li>
-          <li>
-            <strong>Save stickers friends send you in iMessage</strong>. Open the drawer and drag
-            straight down — works for animated stickers and stickers stuck onto message bubbles too. See the{" "}
-            <Link href="/blog/save-sticker-someone-sent-imessage" className="text-pouch-deep underline">
-              save-sticker guide
-            </Link>
-            .
-          </li>
-          <li>
-            <strong>Filter by Images vs GIFs</strong>, long-press to drag and reorder, automatic
-            duplicate detection so the library stays clean.
-          </li>
-        </ul>
-
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          When you actually want Apple&apos;s cutout
-        </h2>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          To be fair: if you&apos;re making a sticker from a clean photo of one person or your pet
-          against a simple background, iOS&apos;s built-in cutout is fast and free. Use it. The point
-          of MemePouch isn&apos;t to replace that — it&apos;s to give you a path for the cases the
-          built-in tool can&apos;t handle: memes, screenshots, multi-subject reactions, anything with
-          text or UI in it, and animated content.
-        </p>
-
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">FAQ</h2>
+        <h2 className="text-2xl font-semibold mt-10 mb-4 text-slate-900">FAQ</h2>
         <div className="space-y-6">
           <div>
             <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              Why can&apos;t I make stickers out of screenshots on iPhone?
+              Why can&apos;t I make stickers out of text screenshots on iPhone?
             </h3>
             <p className="text-slate-700 leading-relaxed">
-              iOS only offers Apple&apos;s built-in <strong>Add Sticker</strong> action when VisionKit
-              detects a single clear foreground subject (a face, pet, or isolated object). Text
-              screenshots, chat quotes, TikTok comments, and reaction panels often fail subject
-              detection completely — so long-pressing does nothing at all. Crop in the screenshot
-              preview and tap <strong>Share → MemePouch</strong> to turn any screenshot into a
-              full-frame iMessage sticker without subject detection.
+              iOS only activates native <strong>Add Sticker</strong>{" "}when VisionKit detects a clear
+              foreground subject. Text screenshots and chat quotes often fail detection completely.
+              Sharing from the preview into MemePouch imports the exact cropped screenshot every
+              time.
             </p>
           </div>
           <div>
             <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              Why does Apple&apos;s built-in sticker maker cut off parts of my screenshot?
+              Will my screenshot sticker still stick onto message bubbles?
             </h3>
             <p className="text-slate-700 leading-relaxed">
-              iOS&apos;s subject-extraction model picks one foreground region. On a clean photo it
-              works; on a meme screenshot with text overlays, multiple subjects, transparent UI,
-              or a busy background, it clips the wrong region. There&apos;s no way to turn the cutout
-              off.
+              Yes — static screenshots are real{" "}
+              <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code>{" "}objects
+              you can peel and drop onto any iMessage bubble.
             </p>
           </div>
           <div>
             <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              Can I save a screenshot as an iMessage sticker without auto-cutout?
+              Should I screenshot a sticker a friend sent me in iMessage?
             </h3>
             <p className="text-slate-700 leading-relaxed">
-              Yes — using an uncropped iMessage sticker app like MemePouch, which imports the whole
-              image instead of running subject detection. Your screenshot lands directly in your
-              iMessage keyboard drawer without any cropped text or borders.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              Will the sticker still attach to message bubbles like Apple&apos;s system stickers?
-            </h3>
-            <p className="text-slate-700 leading-relaxed">
-              Yes for static screenshots — long-press and drag onto any iMessage bubble. GIF
-              stickers send as full-quality attachments instead (Apple caps system sticker files
-              at 500 KB; a useful GIF needs more).
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900 mb-2">Does MemePouch need a subscription?</h3>
-            <p className="text-slate-700 leading-relaxed">
-              No. Free to try. A one-time unlock removes the cap forever, or you can
-              subscribe monthly or yearly. No ads either way.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              Does this work for screenshots of stickers other people sent me?
-            </h3>
-            <p className="text-slate-700 leading-relaxed">
-              It works, but there&apos;s a better way for that specific case. Instead of
-              screenshotting (which loses animation), open MemePouch in the iMessage drawer
-              below the chat, then long-press the sticker and drag it straight down onto the grid. See the{" "}
-              <Link
-                href="/blog/save-sticker-someone-sent-imessage"
-                className="text-pouch-deep underline"
-              >
-                save-sticker guide
+              Skip screenshotting for friends&apos; stickers (especially animated ones) — open
+              MemePouch in the iMessage drawer and drag the sticker straight down instead:{" "}
+              <Link href="/blog/save-sticker-someone-sent-imessage" className="text-pouch-deep underline">
+                save a sticker someone sent you in iMessage
               </Link>
               .
             </p>
           </div>
         </div>
 
-        <p className="text-slate-700 leading-relaxed mb-6">
-          To learn more about the underlying VisionKit mechanism and how to prevent caption loss across all images, read our deep-dive on{" "}
-          <Link href="/blog/imessage-stickers-without-auto-cutout" className="text-pouch-deep underline font-medium">
-            how to fix sticker cutoff and stop Apple cutting off text
-          </Link>.
-        </p>
-
         <div className="my-12 p-6 bg-blue-50 border border-blue-200 rounded-2xl">
-          <h3 className="text-xl font-semibold text-slate-900 mb-2">Ready to keep the whole meme?</h3>
+          <h3 className="text-xl font-semibold text-slate-900 mb-2">
+            Turn your next screenshot into a sticker in 10 seconds
+          </h3>
           <p className="text-slate-700 mb-4">
-            Download MemePouch on the App Store. Free to try — a one-time unlock gets
-            unlimited stickers.
+            Free to try on iPhone &amp; iPad — zero ads, zero Camera Roll clutter. One-time Lifetime
+            unlock ($29.99) or monthly/yearly subscription.
           </p>
           <a
             href={APP_STORE_URL}
             data-track-location="blog_bottom_cta"
             className="inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-800 transition"
           >
-            Get MemePouch →
+            Get MemePouch Free →
           </a>
         </div>
 
         <RelatedGuides href="/blog/turn-screenshots-into-imessage-stickers" />
       </article>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(HOWTO_LD) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }}
+      />
     </div>
   );
 }

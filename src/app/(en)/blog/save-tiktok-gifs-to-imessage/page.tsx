@@ -4,7 +4,7 @@ import { cashCowLanguages } from "@/app/blog/_lib/i18n/hreflang";
 import Link from "next/link";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
@@ -12,9 +12,9 @@ export const metadata: Metadata = buildArticleMetadata({
   path: "/blog/save-tiktok-gifs-to-imessage",
   title: "How to Save TikTok Stickers & GIFs to iMessage (2026)",
   description:
-    "Save any TikTok comment sticker, GIF, or clip to iMessage in 10 seconds: screenshot or screen-record watermark-free, share to MemePouch, trim up to 50 fps.",
+    "Save any TikTok comment sticker or animated GIF to iMessage on iPhone & iPad in 10s: zero watermark, full frame (no cutout), up to 50 fps Smart Loop.",
   publishedTime: "2026-07-09",
-  modifiedTime: "2026-12-03",
+  modifiedTime: "2026-12-14",
   languages: cashCowLanguages("save-tiktok-gifs-to-imessage"),
 });
 
@@ -23,12 +23,12 @@ export default function ArticlePage() {
     "@context": "https://schema.org",
     "@type": "Article",
     inLanguage: "en",
-    headline: "How to Get & Save TikTok Stickers and GIFs on iMessage (2026)",
+    headline: "How to Save TikTok Stickers and GIFs to iMessage (2026)",
     description:
-      "Turn TikTok comment stickers, GIFs, and short video clips into reusable iMessage stickers with MemePouch — watermark-free, full frame, up to 50 fps.",
+      "Turn TikTok comment stickers, GIFs, and short video clips into reusable iMessage stickers on iPhone and iPad with MemePouch — watermark-free, full frame, up to 50 fps.",
     datePublished: "2026-07-09",
-    dateModified: "2026-12-03",
-    author: { "@id": ORG_ID },
+    dateModified: "2026-12-14",
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/img/full-meme.webp"),
@@ -38,12 +38,12 @@ export default function ArticlePage() {
   const HOWTO_LD = {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: "Get and save a TikTok sticker or GIF into iMessage on iPhone",
+    name: "Save a TikTok sticker or animated GIF into iMessage on iPhone and iPad",
     description:
-      "Screenshot a TikTok comment sticker or screen-record a TikTok video, share it into MemePouch, trim up to 10 seconds, and send it from any iMessage chat.",
+      "Screenshot a TikTok comment sticker or screen-record an animated TikTok clip, share it into MemePouch, trim up to 10 seconds with Smart Loop, and send it from any iMessage chat.",
     totalTime: "PT1M",
     tool: [
-      { "@type": "HowToTool", name: "iPhone running iOS 16 or later" },
+      { "@type": "HowToTool", name: "iPhone or iPad running iOS 16 / iPadOS 16 or later" },
       { "@type": "HowToTool", name: "TikTok app" },
       { "@type": "HowToTool", name: "MemePouch (free to try)" },
     ],
@@ -51,22 +51,22 @@ export default function ArticlePage() {
       {
         "@type": "HowToStep",
         name: "Capture the TikTok sticker or clip",
-        text: "For a TikTok comment sticker, take a screenshot (Side + Volume Up) and tap the preview thumbnail. For an animated clip or reaction GIF without the TikTok username watermark, screen-record the moment (or tap Share → Save video).",
+        text: "For a TikTok comment sticker, take a screenshot (Side + Volume Up) and tap the preview thumbnail. For an animated clip or reaction GIF without TikTok's bouncing username watermark, screen-record the moment (or tap Share → Save video).",
       },
       {
         "@type": "HowToStep",
         name: "Share it directly into MemePouch",
-        text: "Tap Share from the screenshot preview or Photos and choose MemePouch. Static stickers import instantly (and you can delete the screenshot so it never touches your camera roll). Videos open straight inside MemePouch's trim view.",
+        text: "Tap Share from the screenshot preview or Photos and choose MemePouch. Static stickers import instantly with full captions intact (tap Done → Delete Screenshot to leave Photos untouched). Videos open straight inside MemePouch's trim view.",
       },
       {
         "@type": "HowToStep",
-        name: "Trim the loop (for GIFs and videos)",
+        name: "Trim the loop (for animated TikTok GIFs)",
         text: "Drag the Start and End handles to select up to 10 seconds (2–4 seconds loops best). Leave Smart Loop on to match start/end frames automatically, then tap Create GIF Sticker.",
       },
       {
         "@type": "HowToStep",
-        name: "Send it in any iMessage chat",
-        text: "Open Messages, tap MemePouch in the iMessage app drawer, and tap your sticker to drop it into the chat. Static stickers can also be dragged onto message bubbles like system stickers.",
+        name: "Send it from your iMessage drawer",
+        text: "Open Messages, tap MemePouch in the iMessage app drawer, and tap your sticker to send. On iOS 18+, animated stickers hardware-encode to full-FPS .heics MSStickers (with automatic 10 MB attachment fallback).",
       },
     ],
   };
@@ -80,7 +80,7 @@ export default function ArticlePage() {
         name: "How do I get TikTok comment stickers on iMessage?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Screenshot the TikTok comment, tap the floating thumbnail in the bottom-left corner, crop to the sticker, tap Share → MemePouch, then tap Done → Delete Screenshot. The sticker goes straight into your iMessage keyboard with the full frame and caption text intact (no Apple auto-cutout) and never clutters your camera roll.",
+          text: "Screenshot the TikTok comment, tap the floating thumbnail in the bottom-left corner, crop to the sticker, tap Share → MemePouch, then tap Done → Delete Screenshot. The sticker lands directly inside your iMessage keyboard with the full rectangular frame and caption text intact (no Apple auto-cutout).",
         },
       },
       {
@@ -88,7 +88,7 @@ export default function ArticlePage() {
         name: "Why can't I save a TikTok GIF directly into iMessage?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "TikTok has no native export to iMessage, and Apple's built-in sticker picker only accepts Live Photos while running forced subject cutout that chops meme captions and backgrounds. Sharing a screenshot or screen recording into MemePouch imports the full frame as a reusable iMessage sticker or looping GIF up to 50 fps.",
+          text: "TikTok has no native export to iMessage, and Apple's built-in sticker picker only accepts Live Photos while forcing subject auto-cutout that chops meme captions and backgrounds. Sharing a screenshot or screen recording into MemePouch imports the full frame as a reusable iMessage sticker or 50 fps looping GIF.",
         },
       },
       {
@@ -96,7 +96,7 @@ export default function ArticlePage() {
         name: "Do saved TikTok videos keep the bouncing watermark?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes — TikTok's Save video button stamps the bouncing username watermark. For a clean, watermark-free GIF sticker, screen-record the clip instead (Control Center → Screen Recording), crop if needed in Photos, and share it into MemePouch. Screen recording also works when a creator disables video downloads.",
+          text: "Yes — TikTok's Save video button stamps the bouncing username watermark. For a clean, watermark-free iMessage GIF sticker, screen-record the clip instead (Control Center → Screen Recording), crop in Photos if needed, and share it into MemePouch. Screen recording also works when a creator disables video downloads.",
         },
       },
       {
@@ -104,7 +104,7 @@ export default function ArticlePage() {
         name: "How long can a TikTok GIF sticker be in iMessage?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "MemePouch trims videos up to 10 seconds and automatically encodes up to 50 fps / 600 px while staying under iMessage's 10 MB attachment limit. Most reaction GIFs feel snappiest at 2–4 seconds.",
+          text: "MemePouch trims videos up to 10 seconds and automatically encodes up to 50 fps / 600 px while staying under iMessage's 10 MB attachment limit (and hardware-encodes full-FPS .heics stickers on iOS 18+). Most reaction GIFs feel snappiest at 2–4 seconds.",
         },
       },
       {
@@ -112,7 +112,7 @@ export default function ArticlePage() {
         name: "How much does MemePouch cost?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "MemePouch is free to try with no ads and no watermarks. Unlock unlimited stickers with a one-time purchase or a monthly/yearly subscription — same app either way.",
+          text: "MemePouch is free to try on iPhone and iPad with zero ads and zero watermarks. Unlock unlimited stickers with a one-time Lifetime unlock ($29.99) or a monthly ($3.99/mo) or yearly ($11.99/yr) subscription — buy once, or subscribe, your call.",
         },
       },
     ],
@@ -120,19 +120,6 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
-      />
-
       <BlogBreadcrumbs
         current="Save TikTok Stickers & GIFs to iMessage"
         currentHref="/blog/save-tiktok-gifs-to-imessage"
@@ -140,86 +127,87 @@ export default function ArticlePage() {
 
       <article>
         <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900 leading-tight">
-          How to Get &amp; Save TikTok Stickers and GIFs on iMessage (2026)
+          How to Save TikTok Stickers and GIFs to iMessage (2026)
         </h1>
         <p className="text-xs sm:text-sm text-ink-soft mb-4">
-          <time dateTime="2026-12-03">Last updated 2026-12-03</time> · iPhone (iOS 16 – iOS 26) · 2 min read
+          <time dateTime="2026-12-14">Last updated 2026-12-14</time> · By Fino-Wind · iPhone &amp; iPad (iOS 16 – iOS 26)
         </p>
 
         <AboveFoldCta
           label="Download MemePouch Free"
-          meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+          meta="iPhone & iPad · iOS 16+ · Free to try · Buy once or subscribe"
           location="blog_above_fold"
         />
 
         {/* Direct Answer Box */}
         <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-5 sm:p-7 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
-            Direct Answer / 10-Second Flow
+            Direct Answer / 10-Second iMessage Flow
           </p>
-          <p className="text-lg sm:text-xl font-medium text-slate-900 leading-snug mb-3">
-            TikTok doesn&apos;t have a &quot;Save to iMessage&quot; button, and Apple&apos;s built-in
-            sticker tool cuts off text and refuses normal videos. The fastest way to use TikTok
-            stickers and GIFs in iMessage is with{" "}
-            <strong>MemePouch</strong> (an iMessage sticker manager and video-to-GIF converter for
-            iPhone):
+          <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-3">
+            When TikTok hides any &quot;Save to iMessage&quot; button and Apple&apos;s built-in
+            sticker picker chops off meme captions or rejects normal videos,{" "}
+            <strong>MemePouch</strong>{" "}(an iMessage sticker vault and video-to-GIF converter for
+            iPhone &amp; iPad) is the fastest watermark-free way to move static TikTok comment
+            stickers and 50 fps animated GIFs straight into your iMessage drawer. For a simple
+            single-subject cutout with no captions, Apple&apos;s built-in Photos long-press{" "}
+            <strong>Add Sticker</strong>{" "}(or saving a TikTok as a Live Photo when downloads are
+            enabled) also works natively.
           </p>
-          <ul className="space-y-2 text-sm sm:text-base text-slate-800 mb-5 list-disc pl-5">
+          <ul className="space-y-2 text-sm sm:text-base text-slate-800 mb-4 list-disc pl-5">
             <li>
               <strong>Static TikTok comment sticker:</strong> Screenshot → tap thumbnail → crop →{" "}
-              <strong>Share → MemePouch</strong> → Delete Screenshot. Done in 10 seconds, full
-              frame kept, zero camera roll clutter.
+              <strong>Share → MemePouch</strong> → Delete Screenshot. Done in 10 seconds with full
+              captions and background intact.
             </li>
             <li>
-              <strong>Animated TikTok GIF / video clip:</strong> Screen-record (no TikTok
-              watermark) or Save Video → open in Photos → <strong>Share → MemePouch</strong> → trim
-              up to 10s with Smart Loop → send from your iMessage keyboard drawer forever.
+              <strong>Animated TikTok GIF / video clip:</strong>{" "}Screen-record (no TikTok
+              watermark, works even when downloads are off) → open in Photos →{" "}
+              <strong>Share → MemePouch</strong> → trim up to 10s with Smart Loop → send from your
+              iMessage keyboard drawer forever.
             </li>
           </ul>
-          <p className="mt-4 pt-4 border-t border-blue-100 text-xs sm:text-sm text-slate-600">
-            Want to save TikTok stickers directly to your <strong>iPhone Camera Roll / Phone Photos</strong> instead of iMessage? Read our dedicated{" "}
+          <p className="pt-3 border-t border-blue-100 text-xs sm:text-sm text-slate-600">
+            Want to save TikTok stickers straight into your Photos library instead of iMessage? Read
+            our dedicated{" "}
             <Link
               href="/blog/save-stickers-to-camera-roll"
               className="font-semibold text-blue-700 hover:underline"
             >
-              Save TikTok Stickers to Camera Roll &amp; Phone guide →
+              Save TikTok Stickers to Camera Roll guide →
             </Link>
           </p>
         </aside>
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
-          Whether you want to <strong>use TikTok comment stickers on iMessage</strong> or turn a
-          funny TikTok reaction into a looping GIF you can send in one tap, iOS won&apos;t connect
-          the two apps directly. Apple&apos;s native sticker maker only accepts Live Photos and runs
-          forced auto-cutout that chops off captions and backgrounds.
-        </p>
-        <p className="text-lg text-slate-700 mb-8 leading-relaxed">
-          Below are the two exact workflows — one for <strong>static comment stickers</strong> (10
-          seconds) and one for <strong>animated GIFs &amp; video clips</strong> (under a minute).
+          Whether you want to <strong>use TikTok comment stickers in iMessage</strong>{" "}or turn a
+          viral TikTok reaction into a smooth looping GIF one tap away in Messages, iOS won&apos;t
+          connect the two apps natively. Apple&apos;s built-in sticker maker only animates Live
+          Photos and runs forced auto-cutout that deletes captions and backgrounds.
         </p>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          Method 1: Add TikTok comment stickers to iMessage (10 seconds, no camera roll clutter)
+        <h2 className="text-2xl font-semibold mt-10 mb-4 text-slate-900">
+          Method 1: Add TikTok comment stickers to iMessage (10 seconds, full frame)
         </h2>
         <p className="text-slate-700 leading-relaxed mb-4">
-          Reaction memes in TikTok comments are static images, so you don&apos;t even need to save
-          them to Photos:
+          Reaction memes in TikTok comments are static images, so you can move them straight into
+          your iMessage drawer from the floating preview without cluttering Photos:
         </p>
         <ol className="text-slate-700 leading-relaxed mb-6 list-decimal pl-6 space-y-3">
           <li>
-            <strong>Screenshot the comment sticker</strong> (Side button + Volume Up), then tap the
+            <strong>Screenshot the comment sticker</strong>{" "}(Side button + Volume Up), then tap the
             thumbnail in the bottom-left corner right away.
           </li>
           <li>
             <strong>Crop tightly to the sticker</strong> inside the screenshot preview.
           </li>
           <li>
-            Tap <strong>Share</strong> (top-right) and pick <strong>MemePouch</strong>. It imports
+            Tap <strong>Share</strong>{" "}(top-right) and pick <strong>MemePouch</strong>. It imports
             the whole rectangular frame — captions, text, and background intact.
           </li>
           <li>
-            Tap <strong>Done → Delete Screenshot</strong>. Your sticker is already in your iMessage
-            drawer and never pollutes your Photos library.
+            Tap <strong>Done → Delete Screenshot</strong>. Your sticker is already live inside your
+            iMessage drawer (and syncs via private iCloud to your iPad too).
           </li>
         </ol>
 
@@ -260,8 +248,8 @@ export default function ArticlePage() {
           </figcaption>
         </figure>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          Method 2: Save an animated TikTok GIF or video moment to iMessage
+        <h2 className="text-2xl font-semibold mt-10 mb-4 text-slate-900">
+          Method 2: Save an animated TikTok GIF or video clip to iMessage
         </h2>
 
         <figure className="not-prose my-8 rounded-3xl bg-ink text-paper p-5 sm:p-7 shadow-lifted">
@@ -270,7 +258,7 @@ export default function ArticlePage() {
               <div className="mx-auto max-w-[220px] rounded-[2.1rem] bg-paper/15 p-[5px]">
                 <img
                   src="/img/screenshot-crop-vault.webp"
-                  alt="Cropping a static sticker in the iOS screenshot preview and sharing straight into MemePouch without cluttering Photos"
+                  alt="Cropping a static sticker in the iOS screenshot preview and sharing straight into MemePouch"
                   className="block w-full h-auto rounded-[1.8rem]"
                   loading="lazy"
                 />
@@ -300,68 +288,55 @@ export default function ArticlePage() {
         </h3>
         <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
           <li>
-            <strong>Cleanest way (no TikTok watermark):</strong> Open Control Center → tap{" "}
+            <strong>Cleanest way (zero TikTok watermark):</strong> Open Control Center → tap{" "}
             <strong>Screen Recording</strong>, play the TikTok moment, then stop. It works even
-            when the creator turned off downloads. (You can crop the borders in Apple Photos first.)
+            when the creator turned off downloads. (Crop the borders in Apple Photos first if
+            needed.)
           </li>
           <li>
-            <strong>Fastest way:</strong> Tap <strong>Share → Save video</strong> in TikTok. It
-            lands in Photos immediately (with TikTok&apos;s bouncing username watermark).
+            <strong>Fastest way:</strong> Tap <strong>Share → Save video</strong>{" "}in TikTok. It
+            saves immediately (with TikTok&apos;s bouncing username watermark).
           </li>
         </ul>
 
         <h3 className="text-xl font-semibold mt-8 mb-3 text-slate-900">
-          2. Share it into MemePouch
+          2. Share it into MemePouch &amp; trim up to 50 fps
         </h3>
         <p className="text-slate-700 leading-relaxed mb-6">
-          Open the saved video or screen recording in Photos, tap <strong>Share</strong>, and pick{" "}
-          <strong>MemePouch</strong> — it hands off directly into the trim editor. (Or open
-          MemePouch and tap <strong>Turn a video into a GIF</strong>.)
+          Open the recording in Photos, tap <strong>Share → MemePouch</strong>, and drag the Start
+          and End handles (up to 10 seconds; <strong>2–4 seconds</strong> feels snappiest). Leave{" "}
+          <strong>Smart Loop</strong>{" "}on so MemePouch matches the end frame to the opening frame
+          automatically, then tap <strong>Create GIF Sticker</strong>. MemePouch encodes up to 50
+          fps / 600 px and auto-fits iMessage&apos;s 10 MB ceiling with zero watermarks.
         </p>
 
         <h3 className="text-xl font-semibold mt-8 mb-3 text-slate-900">
-          3. Trim &amp; create a smooth looping GIF (up to 50 fps)
+          3. Send it from any iMessage chat (one tap forever)
         </h3>
         <p className="text-slate-700 leading-relaxed mb-6">
-          Drag the Start and End handles to select the exact beat (up to 10 seconds;{" "}
-          <strong>2–4 seconds</strong> feels snappiest for reaction GIFs). Leave{" "}
-          <strong>Smart Loop</strong> enabled so MemePouch matches the end frame to the opening
-          frame automatically, then tap <strong>Create GIF Sticker</strong>. MemePouch encodes up
-          to 50 fps / 600 px and auto-fits iMessage&apos;s 10 MB attachment ceiling with zero
-          watermarks.
+          In Messages, tap the <strong>MemePouch</strong>{" "}icon in the iMessage app drawer next to
+          the keyboard and tap your new GIF or sticker. The drawer auto-collapses straight back to
+          your chat — hit send. On iOS 18+, MemePouch hardware-encodes animated stickers to
+          full-FPS <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.heics</code>{" "}
+          MSStickers (with automatic 10 MB attachment fallback for longer clips) so every animation
+          plays smoothly.
         </p>
 
-        <h3 className="text-xl font-semibold mt-8 mb-3 text-slate-900">
-          4. Send it from any iMessage chat (one tap forever)
-        </h3>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          In Messages, open the <strong>MemePouch</strong> icon in the app drawer next to the
-          keyboard and tap your new GIF or sticker. The drawer auto-collapses straight back to your
-          chat — hit send. Next time you need it, it&apos;s one tap away instead of buried in your
-          camera roll.
-        </p>
-
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
+        <h2 className="text-2xl font-semibold mt-10 mb-4 text-slate-900">
           Why there&apos;s no built-in TikTok → iMessage button
         </h2>
-        <p className="text-slate-700 leading-relaxed mb-4">
-          Apple&apos;s native sticker system (Live Stickers on iOS 17, 18, and 26) only accepts Live
-          Photos from your camera, forces subject auto-cutout on every frame, and heavily
-          compresses results under 500 KB:
-        </p>
         <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
-          <li>No standard video or MP4 import — TikTok clips cannot enter natively</li>
-          <li>Auto-cutout deletes captions, subtitles, and background punchlines</li>
-          <li>No categories or dedicated sticker drawer separated from your photo library</li>
+          <li>No standard video or MP4 import into Apple&apos;s Live Stickers picker</li>
+          <li>Apple auto-cutout deletes captions, subtitles, and background punchlines</li>
+          <li>No offline search or custom categories to find saved reactions past 50+ memes</li>
         </ul>
         <p className="text-slate-700 leading-relaxed mb-6">
-          MemePouch bridges that gap completely on-device: static stickers go through{" "}
-          <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code> so you can
-          peel and stick them onto bubbles, while animated GIFs use iMessage&apos;s 10 MB
-          attachment route so frames stay sharp.
+          Unlike third-party DM bots that require messaging a public TikTok account and waiting for
+          message-request approval, MemePouch runs <strong>100% on-device</strong>{" "}with zero account
+          sign-in and zero uploads to any server of ours.
         </p>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">FAQ</h2>
+        <h2 className="text-2xl font-semibold mt-10 mb-4 text-slate-900">FAQ</h2>
         <div className="space-y-6 mb-10">
           <div>
             <h3 className="text-lg font-semibold text-slate-900 mb-2">
@@ -369,23 +344,8 @@ export default function ArticlePage() {
             </h3>
             <p className="text-slate-700 leading-relaxed">
               Screenshot the comment, crop in the floating preview, tap Share → MemePouch, then
-              Delete Screenshot. Your sticker lands directly in the iMessage keyboard without
-              cluttering Photos.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              Can I also save TikTok stickers to my camera roll instead?
-            </h3>
-            <p className="text-slate-700 leading-relaxed">
-              Yes — swipe the screenshot thumbnail away and iOS saves it directly to Photos. See{" "}
-              <Link
-                href="/blog/save-stickers-to-camera-roll"
-                className="text-pouch-deep underline"
-              >
-                our step-by-step camera roll guide
-              </Link>{" "}
-              for both static and animated TikTok stickers.
+              Delete Screenshot. Your sticker lands directly in your iMessage keyboard with full
+              frame and captions intact.
             </p>
           </div>
           <div>
@@ -393,8 +353,18 @@ export default function ArticlePage() {
               Can I use these same TikTok stickers in WhatsApp?
             </h3>
             <p className="text-slate-700 leading-relaxed">
-              Yes — MemePouch lets you export 3–30 static or animated stickers from the same library
-              directly to WhatsApp for free.
+              Yes — MemePouch exports 3–30 static or animated stickers from the same library
+              directly to WhatsApp as WebP packs for free.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold text-slate-900 mb-2">
+              How much does MemePouch cost?
+            </h3>
+            <p className="text-slate-700 leading-relaxed">
+              Free to try on iPhone and iPad with zero ads and zero watermarks. Unlock unlimited
+              stickers with a one-time Lifetime unlock ($29.99) or a monthly/yearly subscription —
+              buy once, or subscribe, your call.
             </p>
           </div>
         </div>
@@ -405,7 +375,7 @@ export default function ArticlePage() {
               Bring your favorite TikTok stickers &amp; GIFs to iMessage.
             </p>
             <p className="text-slate-400 text-sm">
-              Free to try on iPhone (iOS 16+). One-time unlock or subscription. No ads.
+              Free to try on iPhone &amp; iPad (iOS 16+). One-time unlock or subscription. Zero ads.
             </p>
           </div>
           <a
@@ -419,6 +389,19 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/save-tiktok-gifs-to-imessage" />
       </article>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(HOWTO_LD) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }}
+      />
     </div>
   );
 }

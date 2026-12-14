@@ -114,11 +114,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24 prose prose-slate prose-lg">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="Auto-Delete Photos After Import"
         currentHref="/blog/auto-delete-photos-after-sticker-import"
       />
@@ -141,7 +137,7 @@ export default function ArticlePage() {
           Direct Answer / Clean Camera Roll
         </p>
         <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-4">
-          Enable <strong>Auto-delete originals after import</strong> in MemePouch Settings to move imported memes from Photos straight to <strong>Recently Deleted</strong> (30-day recovery window) right after they land in your iMessage sticker drawer.
+          Enable <strong>Auto-delete originals after import</strong> in MemePouch Settings to move imported memes from Photos straight to <strong>Recently Deleted</strong>{" "}(30-day recovery window) right after they land in your iMessage sticker drawer.
         </p>
       </aside>
 
@@ -149,7 +145,7 @@ export default function ArticlePage() {
         Heavy meme users hit the same wall: after a few months of saving funny screenshots to
         Photos so a sticker app can find them, the camera roll is a junk drawer. Family photos
         sit between cropped Twitter reactions and out-of-context screenshots of reaction GIFs.
-        MemePouch&apos;s optional <strong>Auto-delete originals after import</strong> setting
+        MemePouch&apos;s optional <strong>Auto-delete originals after import</strong>{" "}setting
         fixes this by deleting each meme from Photos the moment it&apos;s safely a sticker.
       </p>
 
@@ -169,7 +165,7 @@ export default function ArticlePage() {
       </h2>
       <p className="text-slate-700 leading-relaxed">
         Open MemePouch → tap the gear icon → flip <strong>Auto-delete originals after
-        import</strong> on. The next time you import via the PhotosPicker, iOS shows a
+        import</strong>{" "}on. The next time you import via the PhotosPicker, iOS shows a
         confirmation sheet asking permission to delete the source photo(s). Tap Delete and
         the originals move to Recently Deleted.
       </p>
@@ -180,7 +176,7 @@ export default function ArticlePage() {
       <p className="text-slate-700 leading-relaxed">
         MemePouch uses the standard{" "}
         <code className="text-sm bg-slate-100 px-1 rounded">PHAssetChangeRequest.deleteAssets</code>{" "}
-        API. Photos are <em>not</em> hard-deleted — they go to Photos → Albums → Recently
+        API. Photos are <em>not</em>{" "}hard-deleted — they go to Photos → Albums → Recently
         Deleted and stay there 30 days. Changed your mind? Open Recently Deleted, tap Recover,
         the photo&apos;s back in your library. This is the same behavior as deleting a photo
         from Photos manually. It is impossible for MemePouch (or any third-party app) to
@@ -191,7 +187,7 @@ export default function ArticlePage() {
         What it deletes, what it doesn&apos;t
       </h2>
       <p className="text-slate-700 leading-relaxed">
-        Only photos that came through the <strong>PhotosPicker</strong> (the
+        Only photos that came through the <strong>PhotosPicker</strong>{" "}(the
         &quot;Import from Photos&quot; / &quot;Turn a Live Photo into a GIF&quot; / &quot;Turn
         a video into a GIF&quot; flows) are eligible. The reason: MemePouch only has a delete
         handle for assets it pulled from Photos. Images you brought in via clipboard paste,
@@ -209,8 +205,8 @@ export default function ArticlePage() {
       </h2>
       <p className="text-slate-700 leading-relaxed">
         After each import you get a toast saying what happened to the source: <em>deleted</em>{" "}
-        (you confirmed), <em>cancelled</em> (you tapped Don&apos;t Allow on the iOS prompt),{" "}
-        <em>no permission</em> (the asset wasn&apos;t deletable), or <em>off</em> (the setting
+        (you confirmed), <em>cancelled</em>{" "}(you tapped Don&apos;t Allow on the iOS prompt),{" "}
+        <em>no permission</em>{" "}(the asset wasn&apos;t deletable), or <em>off</em>{" "}(the setting
         isn&apos;t enabled). No silent behavior — you always know exactly what state your
         Photos library is in.
       </p>
@@ -242,6 +238,10 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/auto-delete-photos-after-sticker-import" />
       </article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+
     </div>
   );
 }

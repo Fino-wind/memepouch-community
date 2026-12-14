@@ -66,16 +66,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
-      />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="GIPHY Alternative for Personal GIFs"
         currentHref="/blog/giphy-alternative-save-own-gifs-imessage"
       />
@@ -99,10 +90,10 @@ export default function ArticlePage() {
             Direct Answer / Public Search vs Private Vault
           </p>
           <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-4">
-            <strong>GIPHY</strong> and Apple&apos;s <strong>#images</strong> are built for searching public pop-culture GIFs
-            — not storing <em>your</em> favorite reactions. To permanently save GIFs you found on GIPHY, TikTok, X,
+            <strong>GIPHY</strong> and Apple&apos;s <strong>#images</strong>{" "}are built for searching public pop-culture GIFs
+            — not storing <em>your</em>{" "}favorite reactions. To permanently save GIFs you found on GIPHY, TikTok, X,
             Reddit, or friends&apos; chats and fire them inside iMessage in one tap (even offline), use{" "}
-            <strong>MemePouch</strong> (a private meme and GIF vault for iPhone).
+            <strong>MemePouch</strong>{" "}(a private meme and GIF vault for iPhone).
           </p>
           <div className="overflow-x-auto mb-5 rounded-xl border border-blue-100 bg-white">
             <table className="w-full text-left text-xs sm:text-sm border-collapse">
@@ -164,7 +155,7 @@ export default function ArticlePage() {
         </h2>
         <ul className="list-disc pl-6 space-y-3 mb-6 text-slate-700 leading-relaxed">
           <li>
-            <strong>TikTok, X, Instagram, Reddit, Discord &amp; YouTube:</strong> Screen-record any
+            <strong>TikTok, X, Instagram, Reddit, Discord &amp; YouTube:</strong>{" "}Screen-record any
             comment GIF or reaction clip and share straight into MemePouch to convert it into a
             50 fps Smart Loop GIF (see our guides for{" "}
             <Link href="/blog/save-tiktok-gifs-to-imessage" className="text-pouch-deep underline">
@@ -181,11 +172,11 @@ export default function ArticlePage() {
             ).
           </li>
           <li>
-            <strong>Friends&apos; iMessage stickers:</strong> Drag any sticker or animated GIF a
+            <strong>Friends&apos; iMessage stickers:</strong>{" "}Drag any sticker or animated GIF a
             friend sends straight down into your MemePouch drawer — no re-encoding, animation intact.
           </li>
           <li>
-            <strong>Offline AI semantic search:</strong> Remember the vibe of a GIF (&quot;cat staring
+            <strong>Offline AI semantic search:</strong>{" "}Remember the vibe of a GIF (&quot;cat staring
             blankly&quot; or &quot;sweating nervously&quot;) even if you never named the file? Type it
             in your own words inside the iMessage drawer and{" "}
             <Link href="/blog/search-imessage-stickers-and-gifs-offline" className="text-pouch-deep underline">
@@ -211,6 +202,15 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/giphy-alternative-save-own-gifs-imessage" />
       </article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+      />
+
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import { buildPageMetadata } from "@/app/_lib/metadata";
+import { safeJsonLd } from "@/app/_lib/schema";
 import Link from "next/link";
 import { APP_STORE_URL } from "@/app/site";
 
@@ -125,13 +126,10 @@ export default function ComparePage() {
 
   return (
     <div className="max-w-4xl mx-auto px-6 pt-20 sm:pt-24 pb-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(COMPARE_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
-
       <h1 className="text-[1.75rem] sm:text-4xl font-bold mb-2 text-ink leading-tight">
         MemePouch vs other iMessage sticker apps
       </h1>
-      <p className="text-xs sm:text-sm text-ink-soft mb-4">Honest comparison · Last updated 2026-12-14</p>
+      <p className="text-xs sm:text-sm text-ink-soft mb-4">Updated 2026-12-14 · iPhone &amp; iPad (iOS 16+ / iPadOS 16+)</p>
 
       <AboveFoldCta
         label="Try MemePouch Free"
@@ -139,22 +137,13 @@ export default function ComparePage() {
         location="compare_cta"
       />
 
-      <p className="text-base sm:text-lg text-ink-soft mb-6 leading-relaxed">
-        Most sticker-app comparison pages exist to sell you something. This one is written by the
-        developer of MemePouch. I&apos;ll tell you where MemePouch wins, where another app is a
-        better fit, and what MemePouch deliberately doesn&apos;t do.
-      </p>
-
-      <aside className="my-10 p-6 bg-cream border border-line rounded-2xl text-ink-soft">
-        <p className="text-sm uppercase tracking-wider text-ink-soft font-semibold mb-2">In one line</p>
+      <aside className="my-8 p-6 bg-cream border border-line rounded-2xl text-ink-soft">
+        <p className="text-xs uppercase tracking-wider text-pouch-deep font-bold mb-2">Short Verdict</p>
         <p className="text-base leading-relaxed">
-          <strong>MemePouch is your private iMessage-first meme &amp; sticker vault — with free WhatsApp pack export built in.</strong>{" "}
-          One shared sticker grid (no pack ceremony), private library (no community feed), offline on-device AI semantic search across memes and animated GIFs plus custom &amp; batch tags, one unlock that&apos;s
-          either a one-time purchase or a subscription, 50 fps video-to-GIF conversion with Smart Loop, and drag-import for saving third-party stickers your friends send you in iMessage. The whole-frame import (no
-          auto-cutout) sets MemePouch apart from Apple&apos;s built-in tool; against other
-          sticker apps the bigger differences are <em>workflow shape</em> and{" "}
-          <em>what the app is built around</em>. If you primarily want a public sticker community or Telegram pack publishing, pick a
-          cross-platform community app (Sticker.ly or Sticker Maker Studio) instead.
+          <strong className="text-ink">
+            When you want a private iPhone &amp; iPad sticker vault with full-frame memes (no auto-cutout), 50 fps no-watermark video-to-GIF, drag-saving friends&apos; iMessage stickers, 100% offline AI search, and a one-time $29.99 Lifetime unlock option, MemePouch is purpose-built for iMessage (with free WhatsApp export included).
+          </strong>{" "}
+          Pick Apple&apos;s built-in Photos cutout when you only need quick transparent subject cutouts, or Sticker.ly / Sticker Maker Studio if you primarily want a public sticker community feed or Telegram pack publishing.
         </p>
       </aside>
 
@@ -247,11 +236,19 @@ export default function ComparePage() {
               <td className="py-3 px-3 text-rose-700">✗ No</td>
             </tr>
             <tr>
+              <td className="py-3 px-3 text-ink font-medium">Native iPad layout &amp; multi-device iCloud sync</td>
+              <td className="py-3 px-3 text-emerald-700 bg-pouch/8 border-x border-line font-semibold">✓ Native iPadOS (Split View, Slide Over, Stage Manager) + private iCloud sync</td>
+              <td className="py-3 px-3 text-emerald-700">✓ Built-in iCloud Messages sync</td>
+              <td className="py-3 px-3 text-ink-soft">Account-based cloud sync</td>
+              <td className="py-3 px-3 text-emerald-700">✓ iPad supported</td>
+              <td className="py-3 px-3 text-ink-faint">Varies</td>
+            </tr>
+            <tr>
               <td className="py-3 px-3 text-ink font-medium">Pricing</td>
-              <td className="py-3 px-3 text-emerald-700 bg-pouch/8 border-x border-line font-semibold">One-time unlock or subscription, no ads</td>
+              <td className="py-3 px-3 text-emerald-700 bg-pouch/8 border-x border-line font-semibold">Free to try · $29.99 Lifetime or $11.99/yr / $3.99/mo · zero ads</td>
               <td className="py-3 px-3 text-emerald-700">Free</td>
               <td className="py-3 px-3 text-rose-700">Subscription (trial requires card)</td>
-              <td className="py-3 px-3 text-emerald-700">Free (App Store shows Free)</td>
+              <td className="py-3 px-3 text-emerald-700">Free (with ads)</td>
               <td className="py-3 px-3 text-ink-faint">Varies</td>
             </tr>
             <tr>
@@ -291,7 +288,7 @@ export default function ComparePage() {
             the right tool. Use it for those cases.
           </p>
           <p className="text-ink-soft leading-relaxed mb-4">
-            <strong>Where it breaks:</strong> meme screenshots with text overlays (the caption
+            <strong>Where it breaks:</strong>{" "}meme screenshots with text overlays (the caption
             gets clipped), multi-subject reactions (it picks the wrong subject), iMessage-bubble
             screenshots where the chat UI is the joke (it removes the context), and animated
             content beyond a single Live Photo. There is no setting to disable the cutout — you
@@ -299,7 +296,7 @@ export default function ComparePage() {
           </p>
           <p className="text-ink-soft leading-relaxed">
             MemePouch&apos;s approach is the opposite: <strong>whole frame is the default — no
-            cutout step at all.</strong> Import a photo, GIF, video, or Live Photo and the whole
+            cutout step at all.</strong>{" "}Import a photo, GIF, video, or Live Photo and the whole
             frame becomes a sticker. Read more in{" "}
             <Link href="/blog/turn-screenshots-into-imessage-stickers" className="text-pouch-deep underline decoration-pouch/45 underline-offset-2 hover:decoration-pouch">
               the screenshots guide
@@ -321,11 +318,11 @@ export default function ComparePage() {
             >
               Sticker.ly
             </a>{" "}
-            (by NAVER Z Corporation) is a <strong>subscription</strong> sticker app,
+            (by NAVER Z Corporation) is a <strong>subscription</strong>{" "}sticker app,
             with a trial that requires a card on file. The
             product is built around social discovery: search, verified profiles, exclusive
             sticker packs, GIPHY integration, AI sticker generation, and WhatsApp pack
-            publishing. Sticker creation runs through an <strong>Auto Cut</strong> pipeline
+            publishing. Sticker creation runs through an <strong>Auto Cut</strong>{" "}pipeline
             (image segmentation by SenseTime) — the documented flow is &quot;select photo →
             auto-cut subject → caption → export.&quot; Its PLUS page does claim iMessage sticker
             support (&quot;Send stickers on iMessage or stick them on bubbles&quot;), but
@@ -359,14 +356,14 @@ export default function ComparePage() {
             Maker Studio can import uncropped frames, it forces a cumbersome WhatsApp-style pack ceremony
             (mandatory pack naming, sticker thresholds, and unskippable ads) instead of an instant single-meme utility.
             MemePouch is purpose-built for iMessage: 100% on-device privacy, zero cloud uploads, zero watermarks,
-            and instant access directly inside Apple&apos;s native <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSStickerBrowserView</code> drawer.
+            and instant access directly inside Apple&apos;s native <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSStickerBrowserView</code>{" "}drawer.
           </p>
           <p className="text-ink-soft leading-relaxed mb-4">
             <strong>Pick Sticker Maker Studio if:</strong> {PICK.stickerMaker}.
           </p>
           <p className="text-ink-soft leading-relaxed">
-            <strong>Pick MemePouch if:</strong> you want a{" "}
-            <strong>single library-first grid</strong> instead of named packs (every sticker you
+            <strong>Pick MemePouch if:</strong>{" "}you want a{" "}
+            <strong>single library-first grid</strong>{" "}instead of named packs (every sticker you
             import lands in one shared library with no pack ceremony), a <strong>private</strong>{" "}
             library (no community feed, no profile, no shared discovery), and the drag-import
             flow for <strong>saving stickers your friends send you in iMessage</strong> —
@@ -386,19 +383,19 @@ export default function ComparePage() {
           </p>
           <ul className="list-disc pl-6 space-y-2 mb-4 text-ink-soft leading-relaxed">
             <li>
-              <strong>Saving stickers friends send you.</strong> Apple&apos;s
+              <strong>Saving stickers friends send you.</strong>{" "}Apple&apos;s
               <code className="text-sm bg-slate-100 px-1 rounded mx-1">UIDropInteraction</code>{" "}
               API has been on iOS since 2017, but most iMessage sticker apps were shipped before
               Apple normalized dragging stickers out of chat bubbles and never wired up a drop
               target. MemePouch did — that&apos;s the headline feature.
             </li>
             <li>
-              <strong>Whole-image content imported from your library.</strong> Most are pre-made
+              <strong>Whole-image content imported from your library.</strong>{" "}Most are pre-made
               pack apps, not user-content tools. MemePouch is library-first: photos, GIFs, videos,
               Live Photos, screenshots — anything you have becomes a sticker.
             </li>
             <li>
-              <strong>Auto-collapse after send.</strong> Most sticker keyboards stay open after a
+              <strong>Auto-collapse after send.</strong>{" "}Most sticker keyboards stay open after a
               tap. MemePouch&apos;s extension closes itself, so the chat is visible immediately.
             </li>
           </ul>
@@ -417,22 +414,22 @@ export default function ComparePage() {
           </h2>
           <ul className="list-disc pl-6 space-y-2 mb-4 text-ink-soft leading-relaxed">
             <li>
-              <strong>No automatic background removal.</strong> Use Apple Photos&apos; built-in
+              <strong>No automatic background removal.</strong>{" "}Use Apple Photos&apos; built-in
               cutout (free) before importing if you want a transparent subject.
             </li>
             <li>
-              <strong>No Telegram or Android version.</strong> MemePouch is native to iPhone, iPad, and iMessage (with free WhatsApp sticker pack export included). If you live on Telegram or Android, pick a cross-platform app.
+              <strong>No Telegram or Android version.</strong>{" "}MemePouch is native to iPhone, iPad, and iMessage (with free WhatsApp sticker pack export included). If you live on Telegram or Android, pick a cross-platform app.
             </li>
             <li>
-              <strong>No social discovery / pack store.</strong> Your sticker library is private
+              <strong>No social discovery / pack store.</strong>{" "}Your sticker library is private
               to your device.
             </li>
             <li>
-              <strong>No premium tier.</strong> One unlock, three ways to pay — the cheapest one gets
+              <strong>No premium tier.</strong>{" "}One unlock, three ways to pay — the cheapest one gets
               you the same app as the most expensive.
             </li>
             <li>
-              <strong>No account, ever.</strong> Your library lives on your iPhone and iPad and syncs through
+              <strong>No account, ever.</strong>{" "}Your library lives on your iPhone and iPad and syncs through
               your own iCloud — switch that off in Settings if you&apos;d rather it didn&apos;t. No server
               of mine ever holds your stickers.
             </li>
@@ -456,19 +453,23 @@ export default function ComparePage() {
 
       <div className="mt-12 pt-6 border-t border-line text-xs text-ink-faint leading-relaxed space-y-2">
         <p>
-          <strong className="text-ink-soft">Trademarks &amp; comparison disclosure.</strong>{" "}
+          <strong className="text-ink-soft">Editorial disclosure &amp; trademarks.</strong>{" "}
+          This comparison is written by the indie developer of MemePouch — I state where MemePouch
+          wins, where another app fits better, and what MemePouch deliberately omits.
           Sticker.ly is a trademark of NAVER Z Corporation. Sticker Maker Studio is a product of
-          Tamara Vardanyan. Apple, iMessage, iOS, iPhone, and related marks are trademarks of
+          Tamara Vardanyan. Apple, iMessage, iOS, iPadOS, iPhone, iPad, and related marks are trademarks of
           Apple Inc. MemePouch is not affiliated with, sponsored by, or endorsed by NAVER Z
-          Corporation, Tamara Vardanyan, or Apple Inc. This comparison reflects publicly
-          available App Store descriptions, official developer documentation, and hands-on use
-          as of 2026-05-19; sticker apps update frequently, so verify pricing and features in
-          each app&apos;s App Store listing before deciding. If you believe any statement here
-          is inaccurate, please email{" "}
+          Corporation, Tamara Vardanyan, or Apple Inc. Competitor details reflect publicly
+          available App Store listings and official documentation; sticker apps update frequently,
+          so verify current pricing and features in each app&apos;s App Store listing before deciding.
+          If you believe any row here is inaccurate, email{" "}
           <a href="mailto:support@memepouch.com" className="underline hover:text-ink-soft">support@memepouch.com</a>{" "}
-          and we&apos;ll review and correct it within one business day.
+          and I&apos;ll review and correct it within one business day.
         </p>
       </div>
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(COMPARE_LD) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }} />
     </div>
   );
 }

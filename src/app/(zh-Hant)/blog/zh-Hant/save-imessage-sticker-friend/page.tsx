@@ -124,11 +124,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24" lang="zh-Hant">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
-
-      <article>
+<article>
         <BlogBreadcrumbs
           current="儲存朋友傳的 iMessage 貼圖"
           currentHref="/blog/zh-Hant/save-imessage-sticker-friend"
@@ -363,6 +359,10 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/zh-Hant/save-imessage-sticker-friend" />
       </article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+
     </div>
   );
 }

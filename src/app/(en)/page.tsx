@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PromoFilmPlayer from "@/app/_components/PromoFilmPlayer";
-import { APP_RATING, ORG_ID } from "@/app/_lib/schema";
+import {
+  APP_RATING,
+  FOUNDER_ID,
+  ORG_ID,
+  WEBSITE_ID,
+  safeJsonLd,
+} from "@/app/_lib/schema";
 import { postByHref } from "@/app/blog/_lib/posts";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 
@@ -45,31 +51,19 @@ const HOME_FAQ = [
   },
 ] as const;
 
-/** 首页「指南」区链到的 24 篇核心文章（偶数 2 列对齐，覆盖动图双轨排障、7 大海外社媒蓝海搬运、全部 SEO/GEO 现金牛、高转化截图与朋友贴纸拖放护城河）。 */
+/** 首页「指南」区链到的 12 篇核心柱石文章（偶数 2 列对齐，覆盖 iPad、反周订阅、动图双轨排障、离线 AI 搜索、社媒蓝海搬运、朋友贴纸拖放护城河与不抠图；完整文章库见 /blog）。 */
 const HOME_GUIDES = [
+  "/blog/best-imessage-sticker-maker-for-ipad",
+  "/blog/best-iphone-sticker-app-no-weekly-subscription",
   "/blog/why-imessage-gifs-stop-moving-send-as-still-image",
   "/blog/search-imessage-stickers-and-gifs-offline",
   "/blog/save-tiktok-gifs-to-imessage",
   "/blog/save-stickers-to-camera-roll",
-  "/blog/save-gif-from-x-twitter-to-iphone",
-  "/blog/save-stickers-and-gifs-from-instagram-to-imessage",
-  "/blog/save-gifs-from-youtube-comments-to-imessage",
-  "/blog/save-gifs-and-memes-from-reddit-to-iphone",
-  "/blog/save-discord-gifs-and-stickers-to-imessage",
-  "/blog/save-gifs-from-pinterest-to-iphone",
-  "/blog/turn-screenshots-into-imessage-stickers",
   "/blog/save-sticker-someone-sent-imessage",
   "/blog/best-video-to-gif-apps-iphone-no-watermark",
-  "/blog/trim-video-into-looping-gif-sticker",
-  "/blog/why-apple-stickers-cannot-be-saved",
   "/blog/imessage-stickers-without-auto-cutout",
-  "/blog/best-imessage-sticker-apps-compared",
-  "/blog/sticker-ly-alternative-for-imessage",
-  "/blog/gifit-alternative-iphone-imessage",
-  "/blog/giphy-alternative-save-own-gifs-imessage",
-  "/blog/make-gif-stickers-for-imessage",
-  "/blog/fix-stickers-missing-in-imessage-drawer-bug",
-  "/blog/how-to-save-transparent-stickers-in-imessage",
+  "/blog/compress-gif-for-imessage-under-10mb-iphone",
+  "/blog/save-gif-from-x-twitter-to-iphone",
   "/blog/make-whatsapp-stickers-iphone",
 ].map(postByHref);
 
@@ -96,7 +90,9 @@ const HOME_VIDEO_LD = {
   embedUrl: "https://www.youtube.com/embed/L5ZkIsbNCd4",
   uploadDate: "2026-12-05T11:37:00+08:00",
   duration: "PT33S",
+  author: { "@id": FOUNDER_ID },
   publisher: { "@id": ORG_ID },
+  isPartOf: { "@id": WEBSITE_ID },
 };
 
 const tilt = (deg: number) => ({ "--tilt": `${deg}deg` } as React.CSSProperties);
@@ -136,8 +132,6 @@ function PhoneFrame({
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_FAQ_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_VIDEO_LD) }} />
     <div className="overflow-x-clip">
       {/* ───────────────────────── Hero ───────────────────────── */}
       <section className="relative pt-20 pb-10 sm:pt-24 lg:pt-20 lg:pb-14 mx-auto max-w-6xl px-6">
@@ -699,11 +693,17 @@ export default function Home() {
             </Link>
           ))}
         </div>
-        <p className="text-center mt-10">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-base">
           <Link href="/blog" className="font-semibold text-pouch-deep hover:underline transition-colors">
-            All guides →
+            Browse all guides &amp; 7 languages →
           </Link>
-        </p>
+          <Link href="/alternatives" className="font-semibold text-pouch-deep hover:underline transition-colors">
+            Compare alternatives →
+          </Link>
+          <Link href="/press" className="font-semibold text-ink-soft hover:text-ink transition-colors">
+            Fact sheet &amp; specs →
+          </Link>
+        </div>
       </section>
 
       {/* ───────────────────── FAQ teaser ───────────────────── */}
@@ -722,11 +722,13 @@ export default function Home() {
         </div>
         <p className="text-center mt-8">
           <Link href="/faq" className="font-semibold text-pouch-deep hover:underline transition-colors">
-            See all 20+ questions in the FAQ →
+            See all 25+ questions in the FAQ →
           </Link>
         </p>
       </section>
     </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(HOME_FAQ_LD) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(HOME_VIDEO_LD) }} />
     </>
   );
 }

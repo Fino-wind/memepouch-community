@@ -82,10 +82,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24 prose prose-slate prose-lg">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="5 Ways to Import Stickers"
         currentHref="/blog/import-stickers-five-ways"
       />
@@ -108,7 +105,7 @@ export default function ArticlePage() {
           Direct Answer / All 5 Input Paths
         </p>
         <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-4">
-          Import images, GIFs, or clips into MemePouch without leaving your workflow: <strong>Share Sheet</strong> (any app), <strong>iMessage chat drag</strong> (save friends&apos; stickers), <strong>Photos picker</strong> (up to 30), <strong>Clipboard paste</strong>, or <strong>Main-app drag &amp; drop</strong>.
+          Import images, GIFs, or clips into MemePouch without leaving your workflow: <strong>Share Sheet</strong>{" "}(any app), <strong>iMessage chat drag</strong>{" "}(save friends&apos; stickers), <strong>Photos picker</strong>{" "}(up to 30), <strong>Clipboard paste</strong>, or <strong>Main-app drag &amp; drop</strong>.
         </p>
       </aside>
 
@@ -124,7 +121,7 @@ export default function ArticlePage() {
         1. Photos picker — multi-select up to 30 at a time
       </h2>
       <p className="text-slate-700 leading-relaxed">
-        Tap <strong>Import from Photos</strong> on the home screen. The iOS PhotosPicker opens
+        Tap <strong>Import from Photos</strong>{" "}on the home screen. The iOS PhotosPicker opens
         with multi-select on; pick up to 30 images or GIFs in any order. The selection order is
         preserved when they land in your library (so your &quot;reaction triplet&quot; stays in
         sequence). Each image goes through SHA-256 dedup — if a byte-identical copy already
@@ -143,7 +140,7 @@ export default function ArticlePage() {
         Copy an image from any source: long-press in Safari, the share-preview &quot;Copy
         Photo&quot; in Photos, a screenshot&apos;s &quot;Copy&quot; quick action, &quot;Copy
         Image&quot; from a Discord or Twitter post, the share sheet&apos;s &quot;Copy&quot;
-        action. Then tap <strong>Paste from Clipboard</strong> on MemePouch&apos;s home screen.
+        action. Then tap <strong>Paste from Clipboard</strong>{" "}on MemePouch&apos;s home screen.
         The card validates that the clipboard actually has image content; if not, a friendly
         empty-state appears instead of a silent failure.
       </p>
@@ -163,7 +160,7 @@ export default function ArticlePage() {
         checkmark on success.
       </p>
       <p className="text-slate-700 leading-relaxed">
-        <strong>Video handoff (somewhat unusual):</strong> if you share a video instead of an
+        <strong>Video handoff (somewhat unusual):</strong>{" "}if you share a video instead of an
         image, MemePouch&apos;s share extension can&apos;t open the main app directly (Apple
         deliberately blocks share extensions from launching their host app). Instead, the
         extension writes the video into the App Group container as a handoff file and uses a
@@ -183,7 +180,7 @@ export default function ArticlePage() {
         import.
       </p>
       <p className="text-slate-700 leading-relaxed">
-        This is the <strong>main-app</strong> drop target — different from the iMessage
+        This is the <strong>main-app</strong>{" "}drop target — different from the iMessage
         extension drop (next section). Use it when MemePouch is the foreground app and you
         want to drop something from another open window.
       </p>
@@ -244,6 +241,9 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/import-stickers-five-ways" />
       </article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+
     </div>
   );
 }

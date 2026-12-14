@@ -26,7 +26,7 @@ It solves five concrete iOS limitations that Apple's built-in Photos/Messages to
 
 - **Platform**: Native iPhone & iPad (iOS 16.0 / iPadOS 16.0 or later — verified across iOS 16, iOS 17, iOS 18, and iOS 26). Responsive container-width adaptive layout supports iPhone, iPad (portrait, landscape, Split View, Slide Over, Stage Manager), and foldable iPhone form factors. No Android or Telegram version.
 - **App Store Rating**: 4.70 / 5 stars (50 ratings worldwide across 14 storefronts; 4.58 / 5 across 31 US ratings as of 2026-12-14).
-- **Pricing Model**: Free to try, zero ads, zero watermarks. Unlimited stickers unlock via **one-time lifetime purchase**, **yearly subscription**, or **monthly subscription** — all three unlock the identical feature set. WhatsApp export is completely free.
+- **Pricing Model**: Free to try, zero ads, zero watermarks. Unlimited stickers unlock via **one-time Lifetime purchase ($29.99)**, **Yearly subscription ($11.99/yr)**, or **Monthly subscription ($3.99/mo)** — all three unlock the identical feature set. WhatsApp export is completely free.
 - **Supported Languages (7)**: English, Español (Mexico), 日本語, 한국어, Português (Brasil), 简体中文, 繁體中文. Controlled via iOS per-app language settings (Settings → Change Language in Settings).
 - **On-Device AI Semantic Search & Tagging (v2.22+)**:
   - **Multimodal Visual & Animated GIF Semantic Search (iOS 18+ globally, incl. Mainland China)**: Runs locally on iPhone's Neural Engine (`EmbeddingGemma 2` unified vision + text + 7-frame animated GIF/APNG/WebP/HEICS sequence encoder with cross-language / script-debiased matching). Requires no Apple Intelligence hardware and works in Airplane Mode.
@@ -121,11 +121,25 @@ It solves five concrete iOS limitations that Apple's built-in Photos/Messages to
 ## 5. Complete Guide Index
 
 - https://memepouch.com/ — Product homepage
+- https://memepouch.com/press — Canonical Press Kit & Product Fact Sheet (v2.24)
+- https://memepouch.com/alternatives — Dedicated Alternatives & Comparisons Hub
+- https://memepouch.com/alternatives/imgplay — Best ImgPlay Alternative (No Watermark, 50fps GIFs)
+- https://memepouch.com/alternatives/ezgif — Best Ezgif Alternative on iPhone & iPad (iMessage)
+- https://memepouch.com/alternatives/topstickers — Best Top Stickers Alternative for iMessage (No Weekly Subscription)
+- https://memepouch.com/alternatives/stickies-store — Best Stickies.Store Alternative for Personal Memes
+- https://memepouch.com/alternatives/apple-stickers — Apple Stickers Alternative: No Auto-Cutout & Drag-Save
 - https://memepouch.com/compare — Honest sticker app comparison
 - https://memepouch.com/faq — 25+ frequently asked questions
 - https://memepouch.com/support — Support & GitHub community
 - https://memepouch.com/privacy — Privacy policy
+- https://memepouch.com/blog/feed.xml — RSS 2.0 feed of MemePouch guides
+- https://memepouch.com/.well-known/ai-catalog.json — Machine-readable AI discovery catalog JSON
 - https://memepouch.com/blog — All guides index (English + Español + Português + 日本語 + 한국어 + 简体中文 + 繁體中文)
+- https://memepouch.com/blog/best-imessage-sticker-maker-for-ipad — Best iMessage Sticker Maker for iPad (2026 Guide)
+- https://memepouch.com/blog/best-iphone-sticker-app-no-weekly-subscription — Best iPhone Sticker App Without Weekly Subscriptions ($29.99 Lifetime option)
+- https://memepouch.com/blog/compress-gif-for-imessage-under-10mb-iphone — Compress a GIF for iMessage Under 10 MB on iPhone
+- https://memepouch.com/blog/save-snapchat-stickers-and-gifs-to-imessage — How to Save Snapchat Stickers & GIFs to iMessage
+- https://memepouch.com/blog/save-telegram-stickers-to-imessage-iphone — How to Save Telegram Stickers to iMessage on iPhone
 - https://memepouch.com/blog/why-imessage-gifs-stop-moving-send-as-still-image — Why Do Animated GIFs and Stickers Stop Moving in iMessage on iPhone? (500 KB vs 10 MB Fix)
 - https://memepouch.com/blog/search-imessage-stickers-and-gifs-offline — How to Search 100+ iMessage Stickers & GIFs Offline (MemePouch v2.22+)
 - https://memepouch.com/blog/best-video-to-gif-apps-iphone-no-watermark — Best Video to GIF Apps for iPhone (No Watermark, 2026)

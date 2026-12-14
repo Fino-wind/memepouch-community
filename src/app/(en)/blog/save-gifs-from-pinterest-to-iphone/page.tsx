@@ -110,20 +110,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
-      />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="Save Pinterest GIFs on iPhone"
         currentHref="/blog/save-gifs-from-pinterest-to-iphone"
       />
@@ -149,13 +136,13 @@ export default function ArticlePage() {
           <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-3">
             Pinterest&apos;s built-in &quot;Download image&quot; option disappears on video Pins or
             saves animated Pins as frozen still frames. To save a real looping Pinterest GIF to your
-            iPhone Camera Roll and iMessage keyboard, use <strong>MemePouch</strong> (a video-to-GIF
+            iPhone Camera Roll and iMessage keyboard, use <strong>MemePouch</strong>{" "}(a video-to-GIF
             converter and private sticker vault for iPhone):
           </p>
           <ul className="space-y-2 text-sm sm:text-base text-slate-800 mb-5 list-disc pl-5">
             <li>
-              <strong>Animated Pinterest GIF / Pin:</strong> Screen-record one loop → crop in Photos
-              → <strong>Share → MemePouch</strong> → trim with <strong>Smart Loop</strong> (up to 50
+              <strong>Animated Pinterest GIF / Pin:</strong>{" "}Screen-record one loop → crop in Photos
+              → <strong>Share → MemePouch</strong> → trim with <strong>Smart Loop</strong>{" "}(up to 50
               fps, &lt;10 MB, no watermark). Send in one tap in iMessage, or long-press →{" "}
               <strong>Save to Photos</strong> for a real animated{" "}
               <code className="text-xs bg-blue-100 px-1 py-0.5 rounded">.gif</code> in Camera Roll.
@@ -170,7 +157,7 @@ export default function ArticlePage() {
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
           Pinterest is packed with aesthetic reaction GIFs, cute cat loops, and captioned memes —
-          until you tap the three dots and realize <strong>Download image</strong> either isn&apos;t
+          until you tap the three dots and realize <strong>Download image</strong>{" "}either isn&apos;t
           there or dumps a frozen single frame into your Photos app. That happens because Pinterest
           re-encodes most moving GIFs as video Pins rather than serving raw{" "}
           <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.gif</code> files to iOS.
@@ -216,25 +203,25 @@ export default function ArticlePage() {
         </h2>
         <ol className="text-slate-700 leading-relaxed mb-6 list-decimal pl-6 space-y-3">
           <li>
-            <strong>Screen-record one full loop:</strong> Open the Pin full-screen in Pinterest,
+            <strong>Screen-record one full loop:</strong>{" "}Open the Pin full-screen in Pinterest,
             swipe down Control Center, tap <strong>Screen Recording</strong>, record 2–5 seconds,
             and stop.
           </li>
           <li>
-            <strong>Crop away Pinterest buttons in Photos:</strong> Open the recording in Apple
+            <strong>Crop away Pinterest buttons in Photos:</strong>{" "}Open the recording in Apple
             Photos, tap <strong>Edit → Crop</strong> to trim to just the artwork or meme, and tap{" "}
             <strong>Done</strong>.
           </li>
           <li>
             <strong>Share to MemePouch &amp; trim with Smart Loop:</strong> Tap{" "}
             <strong>Share → MemePouch</strong>. Drag the Start and End handles to select up to 10
-            seconds, keep <strong>Smart Loop</strong> enabled for automatic 64-bit dHash seam
+            seconds, keep <strong>Smart Loop</strong>{" "}enabled for automatic 64-bit dHash seam
             matching (with Boomerang fallback), and tap <strong>Create GIF Sticker</strong>.
           </li>
           <li>
-            <strong>Send in iMessage or save the real GIF to Photos:</strong> Tap it inside
+            <strong>Send in iMessage or save the real GIF to Photos:</strong>{" "}Tap it inside
             MemePouch&apos;s iMessage drawer for instant one-tap sending. Want an animated{" "}
-            <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.gif</code> in your Camera
+            <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.gif</code>{" "}in your Camera
             Roll too? Long-press it in MemePouch and tap <strong>Save to Photos</strong>.
           </li>
         </ol>
@@ -244,16 +231,16 @@ export default function ArticlePage() {
         </h2>
         <ul className="text-slate-700 leading-relaxed mb-8 list-disc pl-6 space-y-3">
           <li>
-            <strong>Pinterest&apos;s native Download button:</strong> Missing on video Pins, and
+            <strong>Pinterest&apos;s native Download button:</strong>{" "}Missing on video Pins, and
             often saves animated GIFs as flat static images.
           </li>
           <li>
-            <strong>Online Pinterest video downloaders:</strong> Require leaving Pinterest to paste
+            <strong>Online Pinterest video downloaders:</strong>{" "}Require leaving Pinterest to paste
             URLs into ad-heavy pages and hand back an MP4 file that won&apos;t sit inside your
             iMessage sticker keyboard.
           </li>
           <li>
-            <strong>Apple Photos &quot;Add Sticker&quot;:</strong> Refuses MP4 clips and runs
+            <strong>Apple Photos &quot;Add Sticker&quot;:</strong>{" "}Refuses MP4 clips and runs
             forced VisionKit auto-cutout on static Pins, slicing off meme text and borders (
             <Link
               href="/blog/imessage-stickers-without-auto-cutout"
@@ -323,6 +310,19 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/save-gifs-from-pinterest-to-iphone" />
       </article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+      />
+
     </div>
   );
 }

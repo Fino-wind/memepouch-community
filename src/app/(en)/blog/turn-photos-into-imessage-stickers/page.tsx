@@ -62,7 +62,7 @@ export default function ArticlePage() {
             Direct Answer / Full-Frame Stickers in 30s
           </p>
           <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-4">
-            Open <strong>MemePouch</strong>, tap <strong>Import from Photos</strong> (up to 30 images or GIFs at once), or use the Share Sheet from anywhere — your photos become full-frame iMessage stickers with zero forced auto-cutout.
+            Open <strong>MemePouch</strong>, tap <strong>Import from Photos</strong>{" "}(up to 30 images or GIFs at once), or use the Share Sheet from anywhere — your photos become full-frame iMessage stickers with zero forced auto-cutout.
           </p>
         </aside>
 
@@ -114,14 +114,14 @@ export default function ArticlePage() {
         </p>
         <ul className="list-disc pl-6 space-y-3 mb-6 text-slate-700 leading-relaxed">
           <li>
-            <strong>From Photos:</strong> tap &quot;Import from Photos&quot; on the home screen,
+            <strong>From Photos:</strong>{" "}tap &quot;Import from Photos&quot; on the home screen,
             pick up to 30 images or GIFs at once, and they&apos;re added to your library. HEIC
             photos taken on your iPhone are decoded and re-encoded into a sticker-compatible
             format (PNG when possible, JPEG if the PNG would exceed iMessage&apos;s 500 KB
             cap).
           </li>
           <li>
-            <strong>From a video:</strong> tap &quot;Turn a video into a GIF&quot;, pick a clip
+            <strong>From a video:</strong>{" "}tap &quot;Turn a video into a GIF&quot;, pick a clip
             from your library, trim up to 10 seconds, and MemePouch saves it as an animated GIF
             sticker. GIF stickers ship as full-quality Messages attachments (no 500 KB cap) — you
             get sharper, longer clips than Apple&apos;s MSSticker route allows. Trade-off: GIF
@@ -129,11 +129,11 @@ export default function ArticlePage() {
             bubble like a static sticker.
           </li>
           <li>
-            <strong>From the clipboard:</strong> copy an image in Safari, Twitter/X, or any
+            <strong>From the clipboard:</strong>{" "}copy an image in Safari, Twitter/X, or any
             other app, then come back to MemePouch and tap &quot;Paste from Clipboard&quot;.
           </li>
           <li>
-            <strong>From the share sheet:</strong> in any other app showing an image, tap the
+            <strong>From the share sheet:</strong>{" "}in any other app showing an image, tap the
             share button and choose MemePouch. The image is imported in the background and
             ready next time you open Messages.
           </li>
@@ -193,7 +193,7 @@ export default function ArticlePage() {
         <p className="text-slate-700 leading-relaxed mb-6">
           One of the small reasons a dedicated sticker app exists at all is that the photos you
           turn into stickers usually aren&apos;t photos you want polluting your real camera
-          roll. MemePouch has an opt-in <strong>Auto-Delete</strong> setting: after a successful
+          roll. MemePouch has an opt-in <strong>Auto-Delete</strong>{" "}setting: after a successful
           import, iOS prompts you (with its standard confirmation dialog) to move the original
           to your Recently Deleted album. The result is a clean Photos library and a separate,
           focused sticker collection that doesn&apos;t get mixed up with vacation pictures.

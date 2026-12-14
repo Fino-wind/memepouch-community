@@ -66,16 +66,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
-      />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="GIFit Alternative for iPhone"
         currentHref="/blog/gifit-alternative-iphone-imessage"
       />
@@ -99,7 +90,7 @@ export default function ArticlePage() {
             Direct Answer / When to Switch from GIFit
           </p>
           <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-4">
-            <strong>GIFit</strong> is great for one-off, free, no-watermark video-to-GIF exports straight to Photos.
+            <strong>GIFit</strong>{" "}is great for one-off, free, no-watermark video-to-GIF exports straight to Photos.
             If you actually <em>reuse</em> your reaction GIFs in <strong>iMessage</strong> and want{" "}
             <strong>50 fps Smart Loop</strong>, a dedicated <strong>iMessage keyboard drawer</strong>, and{" "}
             <strong>offline AI search</strong> so you never scroll through Photos mid-chat,{" "}
@@ -173,13 +164,13 @@ export default function ArticlePage() {
         </h2>
         <ol className="list-decimal pl-6 space-y-4 mb-6 text-slate-700 leading-relaxed">
           <li>
-            <strong>One-tap iMessage keyboard drawer:</strong> Every GIF you trim is instantly
+            <strong>One-tap iMessage keyboard drawer:</strong>{" "}Every GIF you trim is instantly
             ready inside Messages — tap to insert and the drawer auto-collapses so you just hit
             send. You can still export any GIF to your Camera Roll via <strong>Save to Photos</strong>{" "}
             whenever you need it in Discord, X, or Slack.
           </li>
           <li>
-            <strong>Perceptual Smart Loop (no jump-cut seams):</strong> Instead of eyeballing two
+            <strong>Perceptual Smart Loop (no jump-cut seams):</strong>{" "}Instead of eyeballing two
             slider handles frame by frame, MemePouch runs dHash frame similarity around your endpoint
             to snap onto the cleanest loop, with automatic Boomerang fallback when a clip has no
             natural loop. Read the{" "}
@@ -189,7 +180,7 @@ export default function ArticlePage() {
             .
           </li>
           <li>
-            <strong>Automatic 10 MB iMessage sizing (up to 50 fps):</strong> Apple&apos;s Messages
+            <strong>Automatic 10 MB iMessage sizing (up to 50 fps):</strong>{" "}Apple&apos;s Messages
             attachment pipe caps GIF reliability around 10 MB. MemePouch walks a 7-step ladder from{" "}
             <strong>50 fps</strong> / 600 px down to <strong>10 fps</strong> / 200 px and automatically
             picks the sharpest tier that fits under 10 MB. Check your existing GIFs anytime with our{" "}
@@ -199,7 +190,7 @@ export default function ArticlePage() {
             .
           </li>
           <li>
-            <strong>All your memes in one searchable vault:</strong> Alongside video-to-GIF,
+            <strong>All your memes in one searchable vault:</strong>{" "}Alongside video-to-GIF,
             MemePouch imports Live Photos, full-frame screenshots (no Apple auto-cutout), and
             friends&apos; iMessage stickers — all searchable 100% offline by mood, scene, or text.
           </li>
@@ -230,6 +221,15 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/gifit-alternative-iphone-imessage" />
       </article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+      />
+
     </div>
   );
 }

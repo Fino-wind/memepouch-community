@@ -124,11 +124,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="Make WhatsApp Stickers on iPhone"
         currentHref="/blog/make-whatsapp-stickers-iphone"
       />
@@ -193,7 +189,7 @@ export default function ArticlePage() {
 
         <h3 className="text-xl font-semibold mt-8 mb-3 text-slate-900">2. Tap the WhatsApp button</h3>
         <p className="text-slate-700 leading-relaxed mb-6">
-          In <strong>My Stickers</strong>, tap the <strong>WhatsApp</strong> button next to the
+          In <strong>My Stickers</strong>, tap the <strong>WhatsApp</strong>{" "}button next to the
           library title (it appears once you have 3+ stickers). A picker opens showing your
           whole library.
         </p>
@@ -229,7 +225,7 @@ export default function ArticlePage() {
         <p className="text-slate-700 leading-relaxed mb-6">
           The point of doing it this way instead of a one-shot converter: your memes live in
           one organized library. Import once, and the same sticker is a tap away in the
-          iMessage drawer <em>and</em> exportable to WhatsApp whenever you want. Re-exports of
+          iMessage drawer <em>and</em>{" "}exportable to WhatsApp whenever you want. Re-exports of
           stickers you&apos;ve already converted are instant. When you collect new memes, pull
           up the picker again and ship an updated pack.
         </p>
@@ -250,6 +246,10 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/make-whatsapp-stickers-iphone" />
       </article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+
     </div>
   );
 }

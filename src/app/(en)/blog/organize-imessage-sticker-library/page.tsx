@@ -135,11 +135,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24 prose prose-slate prose-lg">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="Organize Sticker Library"
         currentHref="/blog/organize-imessage-sticker-library"
       />
@@ -162,7 +158,7 @@ export default function ArticlePage() {
           Direct Answer / Fast Sticker Access
         </p>
         <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-4">
-          MemePouch lets you <strong>search 100+ memes &amp; animated GIFs in your own words 100% offline</strong> (in the app and iMessage drawer), add <strong>custom &amp; batch tags</strong>, sort automatically by usage, <strong>Pin to Top</strong>, filter by <strong>All / Images / GIF</strong> or up to 30 <strong>custom categories</strong>, and prevent duplicates with SHA-256 hashing.
+          MemePouch lets you <strong>search 100+ memes &amp; animated GIFs in your own words 100% offline</strong>{" "}(in the app and iMessage drawer), add <strong>custom &amp; batch tags</strong>, sort automatically by usage, <strong>Pin to Top</strong>, filter by <strong>All / Images / GIF</strong> or up to 30 <strong>custom categories</strong>, and prevent duplicates with SHA-256 hashing.
         </p>
       </aside>
 
@@ -197,7 +193,7 @@ export default function ArticlePage() {
       </h2>
       <p className="text-slate-700 leading-relaxed">
         Want exact personal shortcuts? Long-press any sticker — or select multiple stickers in batch
-        mode — and choose <strong>Edit Tags</strong> to add or remove custom tags at once. Opening
+        mode — and choose <strong>Edit Tags</strong>{" "}to add or remove custom tags at once. Opening
         the tag editor on a single sticker also displays a preview of the text already detected
         inside that image so you only need to add tags for your own inside jokes.
       </p>
@@ -248,7 +244,7 @@ export default function ArticlePage() {
         scopes the grid to animated stickers and you can pick without scrolling past static ones.
       </p>
       <p className="text-slate-700 leading-relaxed">
-        Animated stickers also carry a small <strong>GIF</strong> badge in the bottom-right of
+        Animated stickers also carry a small <strong>GIF</strong>{" "}badge in the bottom-right of
         each card — a visual confirm that the sticker will animate when sent, not just sit as a
         still frame.
       </p>
@@ -285,7 +281,7 @@ export default function ArticlePage() {
       <p className="text-slate-700 leading-relaxed">
         Every import runs through an SHA-256 hash of the underlying bytes. If the hash matches
         a sticker already in your library, the import is rejected with a friendly{" "}
-        <em>&quot;This sticker is already in your library&quot;</em> error. So you can
+        <em>&quot;This sticker is already in your library&quot;</em>{" "}error. So you can
         confidently slam-paste from the clipboard, re-share the same meme from a chat, or
         import the same Live Photo twice — MemePouch quietly drops the dupe and your library
         stays clean.
@@ -330,6 +326,10 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/organize-imessage-sticker-library" />
       </article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+
     </div>
   );
 }

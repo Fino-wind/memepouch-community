@@ -1,22 +1,29 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import { buildPageMetadata } from "@/app/_lib/metadata";
-import Link from "next/link";
-import { siteUrl } from "@/app/site";
+import { ORG_ID, WEBSITE_ID, safeJsonLd } from "@/app/_lib/schema";
 import { POSTS } from "@/app/blog/_lib/posts";
+import { siteUrl } from "@/app/site";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/blog",
   title: "MemePouch Guides: iMessage Stickers & Video to GIF",
   description:
-    "Step-by-step iPhone guides on saving TikTok and iMessage stickers, making 50fps looping GIFs without watermarks, fixing sticker cutoff, and WhatsApp packs.",
+    "Step-by-step iPhone & iPad guides on saving TikTok and iMessage stickers, making 50fps looping GIFs without watermarks, fixing cutoff, and WhatsApp packs.",
 });
 
-/**
- * 列表页的结构化数据。之前 /blog 是唯一没有 JSON-LD 可索引页 —— 26 篇文章的
- * 聚合视图对 AI 检索（「有哪些教程」这类问题）和 Google 的集合页判定都有用。
- * ItemList 的 position 顺序 = POSTS 顺序 = 页面展示顺序，别分开维护。
- */
+const EN_POSTS = POSTS.filter((p) => !p.lang);
+
+const LOCALE_GROUPS = [
+  { id: "es", label: "Español", lang: "es", matches: (p: (typeof POSTS)[number]) => p.lang === "es" },
+  { id: "pt-BR", label: "Português (BR)", lang: "pt-BR", matches: (p: (typeof POSTS)[number]) => p.lang === "pt-BR" },
+  { id: "ja", label: "日本語", lang: "ja", matches: (p: (typeof POSTS)[number]) => p.lang === "ja" },
+  { id: "ko", label: "한국어", lang: "ko", matches: (p: (typeof POSTS)[number]) => p.lang === "ko" },
+  { id: "zh-Hans", label: "简体中文", lang: "zh-Hans", matches: (p: (typeof POSTS)[number]) => p.lang === "zh-Hans" },
+  { id: "zh-Hant", label: "繁體中文", lang: "zh-Hant", matches: (p: (typeof POSTS)[number]) => p.lang === "zh-Hant" },
+] as const;
+
 const COLLECTION_LD = {
   "@context": "https://schema.org",
   "@graph": [
@@ -25,16 +32,18 @@ const COLLECTION_LD = {
       "@id": siteUrl("/blog#collection"),
       name: "MemePouch Blog & Guides",
       description:
-        "iPhone guides for iMessage stickers, GIF stickers, sticker cutoff fixes, and WhatsApp sticker packs.",
+        "iPhone & iPad guides for iMessage stickers, GIF stickers, sticker cutoff fixes, offline AI search, and WhatsApp sticker packs.",
       url: siteUrl("/blog"),
-      inLanguage: ["en", "es", "pt-BR", "ja", "ko", "zh-Hans", "zh-Hant"],
+      isPartOf: { "@id": WEBSITE_ID },
+      publisher: { "@id": ORG_ID },
+      inLanguage: "en-US",
       mainEntity: { "@id": siteUrl("/blog#itemlist") },
     },
     {
       "@type": "ItemList",
       "@id": siteUrl("/blog#itemlist"),
-      numberOfItems: POSTS.length,
-      itemListElement: POSTS.map((post, index) => ({
+      numberOfItems: EN_POSTS.length,
+      itemListElement: EN_POSTS.slice(0, 20).map((post, index) => ({
         "@type": "ListItem",
         position: index + 1,
         url: siteUrl(post.href),
@@ -44,54 +53,14 @@ const COLLECTION_LD = {
   ],
 };
 
-/** 按语言分节，空组不渲染 —— 各语种读者不必在长英文列表里翻找。 */
-const SECTIONS = [
-  {
-    id: "en",
-    heading: "English guides",
-    matches: (post: (typeof POSTS)[number]) => !post.lang,
-  },
-  {
-    id: "es",
-    heading: "Español",
-    matches: (post: (typeof POSTS)[number]) => post.lang === "es",
-  },
-  {
-    id: "pt-BR",
-    heading: "Português (Brasil)",
-    matches: (post: (typeof POSTS)[number]) => post.lang === "pt-BR",
-  },
-  {
-    id: "ja",
-    heading: "日本語",
-    matches: (post: (typeof POSTS)[number]) => post.lang === "ja",
-  },
-  {
-    id: "ko",
-    heading: "한국어",
-    matches: (post: (typeof POSTS)[number]) => post.lang === "ko",
-  },
-  {
-    id: "zh",
-    heading: "中文指南（简体 / 繁體）",
-    matches: (post: (typeof POSTS)[number]) =>
-      post.lang === "zh-Hans" || post.lang === "zh-Hant",
-  },
-];
-
 export default function BlogIndexPage() {
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-8">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(COLLECTION_LD) }}
-      />
       <h1 className="text-[1.85rem] sm:text-4xl md:text-5xl font-bold tracking-tight text-ink mb-2.5 leading-tight">
         Blog &amp; Tutorials
       </h1>
       <p className="text-base sm:text-lg text-ink-soft mb-4">
-        Learn how to get the most out of iMessage on iPhone &amp; iPad,
-        organize your memes, and create custom stickers from photos and videos.
+        Step-by-step guides for iMessage stickers, 50fps no-watermark GIFs, offline AI search, and WhatsApp packs on iPhone &amp; iPad.
       </p>
       <AboveFoldCta
         label="Download MemePouch Free"
@@ -99,7 +68,7 @@ export default function BlogIndexPage() {
         location="blog_index_cta"
       />
 
-      <div className="mb-12 rounded-2xl border border-blue-200 bg-blue-50/60 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="mb-10 rounded-2xl border border-blue-200 bg-blue-50/60 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">
             Free Browser Tool · Zero Uploads
@@ -116,58 +85,80 @@ export default function BlogIndexPage() {
         </Link>
       </div>
 
-      {SECTIONS.map((section) => {
-        const posts = POSTS.filter(section.matches);
-        if (posts.length === 0) return null;
-        return (
-          <section key={section.id} className="mb-10" aria-labelledby={`guides-${section.id}`}>
-            <h2
-              id={`guides-${section.id}`}
-              className="text-sm font-bold uppercase tracking-wide text-ink-faint mb-5"
-            >
-              {section.heading}
-            </h2>
-            <div className="space-y-6">
-              {posts.map((post) => (
-                <article
-                  key={post.href}
-                  data-reveal
-                  className="group pouch-card p-8 hover:shadow-lifted hover:-translate-y-0.5 transition-[transform,box-shadow]"
-                  lang={post.lang}
-                >
-                  {post.badge && (
-                    <p
-                      className={`text-xs font-bold uppercase tracking-wide mb-3 ${
-                        post.badge.startsWith("New") ? "text-pouch-deep" : "text-ink-faint"
-                      }`}
-                    >
-                      {post.badge}
-                    </p>
-                  )}
-                  <h3 className="text-2xl font-bold mb-3 leading-snug">
-                    <Link
-                      href={post.href}
-                      className="text-ink hover:text-pouch transition-colors"
-                    >
-                      {post.title}
-                    </Link>
-                  </h3>
-                  <p className="text-ink-soft mb-4 line-clamp-2">{post.description}</p>
+      {/* Compact language index strip so all 24 localized guides remain 1 click away without HTML bloat */}
+      <section aria-labelledby="guides-locales" className="mb-12 rounded-2xl border border-line bg-cream p-5 sm:p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+          <h2 id="guides-locales" className="text-sm font-bold uppercase tracking-wide text-ink-faint">
+            Guides in 6 other languages
+          </h2>
+          <a
+            href={siteUrl("/blog/feed.xml")}
+            className="text-xs font-semibold text-pouch-deep hover:underline"
+          >
+            RSS Feed (XML) →
+          </a>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {LOCALE_GROUPS.map((group) => {
+            const posts = POSTS.filter(group.matches);
+            if (posts.length === 0) return null;
+            return (
+              <div key={group.id} lang={group.lang} className="text-sm">
+                <p className="font-bold text-ink mb-1.5">{group.label}</p>
+                <ul className="space-y-1 text-xs sm:text-sm text-ink-soft">
+                  {posts.map((post) => (
+                    <li key={post.href}>
+                      <Link
+                        href={post.href}
+                        hrefLang={group.lang}
+                        className="text-pouch-deep hover:underline leading-snug"
+                      >
+                        {post.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section aria-labelledby="guides-en" className="mb-10">
+        <h2
+          id="guides-en"
+          className="text-sm font-bold uppercase tracking-wide text-ink-faint mb-5"
+        >
+          English guides ({EN_POSTS.length})
+        </h2>
+        <div className="divide-y divide-line pouch-card overflow-hidden">
+          {EN_POSTS.map((post) => (
+            <article key={post.href} className="px-5 py-4 sm:px-6 sm:py-4.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                <h3 className="text-base sm:text-lg font-bold leading-snug">
                   <Link
                     href={post.href}
-                    className="font-semibold text-pouch-deep hover:text-ink transition-colors"
+                    className="text-ink hover:text-pouch transition-colors"
                   >
-                    {post.cta ?? "Read article"}{" "}
-                    <span className="inline-block group-hover:translate-x-1 transition-transform">
-                      &rarr;
-                    </span>
+                    {post.title}
                   </Link>
-                </article>
-              ))}
-            </div>
-          </section>
-        );
-      })}
+                </h3>
+                {post.badge && (
+                  <span className="text-xs font-semibold text-ink-faint shrink-0">
+                    {post.badge}
+                  </span>
+                )}
+              </div>
+              <p className="text-sm text-ink-soft line-clamp-1">{post.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(COLLECTION_LD) }}
+      />
     </div>
   );
 }

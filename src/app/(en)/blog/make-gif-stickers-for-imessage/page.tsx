@@ -117,11 +117,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="Make GIF Stickers for iMessage"
         currentHref="/blog/make-gif-stickers-for-imessage"
       />
@@ -143,10 +139,10 @@ export default function ArticlePage() {
             Direct Answer / The Working Solution
           </p>
           <p className="text-lg sm:text-xl font-medium text-slate-900 leading-snug mb-3">
-            To make an animated GIF sticker from any video or Live Photo on iPhone without watermarks, import it into <strong>MemePouch</strong> (a video-to-GIF converter and iMessage meme vault for iPhone), trim up to 10 seconds, and tap Create GIF Sticker.
+            To make an animated GIF sticker from any video or Live Photo on iPhone without watermarks, import it into <strong>MemePouch</strong>{" "}(a video-to-GIF converter and iMessage meme vault for iPhone), trim up to 10 seconds, and tap Create GIF Sticker.
           </p>
           <p className="text-slate-800 font-semibold mb-4 text-sm sm:text-base leading-relaxed">
-            <strong>Verdict:</strong> When Apple&apos;s native Live Stickers force aggressive subject-cutouts and compress files down to blurry 500 KB limits, MemePouch is the purpose-built iPhone solution to produce full-frame, uncropped animated GIF stickers up to 50 fps, sending directly from your iMessage keyboard drawer.
+            <strong>Verdict:</strong>{" "}When Apple&apos;s native Live Stickers force aggressive subject-cutouts and compress files down to blurry 500 KB limits, MemePouch is the purpose-built iPhone solution to produce full-frame, uncropped animated GIF stickers up to 50 fps, sending directly from your iMessage keyboard drawer.
           </p>
         </aside>
 
@@ -154,12 +150,12 @@ export default function ArticlePage() {
           iMessage doesn&apos;t have a built-in way to turn an arbitrary video into a GIF sticker. iOS
           17 added &quot;Live Stickers&quot; from Live Photos, but it auto-cuts out the subject (often
           wrong), heavily compresses the result so quality collapses, and won&apos;t touch a regular
-          video. If you want a sharp, full-image GIF sticker from <em>any</em> short clip — a
+          video. If you want a sharp, full-image GIF sticker from <em>any</em>{" "}short clip — a
           screen recording, a movie clip, a Live Photo, a downloaded video — you need a
           dedicated app.
         </p>
         <p className="text-lg text-slate-700 mb-10 leading-relaxed">
-          <strong>MemePouch makes this a 30-second job.</strong> Pick a source, trim up to 10
+          <strong>MemePouch makes this a 30-second job.</strong>{" "}Pick a source, trim up to 10
           seconds, save. The GIF goes straight into your iMessage sticker library and sends as a
           high-quality attachment to any chat. It&apos;s free to try; a one-time
           unlock or subscription gets unlimited stickers.
@@ -227,7 +223,7 @@ export default function ArticlePage() {
         </p>
         <p className="text-slate-700 leading-relaxed mb-4">
           MemePouch makes the opposite trade. GIF stickers send through Apple&apos;s
-          <code className="text-sm bg-slate-100 px-1 rounded mx-1">insertAttachment</code> path
+          <code className="text-sm bg-slate-100 px-1 rounded mx-1">insertAttachment</code>{" "}path
           instead, which doesn&apos;t have the 500 KB cap. The GIF lands in the conversation at the
           quality you actually want. The price: it sends as its own bubble in the chat — it
           doesn&apos;t stick onto someone&apos;s existing message bubble like a static sticker can. For
@@ -243,7 +239,7 @@ export default function ArticlePage() {
         </h2>
         <ul className="text-slate-700 leading-relaxed mb-6 list-disc pl-6 space-y-2">
           <li>
-            <strong>Whole image, no auto-cutout.</strong> Unlike iOS Live Stickers, MemePouch
+            <strong>Whole image, no auto-cutout.</strong>{" "}Unlike iOS Live Stickers, MemePouch
             doesn&apos;t try to remove the background. The whole frame is the sticker — useful for
             anything where the background or text is part of the joke. See the{" "}
             <Link href="/blog/turn-screenshots-into-imessage-stickers" className="text-blue-600 hover:underline">
@@ -252,7 +248,7 @@ export default function ArticlePage() {
             for more on this.
           </li>
           <li>
-            <strong>Save GIF stickers friends send you.</strong> If a friend sent you a GIF
+            <strong>Save GIF stickers friends send you.</strong>{" "}If a friend sent you a GIF
             sticker in iMessage and you want to reuse it, open MemePouch in the iMessage drawer
             below the chat, then long-press the sticker and drag it straight down onto the grid.
             MemePouch keeps the animation intact. See the{" "}
@@ -262,7 +258,7 @@ export default function ArticlePage() {
             .
           </li>
           <li>
-            <strong>Filter by GIFs.</strong> Both the main app and the iMessage extension have a
+            <strong>Filter by GIFs.</strong>{" "}Both the main app and the iMessage extension have a
             built-in filter at the top of the grid — All / Images / GIFs. Useful once your
             library grows.
           </li>
@@ -331,6 +327,10 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/make-gif-stickers-for-imessage" />
       </article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+
     </div>
   );
 }

@@ -110,20 +110,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
-      />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="Save Discord GIFs & Stickers to iMessage"
         currentHref="/blog/save-discord-gifs-and-stickers-to-imessage"
       />
@@ -149,19 +136,19 @@ export default function ArticlePage() {
           <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-3">
             Starring a GIF in Discord only saves it inside Discord, and Discord&apos;s server
             stickers and animated Nitro emotes have no native export to iMessage on iPhone. Move
-            them into your iMessage keyboard in seconds with <strong>MemePouch</strong> (a private
+            them into your iMessage keyboard in seconds with <strong>MemePouch</strong>{" "}(a private
             meme vault and video-to-GIF converter for iPhone):
           </p>
           <ul className="space-y-2 text-sm sm:text-base text-slate-800 mb-5 list-disc pl-5">
             <li>
-              <strong>Animated Discord GIF / Nitro sticker:</strong> Screen-record one loop in
+              <strong>Animated Discord GIF / Nitro sticker:</strong>{" "}Screen-record one loop in
               Discord → crop in Photos → <strong>Share → MemePouch</strong> → trim with{" "}
-              <strong>Smart Loop</strong> (up to 50 fps, &lt;10 MB, no watermark) → send from your
+              <strong>Smart Loop</strong>{" "}(up to 50 fps, &lt;10 MB, no watermark) → send from your
               iMessage drawer (or long-press → <strong>Save to Photos</strong> for a real{" "}
               <code className="text-xs bg-blue-100 px-1 py-0.5 rounded">.gif</code>).
             </li>
             <li>
-              <strong>Static Discord meme / server sticker:</strong> Screenshot → crop in the iOS
+              <strong>Static Discord meme / server sticker:</strong>{" "}Screenshot → crop in the iOS
               preview → <strong>Share → MemePouch</strong> → Delete Screenshot. Or import a saved
               transparent PNG directly to keep true alpha transparency without Apple&apos;s white
               box.
@@ -234,8 +221,8 @@ export default function ArticlePage() {
             <strong>Smart Loop</strong> enabled, and tap <strong>Create GIF Sticker</strong>.
           </li>
           <li>
-            Open Messages → <strong>MemePouch</strong> in the iMessage drawer to send in one tap
-            forever (or long-press inside MemePouch → <strong>Save to Photos</strong> for a real
+            Open Messages → <strong>MemePouch</strong>{" "}in the iMessage drawer to send in one tap
+            forever (or long-press inside MemePouch → <strong>Save to Photos</strong>{" "}for a real
             Camera Roll <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.gif</code>).
           </li>
         </ol>
@@ -264,7 +251,7 @@ export default function ArticlePage() {
         </h2>
         <p className="text-slate-700 leading-relaxed mb-8">
           Discord users are used to typing a quick keyword like <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">skull</code>{" "}
-          or <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">catstare</code> to pull up
+          or <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">catstare</code>{" "}to pull up
           an emote instantly. Inside MemePouch v2.22, you can add custom tags (single or batch) to
           any sticker or GIF — and on-device AI also matches moods, animated motion, and text inside
           memes 100% offline inside the iMessage drawer (
@@ -328,6 +315,19 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/save-discord-gifs-and-stickers-to-imessage" />
       </article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
+      />
+<script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+      />
+
     </div>
   );
 }

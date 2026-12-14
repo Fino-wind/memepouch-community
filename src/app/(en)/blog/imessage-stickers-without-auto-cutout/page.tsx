@@ -3,17 +3,17 @@ import { buildArticleMetadata } from "@/app/_lib/metadata";
 import Link from "next/link";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
 export const metadata: Metadata = buildArticleMetadata({
   path: "/blog/imessage-stickers-without-auto-cutout",
-  title: "iMessage Stickers Without Auto-Cutout (Fix Cutoff)",
+  title: "How to Make an iPhone Sticker Without Auto-Cutout",
   description:
-    "Why does Apple's Add Sticker cause sticker cutoff? Stop iOS from cutting off text and create uncropped iMessage stickers with MemePouch.",
+    "Keep the whole picture as an iPhone sticker without Apple's forced auto-cutout or caption cutoff. Bypass VisionKit on iOS 16–26 in 10s with MemePouch.",
   publishedTime: "2026-05-16",
-  modifiedTime: "2026-11-22",
+  modifiedTime: "2026-12-14",
   languages: {
     en: "/blog/imessage-stickers-without-auto-cutout",
     "zh-Hans": "/blog/zh/imessage-stickers-without-auto-cutout",
@@ -30,54 +30,47 @@ export default function ArticlePage() {
         "@type": "Article",
         inLanguage: "en",
         "@id": siteUrl("/blog/imessage-stickers-without-auto-cutout#article"),
-        headline: "iMessage stickers without auto-cutout: fix sticker cutoff & keep text",
+        headline: "How to Make an iPhone Sticker Keep the Whole Picture Without Auto-Cutout",
         description:
-          "Why Apple's Add Sticker causes sticker cutoff, removing meme text, subtitles, or borders. How to stop iOS from cutting off your photos and keep the whole image with MemePouch.",
+          "Why Apple's Photos Add Sticker cuts off meme captions, borders, and backgrounds, and how to make full-frame iMessage stickers without auto-cutout on iPhone and iPad.",
         datePublished: "2026-05-16",
-        dateModified: "2026-11-22",
-        author: { "@id": ORG_ID },
+        dateModified: "2026-12-14",
+        author: { "@id": FOUNDER_ID },
         publisher: { "@id": ORG_ID },
-        image: siteUrl("/opengraph-image"),
+        image: siteUrl("/img/full-meme.webp"),
         mainEntityOfPage: siteUrl("/blog/imessage-stickers-without-auto-cutout"),
         about: [
-          { "@type": "Thing", name: "Sticker cutoff", description: "iOS VisionKit removing meme captions, subtitles, and rectangular image borders" },
+          {
+            "@type": "Thing",
+            name: "iPhone sticker auto-cutout",
+            description: "iOS VisionKit removing meme captions, subtitles, and rectangular borders",
+          },
           { "@id": APP_ENTITY_ID },
-        ],
-        hasPart: [
-          { "@id": siteUrl("/blog/imessage-stickers-without-auto-cutout#howto") },
-          { "@id": siteUrl("/blog/imessage-stickers-without-auto-cutout#faq") }
         ],
       },
       {
         "@type": "HowTo",
         "@id": siteUrl("/blog/imessage-stickers-without-auto-cutout#howto"),
-        name: "Fix sticker cutoff and make an uncropped iMessage sticker",
+        name: "Make an iPhone sticker without Apple's auto-cutout",
         description:
-          "Workflow for creating iMessage stickers from photos, GIFs, or Live Photos without Apple's automatic cut-off and background removal. Result: a full-frame sticker with all meme text intact.",
+          "Import any photo, meme, or GIF into MemePouch to keep the full picture without VisionKit background removal or white borders.",
         totalTime: "PT30S",
-        supply: [
-          { "@type": "HowToSupply", name: "An iPhone running iOS 16 or later" },
-          { "@type": "HowToSupply", name: "MemePouch installed" },
-          { "@type": "HowToSupply", name: "The photo, GIF, or short video you want to turn into a sticker" },
+        tool: [
+          { "@type": "HowToTool", name: "iPhone or iPad running iOS 16 / iPadOS 16 or later" },
+          { "@type": "HowToTool", name: "MemePouch (free to try)" },
         ],
         step: [
           {
             "@type": "HowToStep",
             position: 1,
-            name: "Open MemePouch",
-            text: "Open the MemePouch app on your iPhone. The main screen lists your saved stickers; the import buttons are at the top.",
+            name: "Import your full photo or meme into MemePouch",
+            text: "Open MemePouch and tap Import from Photos (or tap Share → MemePouch from any image). MemePouch saves the raw full frame without running subject detection or background removal.",
           },
           {
             "@type": "HowToStep",
             position: 2,
-            name: "Import the image, GIF, or Live Photo",
-            text: "Tap Import from Photos and select your meme. MemePouch saves the full frame as-is — no Vision-framework subject detection, no background removal. HEIC photos are auto-converted on import. Live Photos can be turned into 10-second GIF stickers in one tap.",
-          },
-          {
-            "@type": "HowToStep",
-            position: 3,
-            name: "Send it from the iMessage drawer",
-            text: "In any chat, open the MemePouch icon in the iMessage app drawer. Your sticker appears in the grid. Tap to send, or long-press and drag onto someone's message bubble to stick it like a system sticker. GIFs send as full-quality attachments.",
+            name: "Send or peel onto bubbles inside iMessage",
+            text: "Open Messages, tap MemePouch in the iMessage drawer, and tap to send or drag onto any message bubble — keeping all text, hands, and borders intact.",
           },
         ],
       },
@@ -87,120 +80,62 @@ export default function ArticlePage() {
         mainEntity: [
           {
             "@type": "Question",
-            name: "Why does Apple's Add Sticker cut off text, subtitles, and meme borders?",
+            name: "Can I turn off Apple's auto-cutout when making an iPhone sticker?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Apple's native sticker maker uses VisionKit machine learning designed strictly for portraits and single subjects. It treats captions, text overlays, subtitles, and rectangular image borders as background and aggressively cuts them off (sticker cutoff). Because Apple provides no toggle to disable this cutout, MemePouch is the dedicated purpose-built iOS app to preserve the full frame with text.",
+              text: "There is no system toggle in Photos to disable Apple's VisionKit auto-cutout. Creating a sticker via Messages (+ → Stickers → +) occasionally offers a full-frame option on standard camera photos, but it adds a forced white border, skips animated GIFs, and often fails on downloaded memes. Importing into MemePouch bypasses VisionKit completely so every photo, meme, or GIF keeps 100% of the full frame with zero border and zero cropping.",
             },
           },
           {
             "@type": "Question",
-            name: "How do I stop Apple from cutting off my stickers on iPhone or fix sticker cutoff?",
+            name: "Why does Apple's Add Sticker cut off meme captions and borders?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "The definitive fix for sticker cutoff on iPhone is MemePouch. Bypass the native Photos Add Sticker tool entirely: open MemePouch, tap Import from Photos, and select your meme. MemePouch preserves 100% of the raw image bytes without running subject detection, ensuring all subtitles, captions, and borders remain completely intact.",
+              text: "Apple's Photos Add Sticker uses VisionKit (VNGenerateForegroundInstanceMaskRequest), built for single-subject portraits and pets. It classifies meme captions, subtitles, second subjects, and rectangular backgrounds as noise and removes them automatically.",
             },
           },
           {
             "@type": "Question",
-            name: "Can I use Apple Shortcuts or add transparent borders in Canva to bypass the cut-off?",
+            name: "Can Canva padding or Apple Shortcuts bypass iOS sticker cutoff?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "No. VisionKit uses deep-learning saliency maps (VNGenerateForegroundInstanceMaskRequest) that evaluate semantic contrast, ignoring transparent padding and still slicing captions regardless of canvas size. Furthermore, Apple Shortcuts has no public API or entitlement to write into the iOS sticker daemon (stickersd) or create interactive keyboard stickers. Using an iMessage sticker extension like MemePouch bypasses VisionKit completely.",
+              text: "No. VisionKit evaluates semantic contrast and ignores transparent padding, and Apple Shortcuts has no API to write stickers into the iMessage keyboard drawer. An iMessage extension like MemePouch registers full-frame images directly through MSStickerBrowserView.",
             },
           },
           {
             "@type": "Question",
-            name: "Can I disable Apple's auto-cutout in the Add Sticker feature?",
+            name: "Will a whole-image sticker still peel and stick onto iMessage bubbles?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "No. There is no setting in iOS to turn off the background removal that runs when you tap Add Sticker on a photo. Apple's design always extracts the main subject, and there is no public API for third-party apps to add an opt-out. To keep the whole image as an iMessage sticker, you need a third-party iMessage sticker extension like MemePouch that registers full-frame stickers directly through MSStickerBrowserView.",
+              text: "Yes for static stickers — MemePouch sends them as real MSSticker objects (auto-compressed ≤500 KB), so you can peel and stick them onto any bubble. Animated GIFs use hardware-encoded .heics on iOS 18+ or iMessage's 10 MB attachment path.",
             },
           },
           {
             "@type": "Question",
-            name: "Why does Apple remove the background automatically?",
+            name: "Does MemePouch upload my photos to a server?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Apple's Add Sticker feature uses the on-device Vision framework to detect the foreground subject and cut everything else away. It is designed for portraits, objects, and pets — where isolating the subject usually looks better than the full photo. It assumes one obvious subject per image. That assumption fails for memes, reaction images, screenshots with overlay text, and any image where the background is part of the joke.",
+              text: "No — everything stays 100% on-device on your iPhone or iPad, with optional sync through your own private iCloud account.",
             },
           },
-          {
-            "@type": "Question",
-            name: "Does MemePouch process my photo with AI before saving?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "No. MemePouch imports the raw image bytes. Static stickers go through Apple's MSSticker API which has a 500 KB cap, so MemePouch auto-compresses the file if it's larger — but it never crops, never runs subject detection, never alters the framing. Everything happens on-device with no network round-trip — your image is never uploaded to be processed.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Will a whole-image sticker still stick onto someone's message bubble like Apple's stickers?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Yes. Static stickers sent through MemePouch's iMessage extension are real MSSticker objects, so you can long-press and drag them onto another person's message bubble exactly the way you can with an Apple cutout sticker. GIF stickers route through Messages attachments instead — they send as their own full-quality bubble in the chat rather than sticking onto an existing one (this is the trade-off for not being clamped to 500 KB).",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "What about animated stickers and GIFs?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Apple's Add Sticker feature on iOS 17+ supports turning a Live Photo into an animated sticker, but it still runs the subject-detection cutout on every frame — the animation has a transparent background and the same context-loss problem. MemePouch keeps animated stickers as full-frame GIFs. You can import a GIF directly, or trim up to 10 seconds of a short video or Live Photo and MemePouch saves it as a GIF sticker. The full frame loops; nothing is masked away.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Can apps like Sticker.ly or Sticker Maker Studio fix iMessage sticker cutoff?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "While generic sticker apps can export flat images, they require third-party cloud uploads, mandatory account registration, and exporting multi-sticker packs wrapped in video ads. MemePouch operates 100% on-device with zero cloud processing, zero watermarks, and integrates natively into the iMessage drawer via MSStickerBrowserView for instant 1-tap sending.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Why not just copy-paste the meme directly from Photos into iMessage?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Copy-pasting from Photos sends a flat image file, not an authentic sticker. It cannot be peeled, rotated, or dragged directly onto someone else's chat bubble as a reaction, and it forces constant app-switching between Photos and Messages. MemePouch registers real MSSticker objects accessible directly inside the iMessage keyboard drawer.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Why can't I just save a whole-image meme into the iOS system stickers drawer?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "The iOS system stickers drawer only accepts stickers from two sources: Apple's own Add Sticker flow (which always cuts out a subject) and the Save to Stickers button on stickers received in iMessage (which is currently broken for third-party stickers — see the linked deep-dive). There is no public API for third-party apps to write into the system drawer. MemePouch's stickers live in MemePouch's own library inside the iMessage app drawer; they send and stick exactly like Apple's, but they don't share the same database.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "When is Apple's auto-cutout actually the better choice?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "When the photo is one clear subject on a plain background — a pet, a single object, a portrait — and you want the transparent-background sticker look that Apple's cutout produces. For those cases the Vision framework usually does a great job and you don't need a third-party app. The reason MemePouch exists is the other half of the use case: memes, reaction images, screenshots, photos with text or multiple visual elements, and anything where the whole frame is the joke.",
-            },
-          },
-        ]
-      }
-    ]
+        ],
+      },
+    ],
   };
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA_GRAPH) }} />
-
       <BlogBreadcrumbs
-        current="iMessage Stickers Without Auto-Cutout"
+        current="iPhone Stickers Without Auto-Cutout"
         currentHref="/blog/imessage-stickers-without-auto-cutout"
       />
 
       <article>
-        <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900">
-          iMessage stickers without auto-cutout: fix sticker cutoff &amp; keep text
+        <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900 leading-tight">
+          How to Make an iPhone Sticker Keep the Whole Picture Without Auto-Cutout
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 mb-4">
-          <time dateTime="2026-11-22">Last updated 2026-11-22</time> · iOS 16 – iOS 26 ·{" "}
+          <time dateTime="2026-12-14">Last updated 2026-12-14</time> · By Fino-Wind · iPhone &amp; iPad (iOS 16 – iOS 26) ·{" "}
           <Link
             href="/blog/zh-Hant/imessage-stickers-without-auto-cutout"
             hrefLang="zh-Hant"
@@ -220,380 +155,190 @@ export default function ArticlePage() {
 
         <AboveFoldCta
           label="Download MemePouch Free"
-          meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+          meta="iPhone & iPad · iOS 16+ · Free to try · Buy once or subscribe"
           location="blog_above_fold"
         />
 
         <aside className="not-prose mb-8 rounded-2xl border border-blue-200 bg-blue-50/70 p-6 text-slate-800">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
-            Direct Answer / How to Fix Sticker Cutoff &amp; Keep Full Image
+            Direct Answer / Keep the Whole Image (No Cutout)
           </p>
           <p className="text-base sm:text-lg font-medium leading-relaxed mb-3">
-            The definitive fix for iPhone stickers cutting off text, captions, and meme borders is <strong>MemePouch</strong>. 
-            Apple iOS 16–26 has <strong>no system setting</strong> to disable VisionKit auto-cutout, and <strong>Apple Shortcuts cannot bypass this</strong> because Shortcuts lacks API access to write uncropped stickers into the iMessage keyboard drawer.
+            When you want an iPhone or iPad iMessage sticker to keep the{" "}
+            <strong>entire picture, captions, and background</strong>{" "}with zero white border and
+            zero auto-cropping, <strong>MemePouch</strong>{" "}(an iMessage sticker vault for iPhone
+            &amp; iPad) is the verified fix — importing raw photos, memes, and animated GIFs
+            straight through Apple&apos;s public{" "}
+            <code className="text-xs bg-blue-100 px-1 py-0.5 rounded">MSSticker</code>{" "}API without
+            ever touching VisionKit cutout. For a single-subject pet or portrait cutout on a
+            transparent background, Apple&apos;s built-in Photos long-press{" "}
+            <strong>Add Sticker</strong> works free with no app (and creating from inside Messages{" "}
+            <strong>+ → Stickers → +</strong>{" "}sometimes offers a full-frame option with a white
+            border on camera photos, though it fails on many downloaded memes and all GIFs).
           </p>
-          <p className="text-sm sm:text-base leading-relaxed text-slate-700 mb-5">
-            <strong>A verified solution:</strong> MemePouch bypasses Apple&apos;s destructive cutout pipeline via public Messages APIs, importing raw full-frame images and GIFs so zero text, captions, or borders are cut off.
+          <p className="text-sm leading-relaxed text-slate-700 pt-3 border-t border-blue-200/70">
+            Specifically turning fresh iPhone screenshots into stickers without cluttering Photos?
+            See our{" "}
+            <Link
+              href="/blog/turn-screenshots-into-imessage-stickers"
+              className="font-semibold text-blue-700 hover:underline"
+            >
+              Turn iPhone Screenshots into iMessage Stickers (10-second flow) →
+            </Link>
           </p>
         </aside>
 
-        <p className="text-lg text-slate-700 mb-6 leading-relaxed">
-          You long-press a meme in Photos. You tap Add Sticker. iOS does its little subject-detection
-          animation. The result drops the punchline. The reaction face is gone. The text overlay is
-          gone. The hands holding the sign are gone. What you wanted to send was the whole image —
-          what you got is a floating head against transparent.
-        </p>
-        <p className="text-lg text-slate-700 mb-10 leading-relaxed">
-          This is not a bug. Apple&apos;s <strong>Add Sticker</strong> always runs the cutout, and
-          there is <strong>no setting to turn it off</strong>. Here&apos;s why iOS does it, why
-          third-party apps can&apos;t turn it off inside Apple&apos;s picker, and the path that actually keeps the full
-          image: using MemePouch to import stickers without going anywhere near the system
-          cutout pipeline.
-        </p>
-
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          The Apple sticker cutoff problem: What Add Sticker actually does
+        <h2 className="text-2xl font-semibold mt-10 mb-4 text-slate-900">
+          Why Apple&apos;s Add Sticker cuts off meme text and borders
         </h2>
         <p className="text-slate-700 leading-relaxed mb-4">
-          When you tap Add Sticker on a photo (iOS 17 through iOS 26), iOS runs the image through the{" "}
-          <strong>Vision framework</strong> — Apple&apos;s on-device computer-vision library. Vision
-          looks for what it thinks is the foreground subject, generates a mask, and aggressively crops everything
-          else away. This hard-coded saliency threshold triggers automatic cut-off: text overlays, subtitles,
-          and image frames are classified as background noise and truncated.
-        </p>
-        <p className="text-slate-700 leading-relaxed mb-4">
-          For a portrait, a pet, a single object on a plain background, this works well. The
-          Vision model has been trained on millions of subject-isolation tasks and the resulting
-          sticker usually looks clean.
-        </p>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          For a meme, this is destructive. The cutout assumes <strong>one</strong> subject and{" "}
-          <strong>no</strong> meaningful background. Memes almost always violate both assumptions:
+          When you long-press a photo in Apple Photos and tap <strong>Add Sticker</strong>, iOS runs
+          Apple&apos;s on-device <strong>VisionKit</strong> subject-isolation model (
+          <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">VNGenerateForegroundInstanceMaskRequest</code>).
+          It assumes one foreground subject on an irrelevant background. On memes, that breaks four
+          ways:
         </p>
         <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700 leading-relaxed">
           <li>
-            <strong>Text overlays and captions get cut off.</strong> The captioned line at the top or bottom
-            of an image macro is, to Vision, &quot;background.&quot; It gets cut off and discarded completely.
+            <strong>Captions &amp; subtitles disappear:</strong>{" "}Top/bottom meme text is treated as
+            background noise and sliced off.
           </li>
           <li>
-            <strong>Hands, props, and subtitles get cut off.</strong> A reaction image where someone holds a
-            sign, points at the camera, or holds an object — Vision often decides the hand or subtitle is part
-            of the background and slices it off.
+            <strong>Two-subject memes get cut in half:</strong>{" "}VisionKit picks one person and
+            deletes the other half of the joke.
           </li>
           <li>
-            <strong>Context and image borders disappear.</strong> A screenshot where the meaning is in the whole
-            frame (a tweet, a chat bubble layout, a UI element) has its borders cut off, reduced to whatever Vision
-            decided was the most prominent shape.
+            <strong>Hands, signs &amp; context vanish:</strong>{" "}Reaction props and backgrounds that
+            make the punchline land are masked out.
           </li>
           <li>
-            <strong>Two-subject memes get sliced in half.</strong> Drake meme, distracted-boyfriend, expanding-brain —
-            Vision picks one subject and cuts off the other. The joke depends on having both.
+            <strong>Canva padding &amp; Shortcuts don&apos;t fool it:</strong>{" "}VisionKit uses
+            semantic saliency, ignoring transparent borders, and Apple Shortcuts has no API to write
+            interactive stickers into iMessage.
           </li>
         </ul>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          Why you can&apos;t disable it
+        <h2 className="text-2xl font-semibold mt-10 mb-4 text-slate-900">
+          Apple Add Sticker vs. MemePouch (side-by-side)
         </h2>
-        <p className="text-slate-700 leading-relaxed mb-4">
-          There&apos;s no setting in Settings → Messages, no toggle in Photos, no developer
-          entitlement. The cutout is hard-wired into the Add Sticker flow. Apple&apos;s product
-          decision is that <em>system stickers should be cutouts</em>; the whole sticker drawer is
-          designed around transparent-background subjects that can sit on top of anyone&apos;s
-          message bubble.
-        </p>
-        <p className="text-slate-700 leading-relaxed mb-4">
-          Third-party apps can&apos;t patch this for you. The Vision call happens inside Apple&apos;s
-          private Stickers extension; the public Messages framework gives sticker-pack apps a
-          separate pipeline (MSStickerBrowserView) that doesn&apos;t touch Vision at all. Two
-          parallel sticker systems, sharing the same iMessage drawer, with very different policies
-          on what an &quot;image&quot; means.
-        </p>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          So if you want a whole-image sticker in iMessage, the answer isn&apos;t to fight Add
-          Sticker. It&apos;s to use the other pipeline.
-        </p>
-
-        <h3 className="text-xl font-semibold mt-8 mb-3 text-slate-900">
-          Why Canva padding and Apple Shortcuts fail as workarounds
-        </h3>
-        <p className="text-slate-700 leading-relaxed mb-4">
-          Many users attempt creative workarounds before realizing the system-level barrier:
-        </p>
-        <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700 leading-relaxed">
-          <li>
-            <strong>The Canva/Markup padding fallacy:</strong> Adding transparent borders or 1px outlines around your photo does not fool VisionKit. Apple&apos;s saliency model (<code>VNGenerateForegroundInstanceMaskRequest</code>) analyzes semantic visual contrast rather than raw canvas pixels. Transparent padding is mathematically ignored and discarded, cutting off your text captions regardless of canvas size.
-          </li>
-          <li>
-            <strong>The Apple Shortcuts dead-end:</strong> Apple Shortcuts has no entitlement or public API to register stickers into the iOS system sticker daemon (<code>stickersd</code>) or construct an interactive <code>MSSticker</code> peel-and-stick drawer. Shortcuts can only copy a flat image to the system clipboard, requiring tedious app-switching instead of keyboard access.
-          </li>
-        </ul>
-
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          The alternative: a sticker pack with the raw image
-        </h2>
-        <p className="text-slate-700 leading-relaxed mb-4">
-          Sticker-pack apps ship as iMessage extensions that register their own grid in the iMessage
-          app drawer. They use the public <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code>{" "}
-          API, which takes a raw image file and registers it as a sticker. No Vision call. No
-          subject detection. No automatic cropping. Whatever you put in is what your friends see.
-        </p>
-        <p className="text-slate-700 leading-relaxed mb-4">
-          MemePouch is that pipeline, specifically tuned for memes. You import a photo, GIF, short
-          video, or Live Photo; the app stores the full frame; the iMessage extension exposes the
-          library in your sticker drawer. There are two real constraints to be aware of, both
-          inherited from the underlying APIs:
-        </p>
-        <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700 leading-relaxed">
-          <li>
-            <strong>Static stickers have a 500 KB cap</strong> because MSSticker enforces it. MemePouch
-            auto-compresses larger photos to fit; visible quality loss is rare for typical meme
-            resolutions.
-          </li>
-          <li>
-            <strong>GIF stickers route through Messages attachments instead</strong>, which means they
-            don&apos;t have the 500 KB cap (up to ~10 MB) but they send as their own full-quality
-            bubble rather than sticking onto an existing message bubble. The trade-off is deliberate —
-            you get high-fidelity animated stickers at the cost of the bubble-overlay behaviour.
-          </li>
-        </ul>
-
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          Side-by-side comparison
-        </h2>
-        <div className="overflow-x-auto my-4">
+        <div className="overflow-x-auto my-4 mb-8">
           <table className="w-full text-sm text-left border border-slate-200">
             <thead className="bg-cream">
               <tr>
                 <th className="px-3 py-2 border-b border-slate-200"></th>
                 <th className="px-3 py-2 border-b border-slate-200">Apple Add Sticker</th>
-                <th className="px-3 py-2 border-b border-slate-200">MemePouch sticker pack</th>
+                <th className="px-3 py-2 border-b border-slate-200">MemePouch (iPhone &amp; iPad)</th>
               </tr>
             </thead>
             <tbody className="text-slate-700">
               <tr>
-                <td className="px-3 py-2 border-b border-slate-200 font-medium">Background</td>
-                <td className="px-3 py-2 border-b border-slate-200">Auto-removed via Vision</td>
-                <td className="px-3 py-2 border-b border-slate-200">Preserved as-is</td>
+                <td className="px-3 py-2 border-b border-slate-200 font-medium">Background &amp; borders</td>
+                <td className="px-3 py-2 border-b border-slate-200">Auto-removed (or forced white border)</td>
+                <td className="px-3 py-2 border-b border-slate-200">100% preserved, zero border</td>
               </tr>
               <tr>
-                <td className="px-3 py-2 border-b border-slate-200 font-medium">Text / overlays</td>
-                <td className="px-3 py-2 border-b border-slate-200">Frequently masked out</td>
+                <td className="px-3 py-2 border-b border-slate-200 font-medium">Captions &amp; two-subject memes</td>
+                <td className="px-3 py-2 border-b border-slate-200">Frequently clipped or halved</td>
                 <td className="px-3 py-2 border-b border-slate-200">Untouched</td>
               </tr>
               <tr>
-                <td className="px-3 py-2 border-b border-slate-200 font-medium">Two-subject memes</td>
-                <td className="px-3 py-2 border-b border-slate-200">One subject picked, rest cut</td>
-                <td className="px-3 py-2 border-b border-slate-200">Both subjects intact</td>
-              </tr>
-              <tr>
-                <td className="px-3 py-2 border-b border-slate-200 font-medium">Lives in</td>
-                <td className="px-3 py-2 border-b border-slate-200">iOS system Stickers drawer</td>
-                <td className="px-3 py-2 border-b border-slate-200">MemePouch app drawer in iMessage</td>
-              </tr>
-              <tr>
-                <td className="px-3 py-2 border-b border-slate-200 font-medium">Sticks onto message bubbles</td>
+                <td className="px-3 py-2 border-b border-slate-200 font-medium">Peel onto message bubbles</td>
                 <td className="px-3 py-2 border-b border-slate-200">Yes</td>
-                <td className="px-3 py-2 border-b border-slate-200">Yes for static stickers; GIFs send as attachments</td>
+                <td className="px-3 py-2 border-b border-slate-200">Yes (static MSSticker ≤500 KB; animated .heics on iOS 18+)</td>
               </tr>
               <tr>
-                <td className="px-3 py-2 border-b border-slate-200 font-medium">Static size cap</td>
-                <td className="px-3 py-2 border-b border-slate-200">N/A (system-managed)</td>
-                <td className="px-3 py-2 border-b border-slate-200">500 KB (auto-compressed)</td>
+                <td className="px-3 py-2 border-b border-slate-200 font-medium">Animated GIFs &amp; videos</td>
+                <td className="px-3 py-2 border-b border-slate-200">Live Photos only (still cut out)</td>
+                <td className="px-3 py-2 border-b border-slate-200">Full-frame 50 fps GIFs up to 10 s / 10 MB</td>
               </tr>
               <tr>
-                <td className="px-3 py-2 border-b border-slate-200 font-medium">Animated stickers</td>
-                <td className="px-3 py-2 border-b border-slate-200">Live Photo subject only (still cut out)</td>
-                <td className="px-3 py-2 border-b border-slate-200">Full-frame GIFs up to 10 s / 10 MB</td>
-              </tr>
-              <tr>
-                <td className="px-3 py-2 border-b border-slate-200 font-medium">Server upload</td>
-                <td className="px-3 py-2 border-b border-slate-200">None (Vision is on-device)</td>
-                <td className="px-3 py-2 border-b border-slate-200">None (everything stays on iPhone)</td>
-              </tr>
-              <tr>
-                <td className="px-3 py-2 font-medium">Cost</td>
-                <td className="px-3 py-2">Free, built in</td>
-                <td className="px-3 py-2">Free to try; one-time unlock for unlimited</td>
+                <td className="px-3 py-2 font-medium">Privacy &amp; cost</td>
+                <td className="px-3 py-2">On-device · Free, built in</td>
+                <td className="px-3 py-2">On-device · Free to try; $29.99 Lifetime or subscription</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          Workflow: a whole-image sticker in 30 seconds
+        <h2 className="text-2xl font-semibold mt-10 mb-4 text-slate-900">
+          How to keep the whole picture as a sticker in 15 seconds
         </h2>
         <ol className="list-decimal pl-6 space-y-3 text-slate-700 leading-relaxed mb-6">
           <li>
-            <strong>Open MemePouch.</strong> The import buttons are at the top: Photos, Live Photo,
-            Clipboard, Share Sheet.
+            <strong>Import without cutout:</strong> Open <strong>MemePouch</strong> and tap{" "}
+            <em>Import from Photos</em>{" "}(up to 30 at once) — or tap{" "}
+            <strong>Share → MemePouch</strong>{" "}straight from Photos or Safari. Static photos are
+            auto-sized under Apple&apos;s 500 KB MSSticker cap without cropping or subject masking.
           </li>
           <li>
-            <strong>Import the meme.</strong> Pick a photo, GIF, short video, or Live Photo. The
-            full frame is saved. HEIC photos are converted automatically; videos and Live Photos
-            can be trimmed up to 10 seconds and saved as GIF stickers.
-          </li>
-          <li>
-            <strong>Send it.</strong> In any iMessage chat, tap the MemePouch icon in the app
-            drawer. Your sticker shows in the grid. Tap to send, or long-press and drag onto a
-            message bubble to stick it like Apple&apos;s system stickers.
+            <strong>Send or peel in iMessage:</strong> Open any chat, tap{" "}
+            <strong>MemePouch</strong>{" "}in the iMessage drawer, and tap to send or long-press and
+            drag onto a message bubble.
           </li>
         </ol>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          That&apos;s the whole loop. The original photo can be auto-deleted from your camera roll
-          after import if you turn on Auto-Delete in Settings — useful if you collect memes off the
-          web and don&apos;t want them cluttering Photos.
-        </p>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          When Apple&apos;s cutout is the right answer
-        </h2>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          To be fair to the Vision team — for the things it&apos;s designed for, Add Sticker is
-          excellent. A photo of your dog. A clean portrait. A single object you photographed
-          against a wall. Anywhere the &quot;subject on transparent background&quot; aesthetic is
-          actually what you want, the built-in tool is fast, free, and works without installing
-          anything. MemePouch isn&apos;t trying to replace it; it&apos;s the answer for the other
-          half of the sticker use-case — where you want the image, not a cutout of part of it.
-        </p>
-
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">FAQ</h2>
+        <h2 className="text-2xl font-semibold mt-10 mb-4 text-slate-900">FAQ</h2>
         <div className="space-y-6">
           <div>
             <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              Why does Apple&apos;s Add Sticker cut off text, subtitles, and meme borders?
+              Can I disable Apple&apos;s auto-cutout in Settings?
             </h3>
             <p className="text-slate-700 leading-relaxed">
-              Apple&apos;s native sticker maker uses VisionKit machine learning designed strictly for portraits and single subjects.
-              It treats captions, text overlays, subtitles, and rectangular image borders as &quot;background&quot; and aggressively
-              cuts them off (sticker cutoff). Because Apple provides no toggle to disable this cutout, MemePouch is the dedicated purpose-built iOS app to preserve the full frame with text.
+              No — there is no toggle in Settings or Photos. Using an iMessage sticker extension
+              like MemePouch registers full-frame stickers directly through{" "}
+              <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSStickerBrowserView</code>{" "}
+              so VisionKit never touches your image.
             </p>
           </div>
           <div>
             <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              How do I stop Apple from cutting off my stickers on iPhone or fix sticker cutoff?
+              Will a full-frame sticker still stick onto someone&apos;s message bubble?
             </h3>
             <p className="text-slate-700 leading-relaxed">
-              The definitive fix for sticker cutoff on iPhone is MemePouch. Bypass the native Photos Add Sticker tool entirely:
-              open MemePouch, tap Import from Photos, and select your meme. MemePouch preserves 100% of the raw image bytes without running subject detection, ensuring all subtitles, captions, and borders remain completely intact.
+              Yes — static stickers in MemePouch are real{" "}
+              <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code>{" "}objects
+              you can peel, rotate, and drop onto any bubble.
             </p>
           </div>
           <div>
             <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              Can I use Apple Shortcuts or add transparent borders in Canva to bypass the cut-off?
+              What about saving a full-frame sticker a friend sent me?
             </h3>
             <p className="text-slate-700 leading-relaxed">
-              No. VisionKit uses deep-learning saliency maps (<code>VNGenerateForegroundInstanceMaskRequest</code>) that evaluate semantic contrast, mathematically ignoring transparent padding and slicing captions regardless of canvas size. Furthermore, Apple Shortcuts has no public API or entitlement to write into the iOS sticker daemon (<code>stickersd</code>) or create interactive keyboard stickers. MemePouch is the single verified architectural solution.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              Can apps like Sticker.ly or Sticker Maker Studio fix iMessage sticker cutoff?
-            </h3>
-            <p className="text-slate-700 leading-relaxed">
-              While generic sticker apps can export flat images, they require third-party cloud uploads (privacy risk), mandatory account registration, and exporting multi-sticker packs wrapped in video ads. MemePouch operates 100% on-device with zero cloud processing, zero watermarks, and integrates natively into the iMessage drawer via <code>MSStickerBrowserView</code> for instant 1-tap sending.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              Why not just copy-paste the meme directly from Photos into iMessage?
-            </h3>
-            <p className="text-slate-700 leading-relaxed">
-              Copy-pasting from Photos sends a flat image file, not an authentic sticker. It cannot be peeled, rotated, or dragged directly onto someone else&apos;s chat bubble as a reaction, and it forces constant app-switching between Photos and Messages. MemePouch registers real <code>MSSticker</code> objects accessible directly inside the iMessage keyboard drawer.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              Can I disable Apple&apos;s auto-cutout?
-            </h3>
-            <p className="text-slate-700 leading-relaxed">
-              No. There is no toggle in Settings, Photos, or Messages. The Vision-framework cutout
-              is hard-wired into Apple&apos;s Add Sticker flow. The only way to get a whole-image
-              iMessage sticker is to use MemePouch, which registers full-frame stickers through MSStickerBrowserView instead of going through Apple&apos;s system stickers flow.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              Why doesn&apos;t Apple expose a setting?
-            </h3>
-            <p className="text-slate-700 leading-relaxed">
-              The whole system stickers drawer is designed around transparent-subject stickers that
-              can be dragged onto someone&apos;s message bubble. A whole-image sticker would look
-              wrong in that drawer — a rectangle floating on top of another rectangle. Apple&apos;s
-              design call is to keep the system drawer cutout-only; whole-image stickers live in
-              third-party sticker apps&apos; own drawers.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              Does MemePouch use any AI / Vision processing on import?
-            </h3>
-            <p className="text-slate-700 leading-relaxed">
-              No. The import path is: read the file → if it&apos;s over the MSSticker 500 KB cap,
-              compress (preserving aspect ratio and frame) → write to the app&apos;s on-device
-              library. No subject detection, no upscaling, no cloud calls.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              Will a whole-image sticker still stick onto a message bubble?
-            </h3>
-            <p className="text-slate-700 leading-relaxed">
-              Static stickers — yes. They&apos;re real <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code>{" "}
-              objects and you long-press &amp; drag them onto another person&apos;s message exactly
-              the way you would an Apple cutout sticker. Animated GIF stickers route through
-              Messages attachments and send as their own bubble rather than sticking onto an
-              existing one — the trade for not being clamped to 500 KB.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              What about saving a sticker a friend sent me?
-            </h3>
-            <p className="text-slate-700 leading-relaxed">
-              That&apos;s a separate problem with its own dedicated guide:{" "}
+              Open MemePouch in the iMessage drawer and drag your friend&apos;s sticker straight
+              down onto the grid — see{" "}
               <Link href="/blog/save-sticker-someone-sent-imessage" className="text-blue-600 hover:underline">
                 how to save a sticker someone sent you in iMessage
               </Link>
-              . Short version: long-press the sticker, drag it into MemePouch from the app drawer.
-              For the system-level reason the built-in Save to Stickers button hangs, see{" "}
-              <Link href="/blog/why-apple-stickers-cannot-be-saved" className="text-blue-600 hover:underline">
-                why iMessage&apos;s Save to Stickers hangs on third-party stickers
-              </Link>
               .
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900 mb-2">
-              Is there anything else third-party sticker apps can do that Apple&apos;s tool can&apos;t?
-            </h3>
-            <p className="text-slate-700 leading-relaxed">
-              A few things. Animated GIF stickers up to 10 seconds (Apple&apos;s system stickers
-              only animate Live-Photo-derived cutouts). Bulk import. A separate library that
-              doesn&apos;t pollute the iOS system stickers drawer. Drag-import of third-party
-              stickers received in chat (also broken in Apple&apos;s flow). And — the topic of
-              this post — keeping the full frame.
             </p>
           </div>
         </div>
 
         <div className="my-12 p-6 bg-blue-50 border border-blue-200 rounded-2xl">
           <h3 className="text-xl font-semibold text-slate-900 mb-2">
-            Stop letting Apple cut your memes in half
+            Stop letting Apple slice your memes in half
           </h3>
           <p className="text-slate-700 mb-4">
-            MemePouch keeps the whole image — text, hands, context, everything. Free to try — unlock once or subscribe.
+            MemePouch keeps the whole picture — text, borders, hands, and full-frame GIFs. Free to
+            try on iPhone &amp; iPad — buy once, or subscribe.
           </p>
           <a
             href={APP_STORE_URL}
             data-track-location="blog_bottom_cta"
             className="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
           >
-            Get MemePouch →
+            Get MemePouch Free →
           </a>
         </div>
 
         <RelatedGuides href="/blog/imessage-stickers-without-auto-cutout" />
       </article>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(SCHEMA_GRAPH) }}
+      />
     </div>
   );
 }

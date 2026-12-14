@@ -32,8 +32,8 @@ export default function PrivacyPolicy() {
 
           <h2 className="text-2xl font-bold text-ink mt-12 mb-4">2. iCloud Sync (on by default)</h2>
           <p className="mb-6">
-            MemePouch keeps your sticker library in sync across your own iPhone and iPad devices using Apple&apos;s CloudKit, in the private database of <strong>your</strong> iCloud
-            account. This is <strong>on by default</strong> and can be switched off at any time in the
+            MemePouch keeps your sticker library in sync across your own iPhone and iPad devices using Apple&apos;s CloudKit, in the private database of <strong>your</strong>{" "}iCloud
+            account. This is <strong>on by default</strong>{" "}and can be switched off at any time in the
             app&apos;s Settings.
           </p>
           <p className="mb-6">

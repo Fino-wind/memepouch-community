@@ -414,7 +414,7 @@ export default function StickerCheckerClient() {
           Drop a sticker, GIF, or video clip here — or tap to choose
         </p>
         <p className="text-sm text-slate-500">
-          Supports PNG, JPEG, WebP, GIF, MP4, MOV · <strong>100% local in your browser</strong> (files never leave your device)
+          Supports PNG, JPEG, WebP, GIF, MP4, MOV · <strong>100% local in your browser</strong>{" "}(files never leave your device)
         </p>
       </div>
 

@@ -3,17 +3,17 @@ import { buildArticleMetadata } from "@/app/_lib/metadata";
 import Link from "next/link";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
 export const metadata: Metadata = buildArticleMetadata({
   path: "/blog/save-sticker-someone-sent-imessage",
-  title: "How to Save a Sticker from iMessage (Someone Sent You)",
+  title: "Save a Sticker Someone Sent You on iMessage (2026 Fix)",
   description:
-    "Apple's Save button works on native cutouts, but hangs on third-party or animated stickers. Drag any friend's sticker into MemePouch in 10 seconds — full quality.",
+    "Long-press Save works on Apple cutouts, but hangs on third-party stickers. Drag any friend's sticker straight into MemePouch in 10s — animation kept.",
   publishedTime: "2026-05-07",
-  modifiedTime: "2026-12-03",
+  modifiedTime: "2026-12-14",
   languages: {
     en: "/blog/save-sticker-someone-sent-imessage",
     "zh-Hans": "/blog/zh/save-imessage-sticker-friend",
@@ -27,12 +27,12 @@ export default function ArticlePage() {
     "@context": "https://schema.org",
     "@type": "Article",
     inLanguage: "en",
-    headline: "Save a Friend's iMessage Sticker (Even When Save to Stickers Hangs)",
+    headline: "How to Save a Sticker Someone Sent You on iMessage (Even When Save Hangs)",
     description:
-      "How to save a sticker a friend sent in iMessage: Apple cutout stickers save via Save to Stickers, while third-party and uncropped meme stickers hang and require dragging into an iMessage sticker app like MemePouch.",
+      "How to save a sticker a friend sent in iMessage: native Apple cutouts save via Save to Stickers, while third-party, full-frame, and animated stickers hang and require dragging straight into MemePouch.",
     datePublished: "2026-05-07",
-    dateModified: "2026-12-03",
-    author: { "@id": ORG_ID },
+    dateModified: "2026-12-14",
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/img/drag-save.webp"),
@@ -44,32 +44,32 @@ export default function ArticlePage() {
     "@type": "HowTo",
     name: "Save an iMessage sticker someone sent you",
     description:
-      "Open MemePouch in the iMessage drawer and drag the sticker straight down onto the grid. Works around iOS's broken Save to Stickers backend.",
+      "Open MemePouch in the iMessage app drawer below the chat and drag your friend's sticker straight down onto the grid — works even when Apple's Save to Stickers hangs.",
     totalTime: "PT10S",
     tool: [
-      { "@type": "HowToTool", name: "iPhone running iOS 16 or later" },
-      { "@type": "HowToTool", name: "MemePouch (free on the App Store)" },
+      { "@type": "HowToTool", name: "iPhone or iPad running iOS 16 / iPadOS 16 or later" },
+      { "@type": "HowToTool", name: "MemePouch (free to try on the App Store)" },
     ],
     step: [
       {
         "@type": "HowToStep",
         position: 1,
-        name: "Open MemePouch in the drawer",
-        text: "Tap the MemePouch icon in the iMessage app drawer below the chat so your sticker library is visible.",
+        name: "Open MemePouch in the iMessage drawer",
+        text: "Tap the MemePouch icon in the iMessage app drawer below the chat so your sticker grid is open.",
         url: siteUrl("/blog/save-sticker-someone-sent-imessage#step-open-drawer"),
       },
       {
         "@type": "HowToStep",
         position: 2,
-        name: "Long-press the sticker",
-        text: "Tap and hold the sticker in the iMessage chat until it detaches from the bubble and follows your finger as a floating preview.",
+        name: "Long-press your friend's sticker",
+        text: "Touch and hold the sticker in the conversation until it detaches into a floating preview under your finger.",
         url: siteUrl("/blog/save-sticker-someone-sent-imessage#step-long-press"),
       },
       {
         "@type": "HowToStep",
         position: 3,
-        name: "Drag straight down into the grid",
-        text: "Drag the floating sticker straight down onto the MemePouch grid and release. The sticker is added to your library with full animation and quality intact.",
+        name: "Drag straight down into the MemePouch grid",
+        text: "Drag the floating sticker straight down onto the MemePouch grid and release. The sticker saves instantly with full animation and quality intact.",
         url: siteUrl("/blog/save-sticker-someone-sent-imessage#step-drop"),
       },
     ],
@@ -84,7 +84,7 @@ export default function ArticlePage() {
         name: "My friend sent me a sticker on iMessage — how do I save it?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "It depends on how the sticker was made. (1) If your friend made it with Apple's built-in Photos cutout or Memoji, long-press the sticker, tap Sticker Details / Emoji Details, and tap Save to Stickers — it saves to Apple's system sticker drawer. (2) If it is a third-party sticker pack, an uncropped full-frame meme, or an animated sticker where Save to Stickers hangs or jumps to the App Store, open MemePouch in the iMessage app drawer, long-press the sticker in the chat, and drag it straight down onto the MemePouch grid to save it permanently with animation intact.",
+          text: "If it is a third-party sticker, full-frame meme, or animated sticker where Apple's Save to Stickers hangs or redirects to the App Store, open MemePouch in the iMessage app drawer, long-press the sticker in chat, and drag it straight down onto the MemePouch grid to save it permanently with animation intact. If your friend sent a native Apple Photos cutout, Genmoji, or Memoji, long-press → Sticker Details / Emoji Details → Save to Stickers works natively.",
         },
       },
       {
@@ -92,39 +92,31 @@ export default function ArticlePage() {
         name: "Why does Save to Stickers hang when I tap it on a friend's sticker?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Apple's built-in Save to Stickers works for Apple-native cutout stickers, but on third-party sticker payloads tapping it launches Apple's StickersUltraExtension and the system sticker daemon (stickersd) drops its XPC connection, causing the save to stall indefinitely. Dragging the sticker into an iMessage extension with a drop target like MemePouch bypasses that stalled system path.",
+          text: "On third-party sticker payloads, tapping Save to Stickers launches Apple's StickersUltraExtension and the iOS sticker daemon (stickersd) drops its XPC connection, causing the save to stall indefinitely. Dragging the sticker into an iMessage extension with a drop target like MemePouch bypasses that stalled system path.",
         },
       },
       {
         "@type": "Question",
-        name: "Do I always need two fingers?",
+        name: "Do I need two fingers to drag a sticker into MemePouch?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "No! The easiest way is simply opening MemePouch in the iMessage drawer first, then dragging the sticker straight down into the grid with one finger. You only use a second finger if you already started holding the sticker before opening the drawer.",
+          text: "No — open MemePouch in the iMessage drawer first so the grid sits below the chat, then drag the sticker straight down with one finger. You only need a second finger if you already started holding the sticker before opening the drawer.",
         },
       },
       {
         "@type": "Question",
-        name: "Does the animation survive the drag?",
+        name: "Does the GIF animation survive the drag?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes. The sticker arrives as raw GIF data; MemePouch stores it without re-encoding. Frame timing and quality match what your friend sent.",
+          text: "Yes. MemePouch saves the incoming animated bytes verbatim without re-encoding, so frame timing and quality match what your friend sent.",
         },
       },
       {
         "@type": "Question",
-        name: "After I save it, how do I send the sticker?",
+        name: "Why doesn't screenshotting a friend's sticker work well?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Open any iMessage chat, tap the MemePouch icon in the iMessage drawer, tap the sticker. The keyboard automatically collapses back to the chat with the sticker in your message bar — hit send. Static stickers can still be dragged onto a message bubble like Apple's system stickers. GIFs send as full-quality attachments.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Will the screenshot trick work?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "No, not really. Screenshots capture the chat bubble, timestamp, sometimes keyboard chrome. Animated stickers become a single still frame. And the result is a Photos image, not a sticker — sending it in another chat means going through Photos picker every time. The drag flow keeps animation and gives you a real sticker.",
+          text: "Screenshots freeze animated stickers into frame 0, capture chat bubbles, and save a flat photo instead of a reusable sticker in your keyboard drawer. Dragging into MemePouch keeps animation and puts it one tap away inside iMessage.",
         },
       },
     ],
@@ -132,10 +124,6 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
-
       <BlogBreadcrumbs
         current="Save an iMessage Sticker Someone Sent You"
         currentHref="/blog/save-sticker-someone-sent-imessage"
@@ -146,7 +134,7 @@ export default function ArticlePage() {
           My Friend Sent Me a Sticker on iMessage — How Do I Save It? (2026)
         </h1>
         <p className="text-xs sm:text-sm text-ink-soft mb-4">
-          <time dateTime="2026-12-03">Last updated 2026-12-03</time> · iPhone (iOS 16 – iOS 26) ·{" "}
+          <time dateTime="2026-12-14">Last updated 2026-12-14</time> · By Fino-Wind · iPhone &amp; iPad (iOS 16 – iOS 26) ·{" "}
           <Link
             href="/blog/zh/save-imessage-sticker-friend"
             hrefLang="zh-Hans"
@@ -166,53 +154,56 @@ export default function ArticlePage() {
 
         <AboveFoldCta
           label="Save Friends' Stickers Free"
-          meta="iPhone · iOS 16+ · Free to try · One-time unlock or subscription"
+          meta="iPhone & iPad · iOS 16+ · Free to try · Buy once or subscribe"
           location="blog_above_fold"
         />
 
         <aside className="not-prose mb-10 rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-purple-50 p-5 sm:p-7 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2">
-            Direct Answer / Two Types of iMessage Stickers
+            Direct Answer / Save Any Received iMessage Sticker
           </p>
-          <p className="text-xs sm:text-sm text-slate-700 bg-white/90 border border-slate-200 rounded-xl px-3.5 py-2.5 mb-3.5 leading-snug">
-            <strong className="text-emerald-700">1. Apple Built-In Cutout / Memoji:</strong>{" "}
-            Long-press → <strong>Sticker Details</strong> → <strong>Save to Stickers</strong> works natively.
+          <p className="text-base sm:text-lg font-medium text-slate-900 leading-snug mb-3">
+            When a friend sends a third-party, full-frame, or animated sticker on iMessage and
+            Apple&apos;s <strong>Save to Stickers</strong> button hangs or opens the App Store,{" "}
+            <strong>MemePouch</strong>{" "}(an iMessage sticker vault for iPhone &amp; iPad) is the
+            verified drag-and-drop fix: open MemePouch in the iMessage drawer, long-press the
+            sticker, and drag it straight down onto the grid to save it permanently with animation
+            intact. For native Apple Photos cutouts, Genmoji, or Memoji, long-press →{" "}
+            <strong>Sticker Details</strong>{" "}(or <strong>Emoji Details</strong>) →{" "}
+            <strong>Save to Stickers</strong> works natively with no extra app.
           </p>
-          <div className="rounded-2xl border-2 border-blue-500 bg-blue-50/50 p-4 shadow-sm mb-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">
-              2. Third-Party / Uncropped / Animated Sticker (Fix)
-            </p>
-            <p className="text-sm text-slate-800 leading-relaxed mb-2.5">
-              Apple&apos;s <strong>Save to Stickers</strong> button hangs or sends you to the App
-              Store. Instead, open <strong>MemePouch</strong> in the iMessage drawer, long-press
-              the sticker, and drag it straight down into the grid — animation &amp; quality stay
-              100% intact.
-            </p>
-            <a
-              href={APP_STORE_URL}
-              data-track-location="blog_direct_answer_card"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:underline"
-            >
-              Get MemePouch Free on App Store →
-            </a>
-          </div>
-          <p className="text-slate-700 font-semibold text-sm sm:text-base leading-relaxed">
-            <strong>Verdict:</strong> When native iOS sticker saving hangs on third-party or
-            uncropped meme stickers due to <code className="text-xs bg-blue-100 px-1 py-0.5 rounded">stickersd</code>{" "}
-            XPC drops, dragging the sticker into <strong>MemePouch</strong> (an iMessage sticker
-            saver and video-to-GIF manager for iPhone) is a reliable, real-device-tested way to
-            save it permanently with full animation intact.
-          </p>
+          <a
+            href={APP_STORE_URL}
+            data-track-location="blog_direct_answer_card"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-700 hover:underline"
+          >
+            Get MemePouch Free on App Store →
+          </a>
         </aside>
 
-        <figure className="not-prose mb-12 rounded-2xl border border-slate-200 bg-slate-900 p-5 sm:p-6 text-white">
+        <figure className="not-prose mb-10 rounded-2xl border border-slate-200 bg-slate-900 p-5 sm:p-6 text-white">
           <div className="grid grid-cols-3 gap-3 sm:gap-5">
             {[
-              { src: "/img/step-menu.webp", n: "1", caption: "iOS Save hangs on 3rd-party stickers", alt: "iMessage long-press menu on a third-party sticker where Save to Stickers hangs" },
-              { src: "/img/drag-save.webp", n: "2", caption: "Drag straight down into MemePouch", alt: "Long-pressing a friend's cat sticker in iMessage and dragging it straight into the MemePouch drawer grid" },
-              { src: "/img/imessage-vault.webp", n: "3", caption: "Saved in your vault — ready to search", alt: "Friend's sticker saved inside the MemePouch iMessage vault with search bar and GIFs ready" },
+              {
+                src: "/img/step-menu.webp",
+                n: "1",
+                caption: "iOS Save hangs on 3rd-party stickers",
+                alt: "iMessage long-press menu on a third-party sticker where Save to Stickers hangs",
+              },
+              {
+                src: "/img/drag-save.webp",
+                n: "2",
+                caption: "Drag straight down into MemePouch",
+                alt: "Long-pressing a friend's cat sticker in iMessage and dragging it straight into the MemePouch drawer grid",
+              },
+              {
+                src: "/img/imessage-vault.webp",
+                n: "3",
+                caption: "Saved in your vault — ready to search",
+                alt: "Friend's sticker saved inside the MemePouch iMessage vault with search bar and GIFs ready",
+              },
             ].map((s) => (
               <div key={s.n} className="text-center">
                 <div className="relative rounded-[1.6rem] bg-white/10 p-1">
@@ -227,231 +218,146 @@ export default function ArticlePage() {
           </div>
         </figure>
 
-        <section aria-labelledby="three-step-summary" className="not-prose mb-12">
-          <h2 id="three-step-summary" className="sr-only">The three-step summary</h2>
+        <section aria-labelledby="three-step-summary" className="not-prose mb-10">
+          <h2 id="three-step-summary" className="text-2xl font-semibold mb-4 text-slate-900">
+            How to save a friend&apos;s sticker in 10 seconds (one finger)
+          </h2>
           <ol className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <li id="step-open-drawer" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="w-9 h-9 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center mb-3">1</div>
+              <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center mb-2.5 text-sm">1</div>
               <h3 className="font-semibold text-slate-900 mb-1">Open MemePouch drawer</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">Tap MemePouch in the iMessage apps bar below the chat so your sticker grid is open.</p>
+              <p className="text-sm text-slate-600 leading-relaxed">Tap MemePouch in the iMessage apps bar below the chat so your grid is already visible.</p>
             </li>
             <li id="step-long-press" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="w-9 h-9 rounded-full bg-purple-100 text-purple-700 font-bold flex items-center justify-center mb-3">2</div>
+              <div className="w-8 h-8 rounded-full bg-purple-100 text-purple-700 font-bold flex items-center justify-center mb-2.5 text-sm">2</div>
               <h3 className="font-semibold text-slate-900 mb-1">Long-press the sticker</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">Hold the sticker in the conversation until it lifts up into a floating preview.</p>
+              <p className="text-sm text-slate-600 leading-relaxed">Hold your friend&apos;s sticker in the chat until it lifts into a floating preview.</p>
             </li>
             <li id="step-drop" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="w-9 h-9 rounded-full bg-pink-100 text-pink-700 font-bold flex items-center justify-center mb-3">3</div>
-              <h3 className="font-semibold text-slate-900 mb-1">Drag down into the grid</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">Drag it straight down into the MemePouch drawer and release. Saved instantly!</p>
+              <div className="w-8 h-8 rounded-full bg-pink-100 text-pink-700 font-bold flex items-center justify-center mb-2.5 text-sm">3</div>
+              <h3 className="font-semibold text-slate-900 mb-1">Drag down onto the grid</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">Drop it onto the MemePouch grid. Saved verbatim — animation &amp; quality intact.</p>
             </li>
           </ol>
+          <p className="text-sm text-slate-600 mt-3 leading-relaxed">
+            Already started holding a sticker before opening the drawer? Keep holding with one
+            finger, tap MemePouch in the iMessage apps bar with another finger, then release.
+          </p>
         </section>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          What happens when you tap Save to Stickers
+        <h2 className="text-2xl font-semibold mt-10 mb-4 text-slate-900">
+          Why Apple&apos;s &quot;Save to Stickers&quot; hangs on third-party stickers
         </h2>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          On iOS 17 through iOS 26, long-pressing a third-party sticker opens the system context menu and,
-          on the Emoji Details / Sticker Details view, you&apos;ll see a Save to Stickers button.
-          The button looks like the same one Apple shows for native Photos cutout stickers. So
-          you tap it.
-        </p>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          Nothing happens. The view stalls. Sometimes you can dismiss it with a swipe; sometimes
-          you have to force-quit Messages. The sticker never lands in your iOS sticker drawer.
-        </p>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          On the system level, tapping that button launches{" "}
+        <p className="text-slate-700 leading-relaxed mb-4">
+          On iOS 17 through iOS 26, long-pressing a friend&apos;s third-party sticker shows the same
+          <strong> Save to Stickers</strong>{" "}button Apple uses for native Photos cutouts. When you
+          tap it, Apple&apos;s{" "}
           <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">StickersUltraExtension</code>{" "}
-          (Apple&apos;s internal user-generated stickers extension), which talks to{" "}
-          <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">stickersd</code> (the iOS
-          sticker daemon). For third-party sticker payloads, the XPC connection between those two
-          processes drops repeatedly. The save action never completes. It&apos;s a system bug, not
-          something MemePouch (or any other sticker app) has access to fix — Apple owns the
-          entire save pipeline.{" "}
+          calls the system sticker daemon (
+          <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">stickersd</code>) over XPC —
+          and on third-party payloads that XPC connection drops repeatedly, stalling forever or
+          redirecting to the App Store.{" "}
           <Link href="/blog/why-apple-stickers-cannot-be-saved" className="text-pouch-deep underline">
-            Full breakdown of the system bug (with how the behavior was observed) →
+            Read the full iOS stickersd XPC breakdown →
           </Link>
         </p>
-        <p className="text-slate-700 leading-relaxed mb-12">
-          That&apos;s the real reason you need a workaround. iOS&apos;s Save to Stickers <em>exists</em>;
-          it just doesn&apos;t <em>work</em> on third-party stickers.
-        </p>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          The easiest way: Open the drawer first, then drag straight down
+        <h2 className="text-2xl font-semibold mt-10 mb-4 text-slate-900">
+          Why conventional workarounds fail
         </h2>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          This is the cleanest, zero-friction flow. Open MemePouch in the iMessage drawer below the chat first, so your sticker grid is already visible. Then saving any sticker takes just a single swipe:
-        </p>
-        <ol className="list-decimal pl-6 space-y-3 mb-6 text-slate-700 leading-relaxed">
+        <ul className="list-disc pl-6 space-y-2.5 mb-6 text-slate-700 leading-relaxed">
           <li>
-            <strong>Open MemePouch in the iMessage drawer.</strong> Tap the MemePouch icon in the apps bar below the conversation so your stickers grid is sitting right beneath the chat.
+            <strong>Restarting or toggling iCloud Messages:</strong> Cannot alter the sandboxed{" "}
+            <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">stickersd</code>{" "}XPC drop on
+            third-party payloads.
           </li>
           <li>
-            <strong>Long-press the sticker in the conversation.</strong> Hold it until it lifts up into a floating preview.
+            <strong>Screenshotting or forwarding:</strong>{" "}Screenshots freeze animated stickers into
+            frame 0 and capture chat bubbles; forwarding only copies the same un-saveable payload.
           </li>
           <li>
-            <strong>Drag it straight down into the MemePouch grid and release.</strong> That&apos;s it. No juggling fingers, no complex gestures — the sticker is instantly saved to your library with full animation intact.
-          </li>
-        </ol>
-
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          Already holding the sticker? Switch drawer with a second finger
-        </h2>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          If you already started long-pressing a sticker before opening the drawer, you don&apos;t have to let go:
-        </p>
-        <ol className="list-decimal pl-6 space-y-3 mb-6 text-slate-700 leading-relaxed">
-          <li>
-            Keep holding the floating sticker with your first finger.
-          </li>
-          <li>
-            With another finger, tap MemePouch in the iMessage apps drawer to switch to it.
-          </li>
-          <li>
-            Drop the sticker onto the grid.
-          </li>
-        </ol>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          Opening the drawer first is the recommended path because it&apos;s effortless and single-handed.
-        </p>
-
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          Send it back — the auto-collapse trick
-        </h2>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          Once a sticker is in MemePouch, sending it is faster than most sticker keyboards. Tap
-          it in MemePouch&apos;s grid and the iMessage extension <strong>automatically collapses
-          back to the chat</strong> — the keyboard returns, the sticker is already in your input
-          bar, you just hit send. Most sticker keyboard apps stay open after a tap and force you
-          to swipe them away manually; MemePouch&apos;s extension closes itself, so the chat is
-          visible immediately.
-        </p>
-        <p className="text-slate-700 leading-relaxed mb-12">
-          Static stickers can also be dragged onto a message bubble (the iMessage &quot;stick onto
-          a message&quot; effect) like Apple&apos;s system stickers. GIF stickers send as
-          full-quality attachments — too rich to fit Apple&apos;s 500 KB sticker file cap, so they
-          take the Messages attachment path instead.
-        </p>
-
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          The 5 Conventional Workarounds (And Why They Fail)
-        </h2>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          When people search for why &quot;Save to Stickers&quot; is broken, online forums and automated AI advice often suggest several conventional fixes. Here is why each one fails:
-        </p>
-        <ul className="list-disc pl-6 space-y-4 mb-6 text-slate-700 leading-relaxed">
-          <li>
-            <strong>1. The &quot;Clean Slate&quot; Factory Reset (Erase All Content and Settings):</strong> Community threads sometimes advise wiping your entire iPhone and setting it up as new. This is catastrophic overkill. It does not fix third-party sticker saving because the bug is in the Apple <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">stickersd</code> XPC communication pipeline, not a corrupt local state. Restoring your backup simply reinstates the exact same failure.
-          </li>
-          <li>
-            <strong>2. The &quot;Email to Yourself&quot; Workaround:</strong> Some guides suggest opening Mail, inserting the sticker into a message, and emailing it to yourself to save as an image. This is impossible in practice: because the sticker is an incoming third-party message bubble, it does <em>not</em> exist in your Emoji keyboard or system drawer. You have no way to insert it into an email.
-          </li>
-          <li>
-            <strong>3. Restarting the Device &amp; Toggling &quot;Messages in iCloud&quot;:</strong> Typical troubleshooting advice suggests rebooting or cycling iCloud Messages on and off. While this clears temporary memory, it cannot alter the architectural deadlock: Apple&apos;s system daemon drops connections to third-party sticker payloads regardless of device uptime.
-          </li>
-          <li>
-            <strong>4. Tapping &quot;Save to Stickers&quot; in Emoji / Sticker Details:</strong> The button looks legitimate and tappable on iOS 17 through iOS 26, but it stalls indefinitely. Tapping it invokes <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">StickersUltraExtension</code>, which permanently hangs when writing third-party payloads into the system database.
-          </li>
-          <li>
-            <strong>5. Screenshots, Long-Press &quot;Save Image&quot;, or Message Forwarding:</strong> Screenshots flatten animated GIFs into a single frozen frame and capture chat bubbles. &quot;Save Image&quot; only appears for standard photo files, never for sticker payloads. Forwarding the message to another conversation simply forwards the identical broken sticker payload.
+            <strong>Older third-party sticker apps:</strong> Most never registered a{" "}
+            <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">UIDropInteraction</code>{" "}drop
+            target on their iMessage extension. MemePouch explicitly wires up drop import and writes
+            animated payloads verbatim without re-encoding.
           </li>
         </ul>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          Why MemePouch supports the drag
+        <h2 className="text-2xl font-semibold mt-10 mb-4 text-slate-900">
+          Sending it back — instant auto-collapse &amp; bubble peel
         </h2>
         <p className="text-slate-700 leading-relaxed mb-6">
-          Most third-party iMessage sticker apps were built before this drag gesture existed and
-          never wired up a drop target — so even though iOS would let them receive stickers, they
-          don&apos;t. MemePouch installs a{" "}
-          <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">UIDropInteraction</code> on
-          its iMessage extension specifically to accept stickers dragged from the chat. The
-          import pipeline matches the one used by Photos picker import: animated GIFs stay
-          animated (when they fit), static stickers are normalized, the sticker shows up in your
-          MemePouch library — visible from both the iMessage extension and the main app, separate
-          from the iOS system Stickers drawer.
+          Once saved in MemePouch, tapping any sticker inside the iMessage drawer{" "}
+          <strong>auto-collapses the drawer back to your chat</strong>{" "}with the sticker ready to
+          send. Static stickers peel and stick onto bubbles via{" "}
+          <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code>; animated
+          stickers use hardware-encoded{" "}
+          <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.heics</code>{" "}on iOS 18+ (with
+          automatic 10 MB attachment fallback) so every frame stays smooth. Need the file in Photos
+          too? Long-press it in MemePouch and tap <strong>Save to Photos</strong>.
         </p>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          Will the GIF animation be preserved?
+        <h2 className="text-2xl font-semibold mt-10 mb-4 text-slate-900">
+          Troubleshooting: if the drag snaps back
         </h2>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          Yes, in nearly every case. iMessage&apos;s 500 KB sticker cap applies on both ends —
-          your friend&apos;s sticker had to fit it to be sent in the first place, so by definition
-          it will fit on import. The sticker arrives as raw GIF data and MemePouch stores it
-          as-is without re-encoding, which means animation, frame timing, and original quality
-          match what your friend sent.
-        </p>
-
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          When the drag doesn&apos;t go through
-        </h2>
-        <p className="text-slate-700 leading-relaxed mb-6">
-          Three things can fail the import:
-        </p>
-        <ul className="list-disc pl-6 space-y-3 mb-6 text-slate-700 leading-relaxed">
+        <ul className="list-disc pl-6 space-y-2 mb-8 text-slate-700 leading-relaxed">
           <li>
-            <strong>The long-press collapsed into a menu.</strong> Your finger moved too far, too
-            quickly, or you released. Try again, holding more steady until the sticker visibly
-            detaches into a floating preview.
+            <strong>Context menu opened instead of lifting:</strong>{" "}Hold slightly steadier until
+            the sticker visibly detaches into a floating preview before dragging down.
           </li>
           <li>
-            <strong>You released the sticker outside the grid.</strong> Drop has to land inside
-            MemePouch&apos;s extension area. If you drop it on the chat or anywhere outside,
-            nothing happens — the sticker snaps back to the bubble.
-          </li>
-          <li>
-            <strong>The receiving app doesn&apos;t support drop.</strong> The iOS system Stickers
-            drawer doesn&apos;t accept third-party drops, and most older third-party sticker apps
-            were shipped before Apple normalized the gesture and never wired up a drop target.
-            You need an app that explicitly registered for it — MemePouch does.
+            <strong>Released outside the grid:</strong>{" "}Wait until your finger is inside
+            MemePouch&apos;s lower drawer area before letting go.
           </li>
         </ul>
 
-        <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">Wrapping up</h2>
         <p className="text-slate-700 leading-relaxed mb-8">
-          Short version: iOS shows a Save to Stickers button on third-party stickers, but it
-          hangs — the system sticker daemon can&apos;t complete the save. The reliable way
-          is dragging it into MemePouch&apos;s iMessage extension: simply open MemePouch in the drawer
-          and drag the sticker straight down. After it&apos;s saved, tap to send and the
-          keyboard collapses back to the chat automatically. The{" "}
+          Want to build your own stickers from photos, TikToks, or videos too? See{" "}
           <Link
-            href="/blog/turn-photos-into-imessage-stickers"
+            href="/blog/import-stickers-five-ways"
             className="text-pouch-deep underline font-medium"
           >
-            companion guide on making your own stickers
+            all 5 ways to import stickers into MemePouch
           </Link>{" "}
-          covers the four other ways to import (Photos, video to GIF, clipboard, share sheet),
-          and the{" "}
+          or check the{" "}
           <Link href="/faq" className="text-pouch-deep underline font-medium">
             FAQ
-          </Link>{" "}
-          collects smaller questions like supported formats and the free-tier limit.
+          </Link>
+          .
         </p>
 
         <div className="not-prose mt-10 rounded-3xl bg-slate-900 text-white p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div>
             <p className="text-xl font-bold mb-1">Save the next sticker your friend sends you.</p>
-            <p className="text-slate-300 text-sm">Free to try. Unlock unlimited — once, or by subscription.</p>
+            <p className="text-slate-300 text-sm">
+              Free to try on iPhone &amp; iPad. Buy once, or subscribe — your call.
+            </p>
           </div>
           <a
             href={APP_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-md hover:bg-slate-100 hover:scale-[1.02] transition-[background-color,transform] active:scale-95 self-start sm:self-auto whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-md hover:bg-slate-100 transition self-start sm:self-auto whitespace-nowrap"
           >
-            <svg className="w-5 h-5" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
-              <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
-            </svg>
-            Get MemePouch
+            Get MemePouch Free →
           </a>
         </div>
 
         <RelatedGuides href="/blog/save-sticker-someone-sent-imessage" />
       </article>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(HOWTO_LD) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }}
+      />
     </div>
   );
 }

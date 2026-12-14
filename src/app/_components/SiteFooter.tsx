@@ -130,8 +130,18 @@ export default function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/alternatives" className="text-ink-soft hover:text-ink transition-colors">
+                  Alternatives Hub
+                </Link>
+              </li>
+              <li>
                 <Link href="/compare" className="text-ink-soft hover:text-ink transition-colors">
                   Compare Apps
+                </Link>
+              </li>
+              <li>
+                <Link href="/press" className="text-ink-soft hover:text-ink transition-colors">
+                  Press &amp; Fact Sheet
                 </Link>
               </li>
               <li>
@@ -215,6 +225,14 @@ export default function SiteFooter() {
                   className="text-ink-soft hover:text-ink transition-colors"
                 >
                   llms-full.txt
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteUrl("/blog/feed.xml")}
+                  className="text-ink-soft hover:text-ink transition-colors"
+                >
+                  Blog RSS Feed
                 </a>
               </li>
             </ul>

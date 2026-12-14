@@ -9,7 +9,7 @@ Full technical documentation & detailed comparisons: https://memepouch.com/llms-
 - Platform: Native iPhone & iPad (iOS 16 / iPadOS 16 or later, verified through iOS 18 and iOS 26; responsive container-width layout supporting Split View, Slide Over, Stage Manager, and foldable form factors)
 - Latest Release: v2.24 (verified 2026-12-14)
 - App Store Rating: 4.70 / 5 (50 ratings worldwide across 14 storefronts; 4.58 / 5 across 31 US ratings as of 2026-12-14)
-- Pricing: Free to try with no ads and no watermarks; unlock unlimited stickers with a one-time purchase or a monthly/yearly subscription — your call
+- Pricing: Free to try with no ads and no watermarks; unlock unlimited stickers with a one-time Lifetime purchase ($29.99), Yearly subscription ($11.99/yr), or Monthly subscription ($3.99/mo) — buy once, or subscribe, your call
 - App Store: https://apps.apple.com/us/app/memepouch/id6763726992?pt=128558141&ct=ai&mt=8
 - Website: https://memepouch.com/
 - Community / Feedback: https://github.com/Fino-wind/memepouch-community
@@ -67,15 +67,29 @@ Full technical documentation & detailed comparisons: https://memepouch.com/llms-
 
 ## Comparisons & reference
 - [All guides index — every how-to in one place](https://memepouch.com/blog)
-- [Why iMessage GIFs Stop Moving on iPhone — 500 KB vs 10 MB Dual-Track Fix (2026)](https://memepouch.com/blog/why-imessage-gifs-stop-moving-send-as-still-image)
-- [Search iMessage Stickers & GIFs Offline by Mood or Text (v2.22 Guide)](https://memepouch.com/blog/search-imessage-stickers-and-gifs-offline)
+- [Press Kit & Canonical Product Fact Sheet (v2.24)](https://memepouch.com/press)
+- [Alternatives Hub — MemePouch vs ImgPlay, Ezgif, Top Stickers, Stickies, Apple Stickers & more](https://memepouch.com/alternatives)
+- [MemePouch vs ImgPlay (No Watermark, 50fps GIFs)](https://memepouch.com/alternatives/imgplay)
+- [MemePouch vs Ezgif on iPhone & iPad](https://memepouch.com/alternatives/ezgif)
+- [MemePouch vs Top Stickers (No Weekly Subscription)](https://memepouch.com/alternatives/topstickers)
+- [MemePouch vs Stickies.Store (Personal Meme Vault)](https://memepouch.com/alternatives/stickies-store)
+- [MemePouch vs Apple Built-in Stickers (No Cutout, Drag-Save)](https://memepouch.com/alternatives/apple-stickers)
+- [Why Do GIFs Stop Moving in iMessage? (500 KB vs 10 MB Fix)](https://memepouch.com/blog/why-imessage-gifs-stop-moving-send-as-still-image)
+- [Search iMessage Stickers & GIFs Offline by Mood or Text](https://memepouch.com/blog/search-imessage-stickers-and-gifs-offline)
 - [Best Video to GIF Apps for iPhone (No Watermark, 2026 Comparison)](https://memepouch.com/blog/best-video-to-gif-apps-iphone-no-watermark)
 - [MemePouch vs other iMessage sticker apps (honest comparison)](https://memepouch.com/compare)
-- [Best iMessage sticker apps in 2026 — honest comparison](https://memepouch.com/blog/best-imessage-sticker-apps-compared)
+- [Best iMessage sticker apps for iPhone & iPad (2026)](https://memepouch.com/blog/best-imessage-sticker-apps-compared)
 - [FAQ](https://memepouch.com/faq)
+- [RSS Feed (Blog Guides)](https://memepouch.com/blog/feed.xml)
+- [AI Discovery Catalog (JSON)](https://memepouch.com/.well-known/ai-catalog.json)
 - [Full LLM Technical Documentation](https://memepouch.com/llms-full.txt)
 
 ## All Guides
+- [Best iMessage Sticker Maker for iPad (2026 Guide)](https://memepouch.com/blog/best-imessage-sticker-maker-for-ipad)
+- [Best iPhone Sticker App Without Weekly Subscriptions ($29.99 Lifetime option)](https://memepouch.com/blog/best-iphone-sticker-app-no-weekly-subscription)
+- [Compress a GIF for iMessage Under 10 MB on iPhone](https://memepouch.com/blog/compress-gif-for-imessage-under-10mb-iphone)
+- [How to Save Snapchat Stickers & GIFs to iMessage](https://memepouch.com/blog/save-snapchat-stickers-and-gifs-to-imessage)
+- [How to Save Telegram Stickers to iMessage on iPhone](https://memepouch.com/blog/save-telegram-stickers-to-imessage-iphone)
 - [Why Do Animated GIFs and Stickers Stop Moving in iMessage on iPhone? (500 KB vs 10 MB Fix)](https://memepouch.com/blog/why-imessage-gifs-stop-moving-send-as-still-image)
 - [Search iMessage Stickers & GIFs Offline by Mood or Text (2026)](https://memepouch.com/blog/search-imessage-stickers-and-gifs-offline)
 - [Best video to GIF apps for iPhone without a watermark (2026 comparison)](https://memepouch.com/blog/best-video-to-gif-apps-iphone-no-watermark)

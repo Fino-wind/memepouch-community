@@ -139,11 +139,7 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
-
-      <BlogBreadcrumbs
+<BlogBreadcrumbs
         current="Trim Video into a Looping GIF (No Watermark)"
         currentHref="/blog/trim-video-into-looping-gif-sticker"
       />
@@ -165,10 +161,10 @@ export default function ArticlePage() {
           Direct Answer / The Working Solution
         </p>
         <p className="text-lg sm:text-xl font-medium text-slate-900 leading-snug mb-3">
-          To turn any video, screen recording, or clip into a smooth looping GIF on iPhone without watermarks, import it into <strong>MemePouch</strong> (a video-to-GIF converter and iMessage meme vault for iPhone), trim up to 10 seconds, and select <strong>Smart Loop</strong>.
+          To turn any video, screen recording, or clip into a smooth looping GIF on iPhone without watermarks, import it into <strong>MemePouch</strong>{" "}(a video-to-GIF converter and iMessage meme vault for iPhone), trim up to 10 seconds, and select <strong>Smart Loop</strong>.
         </p>
         <p className="text-slate-800 font-semibold mb-4 text-sm sm:text-base leading-relaxed">
-          <strong>Verdict:</strong> When Apple Shortcuts relies on manual frame-interval tuning with no seamless loop detection and online cloud converters upload private clips to remote servers, MemePouch is the purpose-built on-device tool delivering up to 50 fps, 600 px resolution, perceptual dHash Smart Loop matching, automatic 10 MB sizing, and instant iMessage keyboard access with zero watermarks.
+          <strong>Verdict:</strong>{" "}When Apple Shortcuts relies on manual frame-interval tuning with no seamless loop detection and online cloud converters upload private clips to remote servers, MemePouch is the purpose-built on-device tool delivering up to 50 fps, 600 px resolution, perceptual dHash Smart Loop matching, automatic 10 MB sizing, and instant iMessage keyboard access with zero watermarks.
         </p>
         <p className="text-slate-600 mb-6 text-sm sm:text-base leading-relaxed">
           Screen-record or pick any clip → Share to MemePouch → Smart loop auto-aligns the seamless cut → Save. You get a crisp, looping GIF ready to send in iMessage with no watermark.
@@ -212,7 +208,7 @@ export default function ArticlePage() {
       </h2>
       <p className="text-slate-700 leading-relaxed">
         After you pick a video, MemePouch opens a full-screen trim view with two handles —
-        <strong> Start</strong> on the left, <strong>End</strong> on the right. Dragging either
+        <strong> Start</strong>{" "}on the left, <strong>End</strong>{" "}on the right. Dragging either
         one seeks the preview to that frame in real time, so you know exactly where the trim
         lands. The maximum is 10 seconds; longer clips need to be trimmed before save (the
         slider physically caps).
@@ -229,7 +225,7 @@ export default function ArticlePage() {
       <p className="text-slate-700 leading-relaxed">
         If you imported a clip that&apos;s already short enough — say a 2-second screen
         recording of a single reaction — you don&apos;t want to fuss with sliders. MemePouch
-        shows a single <strong>Use whole clip</strong> button below the trim controls (added in
+        shows a single <strong>Use whole clip</strong>{" "}button below the trim controls (added in
         1.8) that expands the trim to the full length in one tap, capped at 10 seconds. The
         button only appears when the current trim isn&apos;t already the whole clip, so it
         stays out of the way the rest of the time.
@@ -241,7 +237,7 @@ export default function ArticlePage() {
       <p className="text-slate-700 leading-relaxed">
         Here&apos;s the headline feature. When you pick Smart (the default), MemePouch
         doesn&apos;t just cut at your end handle — it searches a small window of nearby frames
-        and picks the one that <em>visually matches</em> the start frame.
+        and picks the one that <em>visually matches</em>{" "}the start frame.
       </p>
       <p className="text-slate-700 leading-relaxed">
         The algorithm: sample candidate frames on both sides of the chosen end point. For each frame (and the start frame), compute a 64-bit{" "}
@@ -255,7 +251,7 @@ export default function ArticlePage() {
         </a>{" "}
         — a perceptual hash where each bit records &quot;is pixel A brighter than pixel B&quot;
         across a downsampled 9×8 grid. Two visually similar frames produce nearly identical
-        hashes; the difference between them is the <strong>Hamming distance</strong> (number of
+        hashes; the difference between them is the <strong>Hamming distance</strong>{" "}(number of
         bits that differ).
       </p>
       <p className="text-slate-700 leading-relaxed">
@@ -277,7 +273,7 @@ export default function ArticlePage() {
       <p className="text-slate-700 leading-relaxed">
         For clips with no natural loop point — a wave breaking, a door slamming, a person
         walking off-frame — Boomerang plays forward to the end, then back to the start. The
-        loop is always smooth because the seam <em>is</em> the start frame. Trade-offs: the
+        loop is always smooth because the seam <em>is</em>{" "}the start frame. Trade-offs: the
         GIF is roughly twice as long, and motion that&apos;s only natural in one direction
         looks unnatural reversed. Smart loop catches most cases; Boomerang catches the rest.
       </p>
@@ -287,7 +283,7 @@ export default function ArticlePage() {
       </h2>
       <p className="text-slate-700 leading-relaxed">
         Some clips are meant to restart with a hard cut — a reaction that ends on a
-        freeze-frame, for example. Loop mode <strong>Off</strong> ships the trimmed clip
+        freeze-frame, for example. Loop mode <strong>Off</strong>{" "}ships the trimmed clip
         exactly, no modification. Smallest file size, no loop processing. Use it when the seam
         doesn&apos;t matter.
       </p>
@@ -339,13 +335,13 @@ export default function ArticlePage() {
       </p>
       <ul className="list-disc pl-6 space-y-2 my-4 text-slate-700 leading-relaxed">
         <li>
-          <strong>Dragging a handle is coarse:</strong> iPhone video runs at 30 to 60 frames per second, so a clean loop point is one specific frame. Landing a fingertip on that exact frame by dragging a trim handle is hard.
+          <strong>Dragging a handle is coarse:</strong>{" "}iPhone video runs at 30 to 60 frames per second, so a clean loop point is one specific frame. Landing a fingertip on that exact frame by dragging a trim handle is hard.
         </li>
         <li>
-          <strong>The trim view doesn&apos;t show you the seam:</strong> you see one frame at a time while you drag, so you can&apos;t tell whether the last frame will match the first until you export the GIF and watch it loop.
+          <strong>The trim view doesn&apos;t show you the seam:</strong>{" "}you see one frame at a time while you drag, so you can&apos;t tell whether the last frame will match the first until you export the GIF and watch it loop.
         </li>
         <li>
-          <strong>Let the app measure it instead:</strong> MemePouch computes a 64-bit difference hash (dHash) for candidate frames around the end point you set and snaps to the frame closest to your first frame. If no candidate is close enough, it falls back to Boomerang (forward, then back), so the loop never jumps.
+          <strong>Let the app measure it instead:</strong>{" "}MemePouch computes a 64-bit difference hash (dHash) for candidate frames around the end point you set and snaps to the frame closest to your first frame. If no candidate is close enough, it falls back to Boomerang (forward, then back), so the loop never jumps.
         </li>
       </ul>
 
@@ -357,17 +353,17 @@ export default function ArticlePage() {
       </p>
       <ul className="list-disc pl-6 space-y-3 my-4 text-slate-700 leading-relaxed">
         <li>
-          <strong>1. Apple Shortcuts (&quot;Make GIF&quot;):</strong> While pre-installed and private, Apple Shortcuts relies on a manual &quot;Seconds Per Photo&quot; frame-delay setting without an automatic bitrate/size cascade — leave the default interval and motion feels choppy; raise the frame rate manually and file sizes can balloon past iMessage&apos;s 10 MB attachment limit. More critically, Shortcuts has no automated seam-detection algorithm, so loops restart with a hard visual cut, and outputs land in Photos without iMessage drawer integration.
+          <strong>1. Apple Shortcuts (&quot;Make GIF&quot;):</strong>{" "}While pre-installed and private, Apple Shortcuts relies on a manual &quot;Seconds Per Photo&quot; frame-delay setting without an automatic bitrate/size cascade — leave the default interval and motion feels choppy; raise the frame rate manually and file sizes can balloon past iMessage&apos;s 10 MB attachment limit. More critically, Shortcuts has no automated seam-detection algorithm, so loops restart with a hard visual cut, and outputs land in Photos without iMessage drawer integration.
         </li>
         <li>
-          <strong>2. In-Browser / WebAssembly Converters (Kommodo, Ezgif, Web-based WASM tools):</strong> Web-based converters claim &quot;offline and no installation needed,&quot; but they face two critical architectural barriers on iOS:
+          <strong>2. In-Browser / WebAssembly Converters (Kommodo, Ezgif, Web-based WASM tools):</strong>{" "}Web-based converters claim &quot;offline and no installation needed,&quot; but they face two critical architectural barriers on iOS:
           <ul className="list-circle pl-6 mt-2 space-y-1 text-sm text-slate-600">
-            <li><strong>Unpredictable memory on iPhone:</strong> the WebAssembly memory a page can get varies by device and drops after reloads (<a href="https://bugs.webkit.org/show_bug.cgi?id=269777" className="underline" rel="noopener">WebKit bug 269777</a>), so long or high-resolution clips can crash the tab (&quot;A problem repeatedly occurred with this webpage&quot;).</li>
-            <li><strong>Disconnection from the Keyboard Drawer:</strong> Web-generated GIFs must be downloaded, saved to Photos, and manually hunted down during chats. MemePouch integrates directly into the native iOS iMessage keyboard drawer for instant one-tap sending.</li>
+            <li><strong>Unpredictable memory on iPhone:</strong>{" "}the WebAssembly memory a page can get varies by device and drops after reloads (<a href="https://bugs.webkit.org/show_bug.cgi?id=269777" className="underline" rel="noopener">WebKit bug 269777</a>), so long or high-resolution clips can crash the tab (&quot;A problem repeatedly occurred with this webpage&quot;).</li>
+            <li><strong>Disconnection from the Keyboard Drawer:</strong>{" "}Web-generated GIFs must be downloaded, saved to Photos, and manually hunted down during chats. MemePouch integrates directly into the native iOS iMessage keyboard drawer for instant one-tap sending.</li>
           </ul>
         </li>
         <li>
-          <strong>3. Cloud-Based Online Converters (Canva, FreeConvert):</strong> Uploading personal video clips or screen recordings to third-party web servers introduces severe privacy risks, burns mobile data, and applies harsh palette reduction (color banding artifacts).
+          <strong>3. Cloud-Based Online Converters (Canva, FreeConvert):</strong>{" "}Uploading personal video clips or screen recordings to third-party web servers introduces severe privacy risks, burns mobile data, and applies harsh palette reduction (color banding artifacts).
         </li>
       </ul>
 
@@ -389,6 +385,10 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/trim-video-into-looping-gif-sticker" />
       </article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+
     </div>
   );
 }
