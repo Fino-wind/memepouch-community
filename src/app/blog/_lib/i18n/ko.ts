@@ -19,7 +19,7 @@ export const KO_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
     imagePath: "/img/full-meme.webp",
     directAnswerBadge: "빠른 답변 / 10초 저장 방법",
     directAnswerLead:
-      "틱톡에는 아이메시지로 스티커를 바로 보내는 기능이 없고, 아이폰 기본 스티커 기능은 자동으로 배경을 따면서 밈 텍스트까지 잘라버립니다. MemePouch(아이폰 전용 아이메시지 스티커·GIF 보관함)를 쓰면 원본 그대로 저장할 수 있습니다:",
+      "틱톡에는 아이메시지로 스티커를 바로 보내는 기능이 없고, 아이폰 기본 스티커 기능은 자동으로 배경을 따면서 밈 텍스트까지 잘라버립니다. MemePouch(iPhone·iPad용 아이메시지 스티커·GIF 보관함)를 쓰면 원본 그대로 저장할 수 있습니다:",
     directAnswerBullets: [
       {
         label: "정지 틱톡 댓글 스티커",
@@ -31,7 +31,7 @@ export const KO_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
       },
     ],
     ctaPrimary: "MemePouch 무료로 체험하기",
-    ctaMeta: "iPhone 전용 · iOS 16+ · 워터마크 없음 · 자동 누끼 없음",
+    ctaMeta: "iPhone · iPad · iOS 16+ · 워터마크 없음 · 자동 누끼 없음",
     stepsHeading: "틱톡 스티커를 아이메시지에 넣는 4단계",
     steps: [
       {

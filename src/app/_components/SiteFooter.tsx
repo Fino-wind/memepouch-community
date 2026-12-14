@@ -49,40 +49,11 @@ export default function SiteFooter() {
           data-reveal
           className="relative overflow-hidden rounded-[2.5rem] bg-ink text-paper px-8 py-14 md:px-16 md:py-20 text-center"
         >
-          <span
-            aria-hidden="true"
-            className="sticker-chip absolute left-[4%] top-[10%] w-14 h-14 text-3xl hidden md:flex"
-            style={{ "--tilt": "-9deg" } as React.CSSProperties}
-          >
-            😂
-          </span>
-          <span
-            aria-hidden="true"
-            className="sticker-chip absolute right-[4%] top-[14%] w-12 h-12 text-2xl hidden md:flex"
-            style={{ "--tilt": "7deg" } as React.CSSProperties}
-          >
-            🔥
-          </span>
-          <span
-            aria-hidden="true"
-            className="sticker-chip absolute left-[9%] bottom-[12%] w-12 h-12 text-2xl hidden md:flex"
-            style={{ "--tilt": "5deg" } as React.CSSProperties}
-          >
-            🐸
-          </span>
-          <span
-            aria-hidden="true"
-            className="sticker-chip absolute right-[8%] bottom-[10%] w-14 h-14 text-3xl hidden md:flex"
-            style={{ "--tilt": "-6deg" } as React.CSSProperties}
-          >
-            💀
-          </span>
-
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 max-w-2xl mx-auto text-balance">
             Your memes deserve the whole frame.
           </h2>
-          <p className="text-paper/70 text-lg mb-8 max-w-xl mx-auto">
-            Free to try on iPhone (iOS 16+). One-time unlock or flexible subscription — no ads, no watermark.
+          <p className="text-paper/75 text-lg mb-8 max-w-xl mx-auto">
+            Free to try on iPhone &amp; iPad (iOS 16+). One-time unlock or flexible subscription — no ads, no watermark.
           </p>
           <a
             href={APP_STORE_URL}
@@ -122,11 +93,11 @@ export default function SiteFooter() {
               </span>
             </Link>
             <p className="text-sm text-ink-soft leading-relaxed mb-3">
-              iPhone video-to-GIF converter and iMessage sticker manager. No
+              iPhone &amp; iPad video-to-GIF converter and private iMessage sticker vault. No
               auto-cutout, no watermark, no account required.
             </p>
             <p className="text-xs text-ink-faint">
-              &copy; {new Date().getFullYear()} MemePouch · iOS 16+
+              {`© ${new Date().getFullYear()} MemePouch · iPhone & iPad (iOS 16+)`}
             </p>
           </div>
 

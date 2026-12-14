@@ -34,7 +34,7 @@ export default function RelatedGuides({ href }: { href: string }) {
             key={post.href}
             href={post.href}
             lang={post.lang}
-            className="pouch-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-lifted"
+            className="pouch-card p-5 transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-lifted"
           >
             <p className="text-sm font-bold leading-snug text-ink">{post.title}</p>
             <p className="mt-1.5 line-clamp-2 text-xs text-ink-soft">

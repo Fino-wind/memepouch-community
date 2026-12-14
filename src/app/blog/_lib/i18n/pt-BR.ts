@@ -31,7 +31,7 @@ export const PT_BR_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
       },
     ],
     ctaPrimary: "Baixar MemePouch — Teste grátis",
-    ctaMeta: "iPhone · iOS 16+ · Sem marca d'água · Sem recorte automático",
+    ctaMeta: "iPhone e iPad · iOS 16+ · Sem marca d'água · Sem recorte automático",
     stepsHeading: "Passo a passo para levar figurinhas do TikTok ao iMessage",
     steps: [
       {

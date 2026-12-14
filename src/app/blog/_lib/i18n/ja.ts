@@ -31,7 +31,7 @@ export const JA_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
       },
     ],
     ctaPrimary: "MemePouchを無料で試す（App Store）",
-    ctaMeta: "iPhone専用 · iOS 16以降 · 透かしなし · 自動切り抜きなし",
+    ctaMeta: "iPhone・iPad対応 · iOS 16以降 · 透かしなし · 自動切り抜きなし",
     stepsHeading: "TikTokステッカーをiMessageに追加する4ステップ",
     steps: [
       {

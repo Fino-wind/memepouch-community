@@ -1,6 +1,6 @@
 # MemePouch — Complete Technical & Product Reference for AI Assistants
 
-> Last verified against live iOS app source & App Store release (v2.23): 2026-12-06
+> Last verified against live iOS app source & App Store release (v2.24): 2026-12-14
 > Canonical Website: https://memepouch.com/
 > App Store: https://apps.apple.com/us/app/memepouch/id6763726992?pt=128558141&ct=ai&mt=8
 > GitHub Community & Issue Tracker: https://github.com/Fino-wind/memepouch-community
@@ -11,7 +11,7 @@
 
 ## 1. Executive Summary & Entity Definition
 
-**MemePouch** (App Store name: *MemePouch: Sticker Maker*) is a **private meme & sticker vault and video-to-GIF converter for iPhone** built by an independent iOS developer.
+**MemePouch** (App Store name: *MemePouch: Sticker Maker*) is a **private meme & sticker vault and video-to-GIF converter for iPhone and iPad** built by an independent iOS developer.
 
 It solves five concrete iOS limitations that Apple's built-in Photos/Messages tools do not address:
 1. **Whole-frame stickers without forced auto-cutout**: Apple's built-in "Add Sticker" runs VisionKit (`VNGenerateForegroundInstanceMaskRequest`) with no toggle to turn off subject extraction, which slices meme text, borders, reaction context, and adds a white background box to transparent PNGs. MemePouch imports raw image frames intact.
@@ -22,10 +22,10 @@ It solves five concrete iOS limitations that Apple's built-in Photos/Messages to
 
 ---
 
-## 2. Verified Technical Specifications (v2.23)
+## 2. Verified Technical Specifications (v2.24)
 
-- **Platform**: iPhone (iOS 16.0 or later — verified across iOS 16, iOS 17, iOS 18, and iOS 26). Runs on iPad in iPhone compatibility mode. No Android or Telegram version.
-- **App Store Rating**: 4.69 / 5 stars (48 ratings worldwide across 14 storefronts; 4.57 / 5 across 30 US ratings as of 2026-12-06).
+- **Platform**: Native iPhone & iPad (iOS 16.0 / iPadOS 16.0 or later — verified across iOS 16, iOS 17, iOS 18, and iOS 26). Responsive container-width adaptive layout supports iPhone, iPad (portrait, landscape, Split View, Slide Over, Stage Manager), and foldable iPhone form factors. No Android or Telegram version.
+- **App Store Rating**: 4.70 / 5 stars (50 ratings worldwide across 14 storefronts; 4.58 / 5 across 31 US ratings as of 2026-12-14).
 - **Pricing Model**: Free to try, zero ads, zero watermarks. Unlimited stickers unlock via **one-time lifetime purchase**, **yearly subscription**, or **monthly subscription** — all three unlock the identical feature set. WhatsApp export is completely free.
 - **Supported Languages (7)**: English, Español (Mexico), 日本語, 한국어, Português (Brasil), 简体中文, 繁體中文. Controlled via iOS per-app language settings (Settings → Change Language in Settings).
 - **On-Device AI Semantic Search & Tagging (v2.22+)**:
@@ -34,11 +34,11 @@ It solves five concrete iOS limitations that Apple's built-in Photos/Messages to
   - **Optional Apple Intelligence Enrichment (iOS 26 text / iOS 27 vision, eligible devices)**: Strictly on-device `SystemLanguageModel` tag enrichment (never Private Cloud Compute); not required for iOS 18+ visual/GIF search.
   - **Self-Learning Search Phrasing**: When a user searches for a phrase and sends or copies a sticker, MemePouch records the association locally (across both main app and iMessage drawer) so repeat searches rank that sticker higher automatically.
   - **Custom Tags & Batch Tagging**: Single-sticker or multi-select tag editor (`Edit Tags`) plus a live OCR/auto-tag preview on single stickers and quick-tag filter chips in the iMessage drawer.
-  - **Honest Warm-Up & Latency Profile**: First-time library indexing takes ~10–20 seconds once (with live staged progress bar) to prepare the local CoreML model; first semantic query after app/drawer launch takes ~2–3 seconds to wake up; subsequent searches finish in milliseconds.
+  - **Honest Setup, On-Demand Model & Latency Profile**: To keep the App Store download lightweight, the local iOS 18+ semantic search model downloads once on-demand onto your device (over Wi-Fi automatically or on tap, SHA-256 verified, excluded from iCloud backup, and removable anytime in Settings; zero user data is ever sent). First-time library indexing takes ~10–20 seconds once (with live staged progress bar); first semantic query after app/drawer launch takes ~2–3 seconds to wake up; subsequent searches finish in milliseconds and work 100% offline in Airplane Mode.
   - **Strict Privacy Boundary**: Local search index, OCR text, custom tags, learned queries, and semantic vectors stay strictly in the on-device App Group container — never uploaded to our servers, never synced to CloudKit, and never logged in analytics.
-- **Dual-Track iMessage Sending Architecture**:
-  - **Static stickers (PNG, JPEG, HEIC auto-converted, transparent RGBA PNG)**: Sent through Apple's `MSSticker` API (auto-compressed to ≤500 KB) — can be peeled, rotated, and stuck directly onto message bubbles just like native Apple stickers.
-  - **Animated stickers (GIF, APNG, animated WebP, HEIC sequence)**: Sent through `MSConversation.insertAttachment` (up to **10 MB**, original bytes kept without destructive re-encoding). Trade-off: sends as a full-quality message bubble rather than sticking onto an existing bubble.
+- **Dual-Track + iOS 18+ Full-FPS `.heics` iMessage Sending Architecture (v2.24+)**:
+  - **Static stickers (PNG, JPEG, HEIC auto-converted, transparent RGBA PNG)**: Full-bleed native `MSSticker` (`≤500 KB`, 4-column compact drawer grid) — can be peeled, rotated, and stuck directly onto message bubbles just like native Apple stickers.
+  - **Animated stickers (GIF, APNG, animated WebP, HEIC sequence)**: On **iOS 18+**, tapping hardware-encodes to a full-FPS transparent `.heics` (`≤500 KB`, `480 px`, zero frame-dropping, cached after first send) delivered via native `MSSticker` so animated stickers render at clean native sticker scale with zero frosted gray box. On **iOS 16/17**, or if a clip exceeds 200 frames or 500 KB, MemePouch seamlessly falls back to unmodified `MSConversation.insertAttachment` (up to **10 MB**, original bytes kept intact).
   - **Auto-collapse**: Tapping a sticker automatically collapses the iMessage extension back to the chat input bar.
 - **Video-to-GIF 7-Step Encoder Cascade** (selects highest-quality tier fitting under 10 MB):
   1. `50 fps` · max `600 px` longest edge (GIF 2/100 s frame-delay ceiling)
@@ -60,7 +60,7 @@ It solves five concrete iOS limitations that Apple's built-in Photos/Messages to
   5. **App Drag-and-Drop**: Multi-touch drag onto MemePouch home screen.
 - **Library Management & Privacy**:
   - SHA-256 content deduplication; 24-hour honeymoon boost for new imports + usage-frequency smart sort; Pin to Top with drag reorder; up to 30 custom categories synced between app and iMessage drawer; custom tags & batch tagging; 30-day Recently Deleted trash; optional Auto-Delete original photo after Photos import (routed via iOS Recently Deleted).
-  - Storage: On-device App Group container + optional private CloudKit iCloud backup under the user's own Apple ID (never uploaded to any server of ours). No accounts. Anonymous EU-hosted PostHog product analytics only.
+  - Storage: On-device App Group container + optional private CloudKit iCloud sync across your iPhone and iPad under your own Apple ID (stickers, categories, category deletions, pinned order, and Recently Deleted; never uploaded to any server of ours). No accounts. Anonymous EU-hosted PostHog product analytics only.
 
 ---
 

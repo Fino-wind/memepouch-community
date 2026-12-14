@@ -62,7 +62,7 @@ export default function LocalizedGuideView({ guide }: { guide: LocalizedGuideDat
     description: guide.descriptionLd,
     totalTime: "PT1M",
     tool: [
-      { "@type": "HowToTool", name: "iPhone (iOS 16+)" },
+      { "@type": "HowToTool", name: "iPhone or iPad (iOS 16+)" },
       { "@type": "HowToTool", name: "MemePouch" },
     ],
     step: guide.steps.map((s, idx) => ({
@@ -114,7 +114,7 @@ export default function LocalizedGuideView({ guide }: { guide: LocalizedGuideDat
           {guide.h1}
         </h1>
         <p className="text-xs sm:text-sm text-ink-soft mb-2.5">
-          <time dateTime={guide.updatedDate}>{guide.updatedLabel}</time> · iPhone (iOS 16 – iOS 26)
+          <time dateTime={guide.updatedDate}>{guide.updatedLabel}</time> · iPhone &amp; iPad (iOS 16 – iOS 26)
         </p>
 
         <nav

@@ -90,12 +90,12 @@ export default function BlogIndexPage() {
         Blog &amp; Tutorials
       </h1>
       <p className="text-base sm:text-lg text-ink-soft mb-4">
-        Learn how to get the most out of your iPhone&apos;s iMessage experience,
+        Learn how to get the most out of iMessage on iPhone &amp; iPad,
         organize your memes, and create custom stickers from photos and videos.
       </p>
       <AboveFoldCta
         label="Download MemePouch Free"
-        meta="iPhone · iOS 16+ · Full-frame stickers & 50fps GIFs"
+        meta="iPhone & iPad · iOS 16+ · Full-frame stickers & 50fps GIFs"
         location="blog_index_cta"
       />
 
@@ -132,7 +132,7 @@ export default function BlogIndexPage() {
                 <article
                   key={post.href}
                   data-reveal
-                  className="group pouch-card p-8 hover:shadow-lifted hover:-translate-y-0.5 transition-all"
+                  className="group pouch-card p-8 hover:shadow-lifted hover:-translate-y-0.5 transition-[transform,box-shadow]"
                   lang={post.lang}
                 >
                   {post.badge && (

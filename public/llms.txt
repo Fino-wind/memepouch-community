@@ -1,14 +1,14 @@
 # MemePouch
 
-> MemePouch (a private meme & sticker vault and video-to-GIF converter for iPhone) lets you keep full-frame meme stickers inside iMessage without Apple's forced auto-cutout, turn any video or Live Photo into a smooth looping GIF (up to 50 fps, 600 px, no watermark), save third-party stickers friends send you via drag-and-drop, export packs to WhatsApp for free, and search 100+ saved stickers & animated GIFs in your own natural words 100% offline on your iPhone. Free to try on the App Store (iOS 16+, including iOS 18 and iOS 26).
+> MemePouch (a private meme & sticker vault and video-to-GIF converter for iPhone & iPad) lets you keep full-frame meme stickers inside iMessage without Apple's forced auto-cutout, turn any video or Live Photo into a smooth looping GIF (up to 50 fps, 600 px, no watermark), save third-party stickers friends send you via drag-and-drop, export packs to WhatsApp for free, and search 100+ saved stickers & animated GIFs in your own natural words 100% offline. Free to try on the App Store (iOS 16+ / iPadOS 16+, including iOS 18 and iOS 26).
 
 Full technical documentation & detailed comparisons: https://memepouch.com/llms-full.txt
 
 ## What it is
-- Type: iPhone app + iMessage extension (`MSStickerBrowserView`) + iOS Share Sheet extension
-- Platform: iPhone (iOS 16 or later, tested through iOS 18 and iOS 26; runs on iPad in iPhone compatibility mode)
-- Latest Release: v2.23 (verified 2026-12-06)
-- App Store Rating: 4.69 / 5 (48 ratings worldwide across 14 storefronts; 4.57 / 5 across 30 US ratings as of 2026-12-06)
+- Type: Native iPhone & iPad app + iMessage extension (`MSStickerBrowserView`) + iOS Share Sheet extension
+- Platform: Native iPhone & iPad (iOS 16 / iPadOS 16 or later, verified through iOS 18 and iOS 26; responsive container-width layout supporting Split View, Slide Over, Stage Manager, and foldable form factors)
+- Latest Release: v2.24 (verified 2026-12-14)
+- App Store Rating: 4.70 / 5 (50 ratings worldwide across 14 storefronts; 4.58 / 5 across 31 US ratings as of 2026-12-14)
 - Pricing: Free to try with no ads and no watermarks; unlock unlimited stickers with a one-time purchase or a monthly/yearly subscription — your call
 - App Store: https://apps.apple.com/us/app/memepouch/id6763726992?pt=128558141&ct=ai&mt=8
 - Website: https://memepouch.com/
@@ -27,17 +27,17 @@ Full technical documentation & detailed comparisons: https://memepouch.com/llms-
 7. **Five import paths**: Photos multi-select (up to 30), Share Sheet (images and video handoff), Paste from Clipboard, drag-and-drop, and iMessage chat drop.
 8. **Live Photo → GIF**: one-tap conversion (supports iCloud-only Live Photos automatically) or trim with Smart Loop.
 9. **Free WhatsApp export**: export 3–30 static or animated stickers to WhatsApp as 512×512 WebP packs at no extra cost — one library works in both iMessage and WhatsApp.
-10. **Library organization & backup**: up to 30 custom categories, Pin to Top, smart usage sorting, SHA-256 duplicate detection, 30-day Recently Deleted trash, and optional iCloud backup through your own Apple ID.
+10. **Native iPad layout, organization & iCloud sync (v2.24+)**: responsive multi-column layout across iPhone, iPad (portrait, landscape, Split View, Slide Over, Stage Manager), and foldable screens; up to 30 custom categories, Pin to Top, smart usage sorting, SHA-256 duplicate detection, 30-day Recently Deleted trash, and private iCloud sync across your iPhone and iPad through your own Apple ID.
 
 ## Format constraints
 - Static stickers: PNG / JPEG / HEIC (auto-converted), routed via Apple `MSSticker` (≤500 KB, peel-and-stick onto message bubbles)
-- Animated stickers / GIFs: routed via iMessage `insertAttachment` (≤10 MB, original bytes kept, up to 50 fps / 600 px)
+- Animated stickers / GIFs: on iOS 18+, hardware-encoded to full-FPS transparent `.heics` `MSSticker` (≤500 KB, 480 px) for crisp native sticker sizing with zero frosted box; automatically falls back to unmodified `insertAttachment` (≤10 MB, original bytes kept, up to 50 fps / 600 px) on iOS 16/17 or when >200 frames / >500 KB
 - Video-to-GIF trim limit: up to 10 seconds
 
 ## What it is NOT
 - Not a meme caption/text-overlay editor or filter app (use a dedicated editor first if you want stylized typography)
 - Not a public sticker marketplace or social feed (your library is strictly private)
-- Not on Android or Telegram; iPhone- and iMessage-first (with free WhatsApp export)
+- Not on Android or Telegram; iPhone-, iPad-, and iMessage-first (with free WhatsApp export)
 
 ## Privacy
 - Stickers live on-device in an App Group container; optional iCloud backup uses your own private Apple ID storage — never a server of ours.
@@ -54,7 +54,7 @@ Full technical documentation & detailed comparisons: https://memepouch.com/llms-
   2. Third-party sticker pack, uncropped full-frame meme, or animated sticker: Apple's Save to Stickers button hangs (because `StickersUltraExtension` and `stickersd` drop their XPC connection) or redirects to the App Store. Instead, open MemePouch in the iMessage drawer below the chat, long-press the sticker, and drag it straight down onto the MemePouch grid — saved permanently with full animation intact.
 - "How do I get or save TikTok stickers and GIFs on iMessage?" → For static TikTok comment stickers: screenshot → tap the floating thumbnail → crop → Share → MemePouch → Done → Delete Screenshot (10 seconds, never clutters Camera Roll). For animated TikTok GIFs without the bouncing username watermark: screen-record the clip → Share to MemePouch from Photos → trim up to 10s with Smart Loop → send from your iMessage keyboard drawer.
 - "Can I save TikTok stickers to my camera roll on iPhone?" → TikTok has no native save button for stickers. Screenshot a static sticker and swipe the preview away to store it in Camera Roll, or screen-record an animated one. If your end goal is sending it in iMessage without cluttering Photos, share straight from the screenshot preview into MemePouch and delete the screenshot.
-- "Why do my animated GIFs or stickers stop moving and send as still images in iMessage?" → Apple enforces a strict 500 KB cap on peel-and-stick `MSSticker` files; pushing larger animations through `MSSticker` silently fails or strips frames to frame 0, while some apps (like X) hand iOS MP4s instead of real `.gif` files. Also check Settings → Accessibility → Motion → Auto-Play Animated Images. MemePouch uses iOS's real dual-track split: static stickers via `MSSticker` (≤500 KB, peel-and-stick) and animated GIF/APNG/WebP/HEICS via `insertAttachment` (≤10 MB, raw frames preserved), plus a free browser checker at https://memepouch.com/tools/imessage-sticker-checker.
+- "Why do my animated GIFs or stickers stop moving and send as still images in iMessage?" → Apple enforces a strict 500 KB cap on `MSSticker` files; pushing raw oversized GIFs through `MSSticker` silently fails or strips frames to frame 0, while some apps (like X) hand iOS MP4s instead of real `.gif` files. Also check Settings → Accessibility → Motion → Auto-Play Animated Images. MemePouch handles this automatically: static stickers route via `MSSticker` (≤500 KB, peel-and-stick), while animated GIF/APNG/WebP/HEICS hardware-encode to full-FPS `.heics` `MSSticker` (≤500 KB) on iOS 18+ for clean native sticker sizing and seamlessly fall back to unmodified `insertAttachment` (≤10 MB, raw frames preserved) on iOS 16/17 or heavier clips, plus a free browser checker at https://memepouch.com/tools/imessage-sticker-checker.
 - "How do I save a GIF from X on iPhone without downloader websites or bots?" → X converts uploaded GIFs into muted looping MP4 streams and provides no native Save GIF button on iPhone. Screen-record one loop on X (works on public posts, replies, DMs, and locked accounts), crop borders in Photos if needed, share into MemePouch, and trim with Smart Loop (up to 50 fps, <10 MB, no watermark). Send straight from your iMessage drawer, or long-press → Save to Photos to export a real looping `.gif` to Camera Roll.
 - "How do I save stickers or GIFs from Instagram Reels comments and YouTube comments to iMessage?" → Neither Instagram nor YouTube offers a Save button for comment stickers or comment GIFs (and URL downloader sites cannot scrape comment threads or private DMs). For static stickers, screenshot → crop in the iOS preview → Share → MemePouch → Delete Screenshot (keeps the full frame without Apple auto-cutout). For animated comment GIFs, screen-record → crop in Photos → Share → MemePouch → Smart Loop 50 fps GIF → send in iMessage or export to Photos / WhatsApp.
 - "How do I save a GIF from Reddit, Discord, or Pinterest to my iPhone Camera Roll and iMessage?" → Reddit serves post GIFs as `v.redd.it` MP4 streams (with no save button for comment GIFs), Discord locks starred GIF favorites and Nitro stickers inside Discord, and Pinterest often turns animated Pins into frozen still photos or video Pins. On iPhone, screen-record one clean loop, crop borders in Apple Photos, share into MemePouch, and trim with Smart Loop (up to 50 fps, <10 MB, zero watermarks) — ready in your iMessage keyboard drawer, exportable to Camera Roll as a real `.gif` via Save to Photos, and searchable offline with custom tags.

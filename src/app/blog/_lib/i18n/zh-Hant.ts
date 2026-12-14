@@ -31,7 +31,7 @@ export const ZH_HANT_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
       },
     ],
     ctaPrimary: "下載 MemePouch — 免費試用",
-    ctaMeta: "iPhone 專屬 · iOS 16+ · 無浮水印 · 不自動去背",
+    ctaMeta: "iPhone & iPad · iOS 16+ · 無浮水印 · 不自動去背",
     stepsHeading: "4 步驟把 TikTok 貼圖與動圖加入 iMessage",
     steps: [
       {

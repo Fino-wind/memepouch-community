@@ -26,11 +26,12 @@ export const metadata: Metadata = {
     template: "%s · MemePouch",
   },
   description:
-    "Private iPhone meme & sticker vault: 50fps video-to-GIF (no watermark), full-frame iMessage stickers without auto-cutout, drag-save, & offline AI search.",
+    "Private iPhone & iPad meme vault: 50fps video-to-GIF (no watermark), full-frame iMessage stickers without auto-cutout, drag-save & offline AI search.",
   applicationName: "MemePouch",
   keywords: [
     "iMessage stickers without auto-cutout",
     "video to gif iPhone no watermark",
+    "iPad iMessage stickers",
     "search iMessage stickers",
     "find reaction GIFs iMessage offline",
     "offline AI sticker search iPhone",
@@ -53,14 +54,14 @@ export const metadata: Metadata = {
     siteName: "MemePouch",
     title: "MemePouch: Video to GIF & iMessage Stickers (No Cutout)",
     description:
-      "Private iPhone meme & sticker vault: 50fps video-to-GIF (no watermark), full-frame iMessage stickers without auto-cutout, drag-save, & offline AI search.",
+      "Private iPhone & iPad meme vault: 50fps video-to-GIF (no watermark), full-frame iMessage stickers without auto-cutout, drag-save & offline AI search.",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: "MemePouch: Video to GIF & iMessage Stickers (No Cutout)",
     description:
-      "Private iPhone meme & sticker vault: 50fps video-to-GIF (no watermark), full-frame iMessage stickers without auto-cutout, drag-save, & offline AI search.",
+      "Private iPhone & iPad meme vault: 50fps video-to-GIF (no watermark), full-frame iMessage stickers without auto-cutout, drag-save & offline AI search.",
   },
   category: "utilities",
   appleWebApp: {

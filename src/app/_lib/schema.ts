@@ -13,11 +13,11 @@ export const SAME_AS = [
   "https://www.youtube.com/channel/UCUy40hl0RCWZ9bNYaHMWBJA",
 ] as const;
 
-// Global App Store aggregate across 14 storefronts via `mp reviews` (4.688 avg / 48 ratings; US: 4.57 / 30).
+// Global App Store aggregate across 14 storefronts via `mp reviews` (4.70 avg / 50 ratings; US: 4.58 / 31).
 export const APP_RATING = {
-  value: "4.69",
-  count: 48,
-  verifiedDate: "2026-12-06",
+  value: "4.70",
+  count: 50,
+  verifiedDate: "2026-12-14",
 } as const;
 
 /**
@@ -53,7 +53,7 @@ export const GLOBAL_SCHEMA_GRAPH = {
       ],
       url: `${SITE_URL}/`,
       description:
-        "MemePouch is a personal private meme & sticker vault and video-to-GIF converter for iPhone. Keep whole-image stickers without auto-cutout, convert videos to 50fps looping GIFs with no watermark, save third-party stickers received in iMessage, and search 100+ memes & GIFs in your own words 100% offline.",
+        "MemePouch is a personal private meme & sticker vault and video-to-GIF converter for iPhone and iPad. Keep whole-image stickers without auto-cutout, convert videos to 50fps looping GIFs with no watermark, save third-party stickers received in iMessage, and search 100+ memes & GIFs in your own words 100% offline.",
       publisher: { "@id": ORG_ID },
       inLanguage: ["en", "es", "ja", "ko", "pt-BR", "zh-Hans", "zh-Hant"],
     },
@@ -66,11 +66,12 @@ export const GLOBAL_SCHEMA_GRAPH = {
       publisher: { "@id": ORG_ID },
       author: { "@id": ORG_ID },
       description:
-        "MemePouch is your private meme & sticker vault and video-to-GIF converter for iPhone (iOS 16+). Search memes, animated GIFs, and in-image text in your own words 100% offline on iPhone's Neural Engine, tag stickers individually or in batches, convert videos and Live Photos into seamless looping GIFs up to 50 fps with no watermark, preserve full-frame memes without Apple's forced auto-cutout, save third-party stickers friends send you in iMessage via drag-and-drop, and export packs to WhatsApp for free.",
+        "MemePouch is your private meme & sticker vault and video-to-GIF converter for iPhone and iPad (iOS 16+ / iPadOS 16+). Search memes, animated GIFs, and in-image text in your own words 100% offline on Apple's Neural Engine, tag stickers individually or in batches, convert videos and Live Photos into seamless looping GIFs up to 50 fps with no watermark, preserve full-frame memes without Apple's forced auto-cutout, save third-party stickers friends send you in iMessage via drag-and-drop, and export packs to WhatsApp for free.",
       applicationCategory: "UtilitiesApplication",
       applicationSubCategory: "Video to GIF Converter, iMessage Sticker Manager",
-      operatingSystem: "iOS 16 or later (iOS 16, iOS 17, iOS 18, iOS 26)",
-      softwareVersion: "2.23",
+      operatingSystem:
+        "iOS 16 or later, iPadOS 16 or later (iOS 16, iOS 17, iOS 18, iOS 26)",
+      softwareVersion: "2.24",
       url: `${SITE_URL}/`,
       downloadUrl: APP_STORE_URL,
       installUrl: APP_STORE_URL,
@@ -104,9 +105,11 @@ export const GLOBAL_SCHEMA_GRAPH = {
         ratingCount: APP_RATING.count,
       },
       featureList: [
+        "Native iPhone & iPad adaptive layout (Split View, Slide Over, Stage Manager, and foldable form factors) with private iCloud sync",
         "On-device AI semantic search in your own words for static memes, animated GIFs, and in-image text (100% offline)",
         "Self-learning search phrasing plus custom tags and batch tagging inside the app and iMessage drawer",
         "Video and screen recording to GIF converter up to 50 fps and 600 px, no watermark",
+        "Full-FPS native animated iMessage stickers on iOS 18+ (hardware HEICS MSSticker) with automatic 10 MB attachment fallback",
         "Screenshot anything on your screen — TikTok comments, social posts, movie frames, chats — crop in iOS preview and Share → MemePouch with zero camera roll clutter",
         "Smart Loop perceptual dHash seam matching and Boomerang fallback",
         "Whole-image iMessage stickers with no auto-cutout or background removal",
@@ -114,7 +117,7 @@ export const GLOBAL_SCHEMA_GRAPH = {
         "Live Photo to looping GIF sticker in one tap",
         "Free export to WhatsApp sticker packs (static and animated WebP)",
         "Up to 30 custom categories, pin to top, smart usage sort, and 30-day Recently Deleted",
-        "Private on-device storage with optional iCloud backup through your own Apple ID",
+        "Private on-device storage with optional iCloud sync across iPhone and iPad through your own Apple ID",
       ],
     },
   ],

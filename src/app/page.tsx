@@ -32,6 +32,10 @@ const HOME_FAQ = [
     a: "Yes. Export any 3 to 30 stickers from your library to WhatsApp as a static or animated WebP sticker pack for free — the same library works in both iMessage and WhatsApp.",
   },
   {
+    q: "Does MemePouch work on iPad?",
+    a: "Yes. MemePouch runs natively on both iPhone and iPad (iOS 16+ / iPadOS 16+) with an adaptive multi-column layout for portrait, landscape, Split View, Slide Over, and Stage Manager — and your library syncs automatically between iPhone and iPad via your own iCloud.",
+  },
+  {
     q: "How do I search 100+ memes and GIFs without scrolling?",
     a: "Type what you want in your own words — a mood, reaction, or text inside the image — in the MemePouch app or right inside the iMessage drawer. On-device AI matches static memes, multi-frame animated GIFs, and image text 100% offline, learns your phrasing when you send, and supports custom & batch tags.",
   },
@@ -141,7 +145,7 @@ export default function Home() {
           <div className="text-center lg:text-left">
             <p className="rise inline-flex items-center gap-2 rounded-full border border-line bg-cream px-3.5 py-1 text-xs sm:text-sm font-semibold text-ink-soft mb-3.5 shadow-sm max-w-full" style={{ "--rise-delay": "0s" } as React.CSSProperties}>
               <span className="w-2 h-2 rounded-full bg-mint shrink-0" />
-              <span>New in v2.22 · On-device AI semantic search</span>
+              <span>New in v2.24 · Native iPad &amp; offline AI search</span>
             </p>
 
             <h1 className="rise text-[2.1rem] sm:text-5xl lg:text-[3.1rem] xl:text-6xl font-bold tracking-tight text-ink mb-3.5 text-balance leading-[1.06]" style={{ "--rise-delay": "0.08s" } as React.CSSProperties}>
@@ -155,7 +159,7 @@ export default function Home() {
             </h1>
 
             <p className="rise text-base sm:text-lg text-ink-soft font-medium mb-5 max-w-xl mx-auto lg:mx-0 leading-snug" style={{ "--rise-delay": "0.16s" } as React.CSSProperties}>
-              Your private meme &amp; sticker vault for iPhone — keep full-frame memes without Apple&apos;s auto-cutout, turn any video or Live Photo into a 50fps no-watermark GIF, and search 100+ reactions 100% offline.
+              Your private meme &amp; sticker vault for iPhone &amp; iPad — keep full-frame memes without Apple&apos;s auto-cutout, turn any video or Live Photo into a 50fps no-watermark GIF, and search 100+ reactions 100% offline.
             </p>
 
             <div className="rise flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4" style={{ "--rise-delay": "0.24s" } as React.CSSProperties}>
@@ -163,7 +167,7 @@ export default function Home() {
                 href={APP_STORE_URL}
                 data-track-location="hero_primary"
                 data-above-fold-cta="true"
-                className="flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm sm:text-base font-bold text-paper shadow-lg hover:bg-pouch hover:scale-105 transition-all active:scale-95"
+                className="flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm sm:text-base font-bold text-paper shadow-lg hover:bg-pouch hover:scale-105 transition-[background-color,transform] active:scale-95"
               >
                 <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
                   <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
@@ -182,7 +186,7 @@ export default function Home() {
             </div>
 
             <p className="rise mt-3.5 text-xs sm:text-sm font-medium text-ink-faint" style={{ "--rise-delay": "0.32s" } as React.CSSProperties}>
-              {`★ ${APP_RATING.value} on the App Store (${APP_RATING.count} ratings) · Save friends' stickers · No account, no ads · Free to try — buy once or subscribe`}
+              {`★ ${APP_RATING.value} on the App Store (${APP_RATING.count} ratings) · Native iPhone & iPad · No account, no ads · Free to try — buy once or subscribe`}
             </p>
           </div>
 
@@ -191,14 +195,39 @@ export default function Home() {
             <div aria-hidden="true" className="absolute -inset-10 rounded-full bg-sun/25 blur-3xl" />
             <PhoneFrame
               src="/img/app-home.webp"
-              alt="MemePouch v2.23 home screen — offline AI sticker search bar, Turn a video into a GIF, Import from Photos, Live Photo to GIF, Paste an image, AI Index, and WhatsApp export"
+              alt="MemePouch v2.24 home screen — offline AI sticker search bar, Turn a video into a GIF, Import from Photos, Live Photo to GIF, Paste an image, AI Index, and WhatsApp export"
               className="rotate-2 hover:rotate-0 transition-transform"
               priority
             />
-            <span aria-hidden="true" className="sticker-chip animate-float absolute -left-8 top-12 w-16 h-16 text-4xl" style={tilt(-10)}>😂</span>
-            <span aria-hidden="true" className="sticker-chip animate-float-slow absolute -right-7 top-1/3 w-14 h-14 text-3xl" style={tilt(8)}>🔥</span>
-            <span aria-hidden="true" className="sticker-chip animate-float-slow absolute -left-6 bottom-24 w-12 h-12 text-2xl" style={tilt(6)}>🐸</span>
-            <span aria-hidden="true" className="sticker-chip animate-float absolute -right-9 bottom-8 w-16 h-16 text-4xl" style={tilt(-7)}>💀</span>
+            <span
+              aria-hidden="true"
+              className="sticker-chip hidden sm:inline-flex absolute -left-8 top-12 w-14 h-14 p-1.5 overflow-hidden"
+              style={tilt(-9)}
+            >
+              <img
+                src="/img/full-meme.webp"
+                alt=""
+                className="w-full h-full object-cover rounded-[14%]"
+                loading="eager"
+              />
+            </span>
+            <span
+              aria-hidden="true"
+              className="sticker-chip hidden sm:inline-flex absolute -right-7 top-[34%] px-2.5 py-1.5 text-xs font-display font-bold tracking-tight text-ink tabular-nums"
+              style={tilt(7)}
+            >
+              50 FPS
+            </span>
+            <span
+              aria-hidden="true"
+              className="sticker-chip hidden sm:inline-flex absolute -left-9 bottom-10 w-12 h-12 text-ink"
+              style={tilt(5)}
+            >
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+                <circle cx="11" cy="11" r="7" />
+                <path strokeLinecap="round" d="m20 20-3.5-3.5" />
+              </svg>
+            </span>
           </div>
         </div>
       </section>
@@ -228,7 +257,7 @@ export default function Home() {
                   src="/img/apple-cutout.webp"
                   alt="The same cat meme after Apple's Add Sticker: background deleted and the caption clipped to 'lways at your service'"
                   className="max-h-[300px] w-auto drop-shadow-lg rotate-[-2deg]"
-                  loading="lazy"
+                  loading="eager"
                 />
                 <span className="absolute top-5 left-5 rounded-lg bg-cream/95 border border-line px-3 py-1.5 text-xs font-bold text-ink-soft rotate-[-3deg] shadow-sm">background: gone</span>
                 <span className="absolute bottom-5 right-5 rounded-lg bg-cream/95 border border-line px-3 py-1.5 text-xs font-bold text-berry rotate-[2deg] shadow-sm">even the caption got clipped</span>
@@ -250,7 +279,7 @@ export default function Home() {
                   src="/img/full-meme.webp"
                   alt="The same cat meme imported with MemePouch: full frame kept, caption 'Always at your service' intact"
                   className="absolute inset-0 w-full h-full object-cover"
-                  loading="lazy"
+                  loading="eager"
                 />
                 <span className="absolute top-4 right-4 rounded-lg bg-mint text-white px-3 py-1.5 text-xs font-bold rotate-[2deg] shadow-md">everything intact</span>
               </div>
@@ -283,7 +312,7 @@ export default function Home() {
                 doesn&apos;t care what they sent — Apple&apos;s own stickers, packs from other sticker
                 apps, animated GIFs, plain photos. All real-device tested.
               </p>
-              <span className="inline-flex items-center gap-2 text-base font-bold text-paper group-hover:gap-3.5 transition-all">
+              <span className="inline-flex items-center gap-2 text-base font-bold text-paper group-hover:gap-3.5 transition-[gap]">
                 See how it works
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -299,7 +328,7 @@ export default function Home() {
               ].map((s) => (
                 <figure key={s.n} className="text-center">
                   <div className="relative rounded-[2.1rem] bg-paper/15 p-[5px]">
-                    <img src={s.src} alt={s.alt} className="block w-full h-auto rounded-[1.8rem]" loading="lazy" />
+                    <img src={s.src} alt={s.alt} className="block w-full h-auto rounded-[1.8rem]" loading="eager" />
                     <span className="absolute -top-2.5 -left-2.5 w-7 h-7 rounded-full bg-sun text-ink text-sm font-bold flex items-center justify-center shadow-md">{s.n}</span>
                   </div>
                   <figcaption className="mt-3 text-xs sm:text-sm font-semibold text-paper/75 leading-snug">{s.caption}</figcaption>
@@ -382,7 +411,7 @@ export default function Home() {
           </div>
 
           {/* Card 5: Drag and Drop — styled as a drop zone */}
-          <div data-reveal style={{ "--reveal-delay": "0.06s" } as React.CSSProperties} className="relative overflow-hidden rounded-[1.75rem] border-2 border-dashed border-pouch/40 bg-pouch/5 p-10 flex flex-col justify-between min-h-[300px] hover:-translate-y-1 hover:border-pouch/70 transition-all">
+          <div data-reveal style={{ "--reveal-delay": "0.06s" } as React.CSSProperties} className="relative overflow-hidden rounded-[1.75rem] border-2 border-dashed border-pouch/40 bg-pouch/5 p-10 flex flex-col justify-between min-h-[300px] hover:-translate-y-1 hover:border-pouch/70 transition-[transform,border-color]">
             <div className="sticker-chip w-16 h-16 mb-6 text-ink" style={tilt(-7)} aria-hidden="true">
               <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16" />
@@ -406,7 +435,7 @@ export default function Home() {
               </svg>
             </div>
             <p className="text-xs font-bold uppercase tracking-wider text-pouch-deep mb-2">
-              On-device AI semantic search · New in v2.22
+              On-device AI semantic search · 100% Offline
             </p>
             <h3 className="text-3xl font-bold text-ink mb-4">
               You saved 300 memes. Your friend just teed up the joke. Now where is it?
@@ -415,7 +444,7 @@ export default function Home() {
               Imagine you&apos;ve collected 100+ stickers — maybe 300+. Right when you&apos;re about to reply in iMessage, you know the exact meme is in there somewhere, you just can&apos;t scroll fast enough before the chat moves on.
             </p>
             <p className="text-ink-soft text-lg leading-relaxed mt-4">
-              That&apos;s why MemePouch now runs <strong className="text-ink">100% offline semantic search</strong> directly on your iPhone. Type how a sticker feels or what&apos;s happening in it — across <strong className="text-ink">static memes, text inside screenshots, and animated GIFs</strong> — right inside the iMessage drawer. Every time you search and send, MemePouch automatically learns your own phrasing, plus you can add <strong className="text-ink">custom &amp; batch tags</strong> in one tap. Nothing ever leaves your phone.
+              That&apos;s why MemePouch runs <strong className="text-ink">100% offline semantic search</strong> directly on your iPhone or iPad. Type how a sticker feels or what&apos;s happening in it — across <strong className="text-ink">static memes, text inside screenshots, and animated GIFs</strong> — right inside the iMessage drawer. Every time you search and send, MemePouch automatically learns your own phrasing, plus you can add <strong className="text-ink">custom &amp; batch tags</strong> in one tap. Nothing ever leaves your device.
             </p>
             <p className="mt-5">
               <Link href="/blog/search-imessage-stickers-and-gifs-offline" className="inline-flex items-center gap-1.5 font-semibold text-pouch-deep underline decoration-pouch/45 underline-offset-2 hover:decoration-pouch">
@@ -430,7 +459,7 @@ export default function Home() {
                   src="/img/ai-search-imessage.webp"
                   alt="MemePouch on-device AI semantic search inside the iMessage drawer finding angry cat and frog reaction GIFs for the query angry"
                   className="block w-full h-auto"
-                  loading="lazy"
+                  loading="eager"
                 />
               </div>
             </div>
@@ -459,7 +488,7 @@ export default function Home() {
                   src="/img/video-trim-gif.webp"
                   alt="MemePouch Video-to-GIF trim editor showing Start and End sliders, Trim 3.0 s, Use whole clip, Loop style, and Create GIF sticker"
                   className="block w-full h-auto"
-                  loading="lazy"
+                  loading="eager"
                 />
               </div>
             </div>
@@ -496,7 +525,7 @@ export default function Home() {
                   src="/img/screenshot-crop-vault.webp"
                   alt="Cropping anything from an iPhone screenshot in iOS preview and tapping Share to MemePouch to turn it into an uncropped sticker without cluttering Photos"
                   className="block w-full h-auto"
-                  loading="lazy"
+                  loading="eager"
                 />
               </div>
             </div>
@@ -605,18 +634,18 @@ export default function Home() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17.5 19H7a5 5 0 0 1-.4-9.98A7 7 0 0 1 19.8 11a4 4 0 0 1-2.3 8Z" />
               </svg>
             </div>
-            <h3 className="text-3xl font-bold text-ink mb-4">Delete the App. Get a New iPhone. They Come Back.</h3>
-            <p className="text-ink-soft text-lg leading-relaxed">Your library backs up to <strong className="text-ink">your own iCloud</strong> — the private part of your Apple ID, not a server of ours. Sign in on a new iPhone and the stickers, the categories, the pinned order and even Recently Deleted are all waiting. It&apos;s on by default; switch it off in Settings if you&apos;d rather keep everything strictly on one device.</p>
+            <h3 className="text-3xl font-bold text-ink mb-4">iPhone, iPad &amp; New Devices. Always in Sync.</h3>
+            <p className="text-ink-soft text-lg leading-relaxed">Your library syncs and backs up through <strong className="text-ink">your own iCloud</strong> — the private part of your Apple ID, not a server of mine. Switch seamlessly between iPhone and iPad (with native Split View &amp; Stage Manager layout), or sign in on a new device, and your stickers, categories, pinned order, and Recently Deleted are all waiting. On by default; switch it off in Settings anytime.</p>
           </div>
           <div className="w-full md:w-auto relative">
             <div className="bg-white border border-line shadow-lifted rounded-3xl p-6 w-full md:w-80 flex flex-col gap-4 rotate-2 hover:rotate-1 transition-transform">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-ink">iCloud Backup</span>
+                <span className="font-semibold text-ink">iCloud Sync</span>
                 <div className="w-12 h-7 bg-mint rounded-full flex items-center px-1 justify-end">
                   <div className="w-5 h-5 bg-white rounded-full shadow-sm" />
                 </div>
               </div>
-              <p className="text-sm text-ink-faint">Saved to your own iCloud. We can&apos;t see it, and it never passes through a server of ours.</p>
+              <p className="text-sm text-ink-faint">Saved to your own iCloud. I can&apos;t see it, and it never passes through a server of mine.</p>
             </div>
           </div>
         </div>
@@ -639,7 +668,7 @@ export default function Home() {
               <li className="flex gap-2.5"><span className="text-sun font-bold">✓</span> All import paths — Photos, paste, share, drag</li>
               <li className="flex gap-2.5"><span className="text-sun font-bold">✓</span> Video &amp; Live Photo → 50fps looping GIF maker</li>
               <li className="flex gap-2.5"><span className="text-sun font-bold">✓</span> No ads, no account, no watermark</li>
-              <li className="flex gap-2.5"><span className="text-sun font-bold">✓</span> Restores on any iPhone with your Apple ID</li>
+              <li className="flex gap-2.5"><span className="text-sun font-bold">✓</span> Native iPhone &amp; iPad · syncs &amp; restores with your Apple ID</li>
               <li className="flex gap-2.5"><span className="text-sun font-bold">✓</span> Supports a solo indie developer</li>
             </ul>
             <a href={APP_STORE_URL} data-track-location="bottom_banner" className="rounded-full bg-paper text-ink text-center font-bold py-3.5 hover:bg-sun transition-colors">
@@ -653,7 +682,7 @@ export default function Home() {
       <section className="max-w-6xl mx-auto px-6 pb-24">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-ink">Guides &amp; how-tos</h2>
-          <p className="mt-4 text-lg text-ink-soft">Step by step: saving stickers and making GIFs on iPhone.</p>
+          <p className="mt-4 text-lg text-ink-soft">Step by step: saving stickers and making GIFs on iPhone &amp; iPad.</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {HOME_GUIDES.map((post) => (
@@ -661,7 +690,7 @@ export default function Home() {
               key={post.href}
               href={post.href}
               data-reveal
-              className="group block pouch-card p-8 hover:shadow-lifted hover:-translate-y-0.5 transition-all"
+              className="group block pouch-card p-8 hover:shadow-lifted hover:-translate-y-0.5 transition-[transform,box-shadow]"
             >
               <h3 className="text-xl font-bold leading-snug text-ink group-hover:text-pouch transition-colors mb-3">
                 {post.title}

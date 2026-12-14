@@ -60,9 +60,12 @@ BANNED = {
     r"\bpay\s+once\b": '排他读法；要讲买断请说 "one-time unlock"，它仍然成立',
     r"no\s+analytics": "PostHog 在跑且无 opt-out 开关（/privacy 第 4 节自己披露了）",
     r"no\s+cloud\s+sync": "2.15 起有 CloudKit，且 defaultICloudSyncEnabled = true",
-    # "no servers" 单独放行：加了 "of ours" 限定就成立（iCloud 是用户自己的）
-    r"no\s+servers?(?!\s+of\s+ours)": '要说请说 "no server of ours"——iCloud 是用户自己的',
+    # "no servers" 单独放行：加了 "of ours" / "of mine" 限定就成立（iCloud 是用户自己的）
+    r"no\s+servers?(?!\s+of\s+(?:ours|mine))": '要说请说 "no server of ours" / "no server of mine"——iCloud 是用户自己的',
     r"works\s+only\s+in(?:side)?\s+iMessage": "现已免费支持 WhatsApp 贴纸包导出（3–30 张静态/动态 WebP），应写 iMessage-first with free WhatsApp export",
+    # v2.24 起已原生支持 iPhone & iPad（TARGETED_DEVICE_FAMILY=1,2），禁再写仅 iPhone / 兼容模式
+    r"iPhone[- ]only|iPhone\s+compatibility\s+mode|designed\s+for\s+portrait\s+iPhone": "v2.24 起已原生适配 iPhone 与 iPad（TARGETED_DEVICE_FAMILY=1,2），禁止再写仅限 iPhone 或兼容模式",
+    r"iPhone\s*専用|아이폰\s*전용|iPhone\s*전용|iPhone\s*专属|iPhone\s*專屬": "v2.24 起已原生适配 iPhone & iPad，多语种页禁用「仅 iPhone/iPhone 专属」过时说法",
     # 中文站防过时断言
     r"没有\s*订阅|沒有\s*訂閱|无\s*订阅|無\s*訂閱": "2.15 起已同时支持订阅与买断，不要写无订阅",
     r"没有\s*分析追踪|沒有\s*分析追蹤": "PostHog 匿名使用分析在运行；只可写无第三方广告追踪",
@@ -92,9 +95,10 @@ def scan_text_files() -> list[tuple[Path, str]]:
     out = []
     for p in sorted(SITE.glob("src/**/*.tsx")) + sorted(SITE.glob("src/**/*.ts")):
         out.append((p, strip_comments(p.read_text(encoding="utf-8"))))
-    readme = SITE / "README.md"
-    if readme.exists():
-        out.append((readme, readme.read_text(encoding="utf-8")))
+    for rel in ("README.md", "public/llms.txt", "public/llms-full.txt"):
+        extra = SITE / rel
+        if extra.exists():
+            out.append((extra, extra.read_text(encoding="utf-8")))
     return out
 
 
@@ -259,6 +263,8 @@ def main() -> int:
             ("中文过时断言（分析）", "不上传云端、没有分析追踪。"),
             ("中文过时断言（旧额度5张）", "可以免费试用（保存上限 5 张）。"),
             ("英文过时断言（仅 iMessage）", "MemePouch keeps the whole image, works only in iMessage."),
+            ("过时平台断言（iPad 兼容模式）", "Runs on iPad in iPhone compatibility mode."),
+            ("过时多语种平台断言（iPhone 专属）", "iPhone専用 · iOS 16以降"),
             ("旧 fps 档位", "<li><strong>15 fps</strong>, max 300 px on the longest edge</li>"),
         ]
         failed = []

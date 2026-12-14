@@ -31,7 +31,7 @@ export const ES_GUIDES: Record<CashCowSlug, LocalizedGuideData> = {
       },
     ],
     ctaPrimary: "Descargar MemePouch — Prueba gratis",
-    ctaMeta: "iPhone · iOS 16+ · Sin marca de agua · Sin recorte automático",
+    ctaMeta: "iPhone y iPad · iOS 16+ · Sin marca de agua · Sin recorte automático",
     stepsHeading: "Paso a paso: pasar stickers de TikTok a iMessage",
     steps: [
       {

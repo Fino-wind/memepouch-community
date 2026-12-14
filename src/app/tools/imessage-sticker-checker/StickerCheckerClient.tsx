@@ -389,7 +389,7 @@ export default function StickerCheckerClient() {
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
-        className={`rounded-3xl border-2 border-dashed p-8 sm:p-12 text-center cursor-pointer transition-all ${
+        className={`rounded-3xl border-2 border-dashed p-8 sm:p-12 text-center cursor-pointer transition-[border-color,background-color,transform] ${
           dragging
             ? "border-blue-500 bg-blue-50/70 scale-[1.01]"
             : "border-slate-300 bg-white hover:border-blue-400 hover:bg-slate-50/70"

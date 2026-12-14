@@ -44,7 +44,7 @@ export default function ComparePage() {
         "@type": "SoftwareApplication",
         position: 1,
         name: "MemePouch",
-        operatingSystem: "iOS",
+        operatingSystem: "iOS, iPadOS",
         applicationCategory: "UtilitiesApplication",
         offers: {
           "@type": "Offer",
@@ -131,11 +131,11 @@ export default function ComparePage() {
       <h1 className="text-[1.75rem] sm:text-4xl font-bold mb-2 text-ink leading-tight">
         MemePouch vs other iMessage sticker apps
       </h1>
-      <p className="text-xs sm:text-sm text-ink-soft mb-4">Honest comparison · Last updated 2026-11-25</p>
+      <p className="text-xs sm:text-sm text-ink-soft mb-4">Honest comparison · Last updated 2026-12-14</p>
 
       <AboveFoldCta
-        label="Try MemePouch Free on iPhone"
-        meta="iOS 16+ · Full-frame stickers · 50fps GIFs · Free to try"
+        label="Try MemePouch Free"
+        meta="iPhone & iPad · iOS 16+ · Full-frame stickers · 50fps GIFs"
         location="compare_cta"
       />
 
@@ -421,7 +421,7 @@ export default function ComparePage() {
               cutout (free) before importing if you want a transparent subject.
             </li>
             <li>
-              <strong>No Telegram or Android version.</strong> MemePouch is iPhone- and iMessage-first (with free WhatsApp sticker pack export included). If you live on Telegram or Android, pick a cross-platform app.
+              <strong>No Telegram or Android version.</strong> MemePouch is native to iPhone, iPad, and iMessage (with free WhatsApp sticker pack export included). If you live on Telegram or Android, pick a cross-platform app.
             </li>
             <li>
               <strong>No social discovery / pack store.</strong> Your sticker library is private
@@ -432,9 +432,9 @@ export default function ComparePage() {
               you the same app as the most expensive.
             </li>
             <li>
-              <strong>No account, ever.</strong> Your library lives on your iPhone and syncs through
+              <strong>No account, ever.</strong> Your library lives on your iPhone and iPad and syncs through
               your own iCloud — switch that off in Settings if you&apos;d rather it didn&apos;t. No server
-              of ours ever holds your stickers.
+              of mine ever holds your stickers.
             </li>
           </ul>
         </section>

@@ -25,7 +25,7 @@ const QA = [
   },
   {
     q: "Can I make an animated sticker from a video?",
-    a: "Yes. Tap Turn a video into a GIF, pick a clip, trim up to 10 seconds, and MemePouch saves it as a GIF sticker. GIFs send as full-quality iMessage attachments (no 500 KB cap).",
+    a: "Yes. Tap Turn a video into a GIF, pick a clip, trim up to 10 seconds, and MemePouch encodes a smooth looping GIF (up to 50 fps, under 10 MB, no watermark). On iOS 18+, tapping an animated sticker sends a full-FPS .heics native sticker (≤500 KB) for crisp sticker sizing, automatically falling back to the full-quality 10 MB iMessage attachment track whenever needed.",
   },
   {
     q: "Can I use my MemePouch stickers in WhatsApp?",
@@ -33,23 +33,23 @@ const QA = [
   },
   {
     q: "Does MemePouch work on iPad?",
-    a: "MemePouch is iPhone-first. The iMessage extension itself runs on iPad, but the main app UI is designed for portrait iPhone.",
+    a: "Yes. MemePouch runs natively on both iPhone and iPad (iOS 16+ / iPadOS 16+) with a responsive container-width layout that adapts across portrait, landscape, Split View, Slide Over, and Stage Manager — plus private iCloud sync between your iPhone and iPad and drag-and-drop import in multitasking.",
   },
   {
     q: "Is MemePouch free?",
     a: "Yes — it's free to try. Unlock unlimited stickers with a one-time purchase that never expires, or with a monthly or yearly subscription. Same app either way.",
   },
   {
-    q: "If I get a new iPhone, do I lose my stickers?",
-    a: "No. Your library backs up to your own iCloud (the private storage on your Apple ID, not a server of ours). Sign in on the new iPhone, open MemePouch, and the stickers, categories, pinned order and Recently Deleted all come back. It is on by default and can be switched off in Settings.",
+    q: "If I get a new iPhone or iPad, do I lose my stickers?",
+    a: "No. Your library syncs and backs up through your own iCloud (the private storage on your Apple ID, not a server of mine). Sign in on your iPad or a new iPhone, open MemePouch, and your stickers, categories, pinned order, and Recently Deleted all come back automatically. It is on by default and can be switched off in Settings.",
   },
   {
     q: "How does MemePouch's on-device AI semantic search work?",
-    a: "In MemePouch v2.22+, you can describe what you want in your own natural words — like 'awkward cat', 'fake smile', or 'good night' — inside either the main app or the iMessage keyboard drawer. MemePouch combines on-device visual/GIF semantic matching (all iOS 18+ devices globally, across static memes and multi-frame animated GIFs), multilingual in-image text recognition/OCR (all iOS 16+ devices, including Pinyin), and optional on-device Apple Intelligence tagging where supported.",
+    a: "You can describe what you want in your own natural words — like 'awkward cat', 'fake smile', or 'good night' — inside either the main app or the iMessage keyboard drawer. MemePouch combines on-device visual/GIF semantic matching (all iOS 18+ iPhones and iPads globally, across static memes and multi-frame animated GIFs), multilingual in-image text recognition/OCR (all iOS 16+ devices, including Pinyin), and optional on-device Apple Intelligence tagging where supported.",
   },
   {
     q: "Does AI search send my memes or search words to any cloud server?",
-    a: "No. Everything runs 100% offline on your iPhone's Neural Engine. Your stickers, extracted OCR text, custom tags, learned phrases, and semantic vectors stay strictly inside your local device container — never uploaded to our servers, never synced to CloudKit, never included in analytics, and search works even in Airplane Mode.",
+    a: "No. Everything runs 100% offline on your device's Neural Engine. To keep the App Store download small, the local iOS 18+ AI search model downloads once on-demand onto your device (SHA-256 verified, removable anytime in Settings, zero personal data sent). Your stickers, extracted OCR text, custom tags, learned phrases, and semantic vectors stay strictly inside your local device container — never uploaded to a server of mine, never synced to CloudKit, never included in analytics, and search works even in Airplane Mode.",
   },
   {
     q: "How do custom tags, batch tagging, and self-learning search work?",
@@ -57,7 +57,7 @@ const QA = [
   },
   {
     q: "Why does the very first AI index or search take a few seconds?",
-    a: "Because the AI models run 100% locally on your iPhone with zero cloud calls. First-time indexing prepares the local model once (~10–20 seconds with a live staged progress bar), and the first search after opening the app or iMessage drawer takes ~2–3 seconds to wake the model up. After that, searches run in milliseconds.",
+    a: "Because the AI models run 100% locally on your device with zero cloud calls. On iOS 18+, the local model downloads once on-demand (over Wi-Fi or on tap) and first-time indexing warms up in ~10–20 seconds with a live progress bar; the first search after opening the app or iMessage drawer takes ~2–3 seconds to wake up. After that, searches run in milliseconds.",
   },
   {
     q: "Does MemePouch upload my photos anywhere?",
@@ -69,7 +69,7 @@ const QA = [
   },
   {
     q: "How big can a sticker file be?",
-    a: "Static stickers go through Apple's MSSticker API and have a 500 KB cap — MemePouch auto-compresses to fit. GIF stickers in MemePouch route through Messages attachments instead, so they're not subject to the 500 KB cap and can be up to 10 MB. The trade: GIFs send as their own bubble in the chat, while static stickers can still stick onto someone's message bubble like Apple's system stickers.",
+    a: "Static stickers go through Apple's MSSticker API (≤500 KB, auto-compressed) and can peel and stick directly onto message bubbles. For animated GIF, APNG, WebP, and HEICS stickers, iOS 18+ hardware-encodes a full-FPS .heics MSSticker (≤500 KB) on tap so it lands at clean native sticker size without a gray box; on iOS 16/17, or for longer/heavier animations above 500 KB or 200 frames, MemePouch seamlessly falls back to full-quality iMessage attachments up to 10 MB.",
   },
   {
     q: "Can I import multiple photos at once?",
@@ -88,7 +88,7 @@ const QA = [
     a: "Yes. MemePouch installs an iOS Share Sheet extension. From Safari, Files, Photos, WhatsApp, Mail, or any app with the standard Share button, tap Share → MemePouch. Static images import straight into your sticker library. If you share a video, MemePouch hands it off to the main app and opens the trim view directly so you can turn it into a GIF sticker.",
   },
   {
-    q: "How do I restore my MemePouch purchase on a new iPhone?",
+    q: "How do I restore my MemePouch purchase on a new iPhone or iPad?",
     a: "Open MemePouch → Settings → Restore Purchase. As long as you're signed into the same Apple ID that bought the unlock, the app re-verifies the entitlement through StoreKit and immediately removes the free-tier limit. No account, no email, no extra steps.",
   },
   {
@@ -109,7 +109,7 @@ const QA = [
   },
   {
     q: "Can I drag and drop an image from another app onto MemePouch's home screen?",
-    a: "Yes. Using iOS's multi-touch drag gesture on iPhone, lift an image from Safari or Files with one finger, switch to MemePouch with another finger, and drop it onto the MemePouch home screen — a dashed highlight confirms the drop target and imports the image into your library. This is separate from the iMessage extension drop target used for saving stickers friends send you.",
+    a: "Yes. On iPad in Split View or Stage Manager — or on iPhone with iOS's multi-touch drag gesture — lift an image from Safari, Photos, or Files and drop it straight onto the MemePouch home screen. A dashed highlight confirms the drop target and imports the image into your library. This is separate from the iMessage extension drop target used for saving stickers friends send you.",
   },
 ];
 
@@ -138,7 +138,7 @@ export default function FAQPage() {
       </p>
       <AboveFoldCta
         label="Download MemePouch Free"
-        meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+        meta="iPhone & iPad · iOS 16+ · Free to try · Buy once or subscribe"
         location="faq_cta"
       />
       <div className="space-y-4">
@@ -166,7 +166,7 @@ export default function FAQPage() {
       <div className="not-prose mt-12 rounded-3xl bg-slate-900 text-white p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
         <div>
           <p className="text-xl font-bold mb-1">Ready to keep every meme full-frame?</p>
-          <p className="text-slate-400 text-sm">Free to try on iPhone (iOS 16+). One-time unlock or subscription, zero ads.</p>
+          <p className="text-slate-400 text-sm">Free to try on iPhone &amp; iPad (iOS 16+). One-time unlock or subscription, zero ads.</p>
         </div>
         <a
           href={APP_STORE_URL}

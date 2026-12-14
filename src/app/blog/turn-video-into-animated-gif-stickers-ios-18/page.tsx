@@ -242,11 +242,12 @@ export default function VideoToGifStickerPage() {
         <div className="space-y-6 mt-6">
           <div>
             <h3 className="font-semibold text-slate-900 mb-1">
-              Do my animated stickers sync across my iPhone, iPad, and Mac?
+              Do my animated stickers sync across my iPhone and iPad?
             </h3>
             <p className="text-slate-600 leading-relaxed">
-              Yes. MemePouch features native private iCloud sync. Any video sticker you create on your
-              iPhone automatically appears in your MemePouch extension on your iPad.
+              Yes. MemePouch runs natively on both iPhone and iPad with private iCloud sync — any
+              video sticker, category, or pin you create on your iPhone automatically appears in
+              MemePouch and your iMessage drawer on your iPad.
             </p>
           </div>
           <div>

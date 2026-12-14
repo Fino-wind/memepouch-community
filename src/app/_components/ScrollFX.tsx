@@ -40,7 +40,7 @@ export default function ScrollFX() {
     <button
       aria-label="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fixed bottom-6 right-6 z-40 w-12 h-12 rounded-2xl bg-ink text-paper text-xl font-bold shadow-lifted -rotate-3 hover:rotate-0 hover:bg-pouch transition-all ${
+      className={`fixed bottom-6 right-6 z-40 w-12 h-12 rounded-2xl bg-ink text-paper text-xl font-bold shadow-lifted -rotate-3 hover:rotate-0 hover:bg-pouch transition-[opacity,transform,background-color] ${
         showTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
       }`}
     >

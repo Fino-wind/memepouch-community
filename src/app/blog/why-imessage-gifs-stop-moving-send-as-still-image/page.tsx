@@ -13,7 +13,7 @@ export const metadata: Metadata = buildArticleMetadata({
   description:
     "GIF sending as a still image in iMessage? Learn Apple's 500 KB MSSticker cap vs 10 MB attachment limit, why animation freezes, and how to fix it on iPhone.",
   publishedTime: "2026-12-05",
-  modifiedTime: "2026-12-05",
+  modifiedTime: "2026-12-14",
 });
 
 export default function WhyIMessageGifsStopMovingPage() {
@@ -31,7 +31,7 @@ export default function WhyIMessageGifsStopMovingPage() {
         description:
           "Why animated GIFs, APNGs, WebPs, and stickers freeze into still images in iMessage: Apple's 500 KB MSSticker ceiling vs 10 MB insertAttachment limit, GIF89a 50 fps clamping, drag-saving friends' animated stickers, and 7-frame offline Neural Engine search.",
         datePublished: "2026-12-05",
-        dateModified: "2026-12-05",
+        dateModified: "2026-12-14",
         author: { "@id": ORG_ID },
         publisher: { "@id": ORG_ID },
         about: [{ "@id": APP_ENTITY_ID }],
@@ -109,13 +109,13 @@ export default function WhyIMessageGifsStopMovingPage() {
           (500 KB vs 10 MB Fix)
         </h1>
         <p className="text-xs sm:text-sm text-ink-soft mb-4">
-          <time dateTime="2026-12-05">Published 2026-12-05</time> · iPhone (iOS
+          <time dateTime="2026-12-14">Updated 2026-12-14</time> · iPhone &amp; iPad (iOS
           16 – iOS 26) · 6 min read
         </p>
 
         <AboveFoldCta
           label="Download MemePouch Free"
-          meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+          meta="iPhone & iPad · iOS 16+ · Free to try · Buy once or subscribe"
           location="blog_above_fold"
         />
 
@@ -137,20 +137,24 @@ export default function WhyIMessageGifsStopMovingPage() {
             turned off.
           </p>
           <p className="text-ink-soft font-semibold mb-5 text-sm sm:text-base leading-relaxed">
-            <strong>Verdict:</strong> For iPhone users who need animated GIFs,
+            <strong>Verdict:</strong>{" "}For iPhone &amp; iPad users who need animated GIFs,
             APNGs, WebPs, and friends&apos; moving stickers to send cleanly in
             iMessage without freezing, losing frames, or hitting the 500 KB
-            wall, <strong>MemePouch</strong> (a private meme &amp; sticker vault
-            and video-to-GIF app for iPhone) is purpose-built around iOS&apos;s
-            real dual-track boundary — sending static stickers through{" "}
+            wall, <strong>MemePouch</strong>{" "}(a private meme &amp; sticker vault
+            and video-to-GIF app for iPhone &amp; iPad) handles iOS&apos;s
+            real dual-track boundary automatically — sending static stickers through{" "}
             <code className="text-xs bg-paper border border-line px-1 py-0.5 rounded">
               MSSticker
             </code>{" "}
-            (≤500 KB, peel-and-stick) and animated stickers through{" "}
+            (≤500 KB, peel-and-stick), hardware-encoding animated stickers to full-FPS{" "}
+            <code className="text-xs bg-paper border border-line px-1 py-0.5 rounded">
+              .heics
+            </code>{" "}
+            on iOS 18+ (≤500 KB), and falling back seamlessly to{" "}
             <code className="text-xs bg-paper border border-line px-1 py-0.5 rounded">
               insertAttachment
             </code>{" "}
-            (≤10 MB, raw frames preserved), paired with a 7-tier 50 fps GIF
+            (≤10 MB, raw frames preserved) whenever needed, paired with a 7-tier 50 fps GIF
             encoder and 100% offline 7-frame Neural Engine search.
           </p>
           <div className="flex flex-wrap items-center gap-3">
@@ -258,20 +262,23 @@ export default function WhyIMessageGifsStopMovingPage() {
             MSSticker
           </code>{" "}
           (auto-compressed to ≤500 KB) so they stay peel-and-stick onto message
-          bubbles with zero forced white background boxes. Animated formats (
-          <strong>GIF, APNG, animated WebP, HEICS</strong>) route through{" "}
+          bubbles with zero forced white background boxes. For animated formats (
+          <strong>GIF, APNG, animated WebP, HEICS</strong>), iOS 18+ hardware-encodes
+          a full-FPS transparent{" "}
           <code className="text-sm bg-paper border border-line px-1.5 py-0.5 rounded">
-            insertAttachment
+            .heics
           </code>{" "}
-          (≤10 MB) with original animation bytes preserved — including{" "}
-          <code className="text-sm bg-paper border border-line px-1.5 py-0.5 rounded">
-            .apng
-          </code>
-          , because routing APNG through the 500 KB{" "}
+          via{" "}
           <code className="text-sm bg-paper border border-line px-1.5 py-0.5 rounded">
             MSSticker
           </code>{" "}
-          gate silently breaks most real-world animated packs.
+          (≤500 KB) so animations land at crisp native sticker scale with zero
+          frosted box — and on iOS 16/17 or whenever an animation exceeds 200
+          frames or 500 KB, MemePouch seamlessly falls back to unmodified{" "}
+          <code className="text-sm bg-paper border border-line px-1.5 py-0.5 rounded">
+            insertAttachment
+          </code>{" "}
+          (≤10 MB) with every original frame preserved.
         </p>
 
         <h2 className="text-2xl font-bold mt-12 mb-4 text-ink">
@@ -385,7 +392,7 @@ export default function WhyIMessageGifsStopMovingPage() {
               <tr className="border-b-2 border-line">
                 <th className="py-3 px-4 font-semibold text-ink">Capability</th>
                 <th className="py-3 px-4 font-bold text-pouch-deep bg-pouch/8 border-x border-line">
-                  MemePouch (iPhone, iOS 16+)
+                  MemePouch (iPhone &amp; iPad, iOS 16+)
                 </th>
                 <th className="py-3 px-4 font-semibold text-ink-soft">
                   Apple Stickers Drawer
@@ -417,7 +424,7 @@ export default function WhyIMessageGifsStopMovingPage() {
                   Animated GIF / APNG / WebP / HEICS
                 </td>
                 <td className="py-3 px-4 font-semibold text-emerald-700 bg-pouch/8 border-x border-line">
-                  insertAttachment ≤10 MB, raw frames preserved
+                  iOS 18+ full-FPS .heics MSSticker (≤500 KB) + auto ≤10 MB insertAttachment fallback
                 </td>
                 <td className="py-3 px-4 text-ink-soft">
                   Live Photos only (no MP4 / screen recordings)
@@ -703,11 +710,15 @@ export default function WhyIMessageGifsStopMovingPage() {
           6. One Vault for iMessage + Free WhatsApp Export
         </h2>
         <p className="text-ink-soft leading-relaxed mb-4">
-          MemePouch is <strong>iMessage-first</strong> for{" "}
-          <strong>iPhone (iOS 16+, tested through iOS 18 and iOS 26)</strong>{" "}
-          (runs on iPad in iPhone compatibility mode). Alongside up to 30
-          categories, Pin to Top, smart usage sorting, and optional private
-          iCloud backup through your own Apple ID, you can export any{" "}
+          MemePouch is <strong>iMessage-first</strong> and runs natively on{" "}
+          <strong>
+            iPhone &amp; iPad (iOS 16 / iPadOS 16+, tested through iOS 18 and
+            iOS 26)
+          </strong>{" "}
+          with adaptive layouts for Split View, Slide Over, and Stage Manager.
+          Alongside up to 30 categories, Pin to Top, smart usage sorting, and
+          optional private iCloud sync across your iPhone and iPad through your
+          own Apple ID, you can export any{" "}
           <strong>3 to 30 static or animated stickers to WhatsApp</strong> as
           512×512 WebP packs for free — see our{" "}
           <Link

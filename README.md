@@ -1,6 +1,6 @@
 # MemePouch
 
-**Keep the whole meme.** MemePouch is your private meme &amp; sticker vault for iPhone that turns your photos, GIFs, and short videos into reusable iMessage stickers — without Apple's auto-cutout chopping the frame in half. It also lets you save the stickers your friends send you in iMessage and search 100+ memes &amp; animated GIFs in your own words 100% offline. Unlock it once or subscribe — your call — and everything stays on your device.
+**Keep the whole meme.** MemePouch is your private meme &amp; sticker vault for iPhone and iPad that turns your photos, GIFs, and short videos into reusable iMessage stickers — without Apple's auto-cutout chopping the frame in half. It also lets you save the stickers your friends send you in iMessage and search 100+ memes &amp; animated GIFs in your own words 100% offline. Unlock it once or subscribe — your call — and everything stays on your devices.
 
 **[Download on the App Store](https://apps.apple.com/us/app/memepouch/id6763726992)** · **[memepouch.com](https://memepouch.com)**
 
@@ -23,11 +23,11 @@
 - **Pin to Top.** Long-press a sticker and pin your go-to reactions to the very front; drag the pinned ones into the exact order you want.
 - **Group them your way.** Make your own categories — cats, reactions, one per group chat — and long-press a sticker to file it. The tabs show up in the iMessage drawer too. Delete a category and the stickers stay.
 - **Recently Deleted.** Deleted something by mistake? It waits 30 days — and survives reinstalling the app or switching phones.
-- **Backs up to your own iCloud.** Delete the app, get a new iPhone, sign in — the stickers, categories and pinned order come back. It's your Apple ID's private storage, not a server of mine. On by default, switchable off in Settings.
+- **Native iPhone & iPad layout + iCloud sync.** Responsive multi-column layout adapts to iPhone, iPad (portrait, landscape, Split View, Slide Over, and Stage Manager), and foldable screens. Delete the app, switch between iPhone and iPad, or get a new device — your stickers, categories, pinned order, and 30-day Recently Deleted come back through your Apple ID's own private iCloud (not a server of mine). On by default, switchable off in Settings.
 - **Send them in WhatsApp too.** Export any stickers as a WhatsApp pack — GIFs become animated WhatsApp stickers. Free, no unlock needed.
 - **Clean up your camera roll.** Optional auto-delete moves the original photo to Trash after you've safely imported it.
 - **Speaks your language.** English, Español, 日本語, 한국어, Português (Brasil), 简体中文, and 繁體中文 — following your iOS region, or set it manually.
-- **Private by design.** No accounts. Your library lives on your iPhone and, if you leave iCloud sync on, in *your own* iCloud — never on a server of ours. The app sends anonymous usage analytics (which features get used), never the stickers themselves.
+- **Private by design.** No accounts. Your library lives on your iPhone and iPad and, if you leave iCloud sync on, in *your own* iCloud — never on a server of mine. The app sends anonymous usage analytics (which features get used), never the stickers themselves.
 
 Want the full walkthroughs? The [website](https://memepouch.com) has step-by-step guides in all 7 languages ([English](https://memepouch.com/blog) · [Español](https://memepouch.com/blog/es/save-tiktok-gifs-to-imessage) · [Português](https://memepouch.com/blog/pt-BR/save-tiktok-gifs-to-imessage) · [日本語](https://memepouch.com/blog/ja/save-tiktok-gifs-to-imessage) · [한국어](https://memepouch.com/blog/ko/save-tiktok-gifs-to-imessage) · [简体中文](https://memepouch.com/blog/zh/save-tiktok-gifs-to-imessage) · [繁體中文](https://memepouch.com/blog/zh-Hant/save-tiktok-gifs-to-imessage)), head-to-head comparisons ([Sticker.ly](https://memepouch.com/blog/sticker-ly-alternative-for-imessage) · [GIFit](https://memepouch.com/blog/gifit-alternative-iphone-imessage) · [GIPHY](https://memepouch.com/blog/giphy-alternative-save-own-gifs-imessage)), and a free local browser tool: **[iMessage Sticker & GIF Size / FPS Checker](https://memepouch.com/tools/imessage-sticker-checker)**.
 
@@ -45,4 +45,4 @@ No question is too small. If something confused you, it'll confuse the next pers
 
 ---
 
-<sub>Made by an indie developer. Apple, iMessage, iOS, and iPhone are trademarks of Apple Inc. MemePouch is not affiliated with Apple Inc.</sub>
+<sub>Made by an indie developer. Apple, iMessage, iOS, iPadOS, iPhone, and iPad are trademarks of Apple Inc. MemePouch is not affiliated with Apple Inc.</sub>

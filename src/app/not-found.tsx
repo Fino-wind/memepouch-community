@@ -28,7 +28,7 @@ export default function NotFound() {
       <div className="grid gap-3 sm:grid-cols-2">
         <Link
           href="/"
-          className="pouch-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-lifted"
+          className="pouch-card p-5 transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-lifted"
         >
           <p className="text-sm font-bold text-ink">MemePouch home</p>
           <p className="mt-1 text-xs text-ink-soft">
@@ -37,7 +37,7 @@ export default function NotFound() {
         </Link>
         <Link
           href="/blog"
-          className="pouch-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-lifted"
+          className="pouch-card p-5 transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-lifted"
         >
           <p className="text-sm font-bold text-ink">All guides</p>
           <p className="mt-1 text-xs text-ink-soft">
@@ -46,7 +46,7 @@ export default function NotFound() {
         </Link>
         <Link
           href="/faq"
-          className="pouch-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-lifted"
+          className="pouch-card p-5 transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-lifted"
         >
           <p className="text-sm font-bold text-ink">FAQ</p>
           <p className="mt-1 text-xs text-ink-soft">
@@ -55,7 +55,7 @@ export default function NotFound() {
         </Link>
         <Link
           href="/compare"
-          className="pouch-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-lifted"
+          className="pouch-card p-5 transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-lifted"
         >
           <p className="text-sm font-bold text-ink">Compare</p>
           <p className="mt-1 text-xs text-ink-soft">

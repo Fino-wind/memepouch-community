@@ -96,8 +96,8 @@ export default function StickerCheckerPage() {
       </p>
 
       <AboveFoldCta
-        label="Auto-Fix & Convert on iPhone with MemePouch"
-        meta="Free to try · Auto-sizes under 500 KB / 10 MB · Up to 50 fps"
+        label="Auto-Fix & Convert with MemePouch"
+        meta="iPhone & iPad · Auto-sizes under 500 KB / 10 MB · Up to 50 fps"
         location="tool_cta"
       />
 

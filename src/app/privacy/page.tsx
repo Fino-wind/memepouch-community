@@ -6,7 +6,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/privacy",
   title: "Privacy Policy · MemePouch",
   description:
-    "MemePouch Privacy Policy. Stickers, tags, and on-device AI search stay local on your iPhone (and your own iCloud if enabled) with zero server uploads.",
+    "MemePouch Privacy Policy. Stickers, tags, and on-device AI search stay local on your iPhone or iPad (and your own iCloud if enabled) with zero server uploads.",
 });
 
 export default function PrivacyPolicy() {
@@ -14,11 +14,11 @@ export default function PrivacyPolicy() {
     <div className="min-h-screen">
       <div className="max-w-3xl mx-auto px-6 pt-36 pb-8">
         <h1 className="text-4xl font-bold tracking-tight text-ink mb-6">Privacy Policy</h1>
-        <p className="text-sm font-medium text-ink-soft mb-12">Last updated: November 25, 2026</p>
+        <p className="text-sm font-medium text-ink-soft mb-12">Last updated: December 14, 2026</p>
 
         <div className="prose max-w-none text-ink-soft">
           <p className="lead text-lg mb-8">
-            Your privacy is critically important to us. MemePouch keeps your sticker library on your device and, if you leave iCloud sync switched on, in your own iCloud account — never on a server of ours, and never behind an account you have to create. On-device AI search, image text recognition, custom tags, and learned search phrases run 100% locally on your iPhone and never leave your device. We use only anonymous, aggregate usage analytics to understand how the app is used — never the content of your stickers, your search queries, or anything that identifies you.
+            Your privacy is critically important. MemePouch keeps your sticker library on your iPhone or iPad and, if you leave iCloud sync switched on, in your own iCloud account — never on a server of ours, and never behind an account you have to create. On-device AI search, image text recognition, custom tags, and learned search phrases run 100% locally on your device and never leave it. We use only anonymous, aggregate usage analytics to understand how the app is used — never the content of your stickers, your search queries, or anything that identifies you.
           </p>
 
           <h2 className="text-2xl font-bold text-ink mt-12 mb-4">1. Local Data Storage &amp; On-Device AI Search</h2>
@@ -27,13 +27,12 @@ export default function PrivacyPolicy() {
             <strong> We do not maintain any servers of our own that store, sync, access, or analyze your media.</strong> Your memes and stickers remain private to you.
           </p>
           <p className="mb-6">
-            Since version 2.22, MemePouch runs semantic visual/GIF indexing, multilingual in-image text recognition (OCR), custom tags, and learned search phrasing strictly offline on your iPhone&apos;s Neural Engine and local storage. Extracted text, tags, search vectors, and what you type in search stay solely inside your local on-device container — they are never uploaded to our servers, never sent to external AI APIs, and never synced to iCloud.
+            MemePouch runs semantic visual/GIF indexing, multilingual in-image text recognition (OCR), custom tags, and learned search phrasing strictly offline on your iPhone or iPad&apos;s Neural Engine and local storage. On iOS 18+, the local semantic search model downloads once on-demand onto your device (SHA-256 verified, excluded from iCloud backup, removable anytime in Settings; only static model weights are fetched and zero personal data or stickers are ever sent). Extracted text, tags, search vectors, and what you type in search stay solely inside your local on-device container — they are never uploaded to our servers, never sent to external AI APIs, and never synced to iCloud.
           </p>
 
           <h2 className="text-2xl font-bold text-ink mt-12 mb-4">2. iCloud Sync (on by default)</h2>
           <p className="mb-6">
-            Since version 2.15, MemePouch can keep your sticker library in sync across your own
-            devices using Apple&apos;s CloudKit, in the private database of <strong>your</strong> iCloud
+            MemePouch keeps your sticker library in sync across your own iPhone and iPad devices using Apple&apos;s CloudKit, in the private database of <strong>your</strong> iCloud
             account. This is <strong>on by default</strong> and can be switched off at any time in the
             app&apos;s Settings.
           </p>

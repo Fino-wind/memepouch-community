@@ -17,14 +17,14 @@ export const POSTS: Post[] = [
     title: "Why iMessage GIFs Stop Moving on iPhone (500KB vs 10MB)",
     description:
       "GIF sending as a still image in iMessage? Understand Apple's 500 KB MSSticker cap vs 10 MB attachment limit, 50 fps GIF89a clamping, drag-saving animated stickers, and 7-frame offline AI search.",
-    badge: "New · 2026-12-05",
+    badge: "Updated · 2026-12-14",
   },
   {
     href: "/blog/search-imessage-stickers-and-gifs-offline",
     title: "Search iMessage Stickers & GIFs Offline by Mood or Text",
     description:
       "Find the exact reaction among 100+ memes and animated GIFs in your own words 100% offline — inside iMessage or the app, with self-learning phrasing and batch tags.",
-    badge: "New · v2.22",
+    badge: "Offline AI",
   },
   {
     href: "/blog/best-video-to-gif-apps-iphone-no-watermark",
