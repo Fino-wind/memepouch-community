@@ -29,7 +29,7 @@ export default function FixStickersMissingPage() {
     author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
-    image: siteUrl("/opengraph-image"),
+    image: siteUrl("/img/og-home.png"),
     mainEntityOfPage: siteUrl("/blog/fix-stickers-missing-in-imessage-drawer-bug"),
   };
 

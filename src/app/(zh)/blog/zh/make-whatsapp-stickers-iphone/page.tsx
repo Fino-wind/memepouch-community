@@ -34,7 +34,7 @@ export default function ArticlePage() {
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: { "@id": APP_ENTITY_ID },
-    image: siteUrl("/opengraph-image"),
+    image: siteUrl("/img/og-home.png"),
     mainEntityOfPage: siteUrl("/blog/zh/make-whatsapp-stickers-iphone"),
     inLanguage: "zh-Hans",
   };

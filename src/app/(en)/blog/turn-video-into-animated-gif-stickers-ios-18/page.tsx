@@ -28,7 +28,7 @@ export default function VideoToGifStickerPage() {
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
-    image: siteUrl("/opengraph-image"),
+    image: siteUrl("/img/og-home.png"),
     mainEntityOfPage: siteUrl("/blog/turn-video-into-animated-gif-stickers-ios-18"),
   };
 

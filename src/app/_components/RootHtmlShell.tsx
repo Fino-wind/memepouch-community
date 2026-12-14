@@ -4,6 +4,7 @@ import "@/app/globals.css";
 import ClarityAnalytics from "@/app/_components/ClarityAnalytics";
 import PostHogProvider from "@/app/_components/PostHogProvider";
 import ScrollFX from "@/app/_components/ScrollFX";
+import { DEFAULT_OG_IMAGE, OG_IMAGE_PATH } from "@/app/_lib/metadata";
 import {
   FOUNDER_GITHUB_URL,
   buildRootGraphJsonLd,
@@ -66,11 +67,13 @@ export function buildRootMetadata(ogLocale = "en_US"): Metadata {
       title: DEFAULT_TITLE,
       description: DEFAULT_DESCRIPTION,
       locale: ogLocale,
+      images: [{ ...DEFAULT_OG_IMAGE }],
     },
     twitter: {
       card: "summary_large_image",
       title: DEFAULT_TITLE,
       description: DEFAULT_DESCRIPTION,
+      images: [OG_IMAGE_PATH],
     },
     robots: {
       index: true,

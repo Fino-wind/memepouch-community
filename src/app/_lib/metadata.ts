@@ -10,11 +10,14 @@ export type PageLocale =
   | "zh_CN"
   | "zh_TW";
 
-const DEFAULT_OG_IMAGE = {
-  url: "/opengraph-image",
+export const OG_IMAGE_PATH = "/img/og-home.png";
+
+export const DEFAULT_OG_IMAGE = {
+  url: OG_IMAGE_PATH,
   width: 1200,
   height: 630,
-  alt: "MemePouch keeps the whole meme intact — Apple's sticker tool cuts it apart",
+  type: "image/png",
+  alt: "MemePouch — Private iPhone & iPad meme & sticker vault and 50fps video-to-GIF converter",
 } as const;
 
 type CommonMetadataOptions = {
@@ -62,7 +65,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/twitter-image"],
+      images: [OG_IMAGE_PATH],
     },
   };
 }
@@ -103,7 +106,7 @@ export function buildArticleMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/twitter-image"],
+      images: [OG_IMAGE_PATH],
     },
   };
 }
