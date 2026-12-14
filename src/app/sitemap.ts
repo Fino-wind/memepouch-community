@@ -16,9 +16,14 @@ const ALSO_FROM: Record<string, string[]> = {
   "/": ["src/app/blog/_lib/posts.ts"], // homepage "Guides" cards
   "/blog": ["src/app/blog/_lib/posts.ts"], // the list itself
   "/tools/imessage-sticker-checker": [
-    "src/app/tools/imessage-sticker-checker/StickerCheckerClient.tsx",
+    "src/app/(en)/tools/imessage-sticker-checker/StickerCheckerClient.tsx",
   ],
 };
+
+function routeGroupFor(path: string): string {
+  const m = path.match(/^\/blog\/(es|pt-BR|ja|ko|zh|zh-Hant)(?:\/|$)/);
+  return m ? `(${m[1]})` : "(en)";
+}
 
 function extraDeps(path: string): string[] {
   const m = path.match(/^\/blog\/(es|pt-BR|ja|ko|zh|zh-Hant)\/(save-tiktok-gifs-to-imessage|save-stickers-to-camera-roll|trim-video-into-looping-gif-sticker)$/);
@@ -32,7 +37,9 @@ function extraDeps(path: string): string[] {
 }
 
 function lastModified(path: string): string | undefined {
-  const files = [`src/app${path === "/" ? "" : path}/page.tsx`, ...extraDeps(path)];
+  const group = routeGroupFor(path);
+  const pageFile = `src/app/${group}${path === "/" ? "" : path}/page.tsx`;
+  const files = [pageFile, ...extraDeps(path)];
   const shallow = execFileSync("git", ["rev-parse", "--is-shallow-repository"], { encoding: "utf8" }).trim();
   if (shallow === "true") {
     throw new Error("sitemap: shallow git clone, so page dates would be wrong — check out with fetch-depth: 0");

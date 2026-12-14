@@ -7,6 +7,8 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: "*", allow: "/" },
+      { userAgent: "GoogleOther", allow: "/" },
+      { userAgent: "Google-Extended", allow: "/" },
       { userAgent: "Bingbot", allow: "/" },
       { userAgent: "msnbot", allow: "/" },
       { userAgent: "OAI-SearchBot", allow: "/" },
@@ -17,7 +19,6 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "ClaudeBot", allow: "/" },
       { userAgent: "PerplexityBot", allow: "/" },
       { userAgent: "Perplexity-User", allow: "/" },
-      { userAgent: "Google-Extended", allow: "/" },
       { userAgent: "Applebot", allow: "/" },
       { userAgent: "Applebot-Extended", allow: "/" },
       { userAgent: "CCBot", allow: "/" },

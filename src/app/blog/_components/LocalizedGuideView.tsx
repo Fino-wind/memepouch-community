@@ -2,7 +2,13 @@ import Link from "next/link";
 import AboveFoldCta from "../../_components/AboveFoldCta";
 import BlogBreadcrumbs from "../../_components/BlogBreadcrumbs";
 import RelatedGuides from "../../_components/RelatedGuides";
-import { APP_ENTITY_ID, ORG_ID } from "../../_lib/schema";
+import {
+  APP_ENTITY_ID,
+  FOUNDER_ID,
+  ORG_ID,
+  WEBSITE_ID,
+  safeJsonLd,
+} from "../../_lib/schema";
 import { APP_STORE_URL, siteUrl } from "../../site";
 import { LANG_SWITCH_LABELS, type CashCowSlug } from "../_lib/i18n/hreflang";
 
@@ -47,8 +53,9 @@ export default function LocalizedGuideView({ guide }: { guide: LocalizedGuideDat
     description: guide.descriptionLd,
     datePublished: guide.publishedDate,
     dateModified: guide.updatedDate,
-    author: { "@id": ORG_ID },
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": WEBSITE_ID },
     about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl(guide.imagePath),
     mainEntityOfPage: siteUrl(guide.href),
@@ -88,20 +95,7 @@ export default function LocalizedGuideView({ guide }: { guide: LocalizedGuideDat
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24" lang={guide.lang}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
-      />
-
+    <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
       <BlogBreadcrumbs
         current={guide.breadcrumbLabel}
         currentHref={guide.href}
@@ -221,6 +215,19 @@ export default function LocalizedGuideView({ guide }: { guide: LocalizedGuideDat
 
         <RelatedGuides href={guide.href} />
       </article>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(HOWTO_LD) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }}
+      />
     </div>
   );
 }

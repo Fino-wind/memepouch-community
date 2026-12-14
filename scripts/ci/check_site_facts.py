@@ -117,7 +117,12 @@ def check_banned(files) -> list[str]:
 def check_links_and_images(files) -> tuple[list[str], list[str]]:
     routes = set()
     for p in SITE.glob("src/app/**/page.tsx"):
-        r = "/" + str(p.parent.relative_to(SITE / "src/app")).replace(".", "").strip("/")
+        parts = [
+            seg
+            for seg in p.parent.relative_to(SITE / "src/app").parts
+            if seg != "." and not (seg.startswith("(") and seg.endswith(")"))
+        ]
+        r = "/" + "/".join(parts)
         routes.add(r.rstrip("/") or "/")
 
     dead, missing = [], []
@@ -228,7 +233,7 @@ def check_metadata_hygiene() -> list[str]:
     bad = []
     app_dir = SITE / "src/app"
     for p in sorted(app_dir.rglob("page.tsx")):
-        if p == app_dir / "page.tsx":
+        if p in (app_dir / "page.tsx", app_dir / "(en)/page.tsx"):
             continue
         rel = p.relative_to(SITE)
         text = strip_comments(p.read_text(encoding="utf-8"))
