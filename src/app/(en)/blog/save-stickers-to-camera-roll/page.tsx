@@ -191,12 +191,20 @@ export default function ArticlePage() {
           </div>
           <p className="pt-3 border-t border-blue-100 text-xs sm:text-sm text-slate-600">
             Want to use TikTok stickers directly inside your <strong>Messages sticker keyboard</strong>{" "}
-            instead of Camera Roll? Read our dedicated{" "}
+            instead of Camera Roll? Read our{" "}
             <Link
               href="/blog/save-tiktok-gifs-to-imessage"
               className="font-semibold text-blue-700 hover:underline"
             >
-              How to Save TikTok Stickers &amp; GIFs to iMessage guide →
+              TikTok Stickers &amp; GIFs to iMessage guide →
+            </Link>{" "}
+            Or trying to save a third-party sticker a friend sent in iMessage where{" "}
+            <em>Save to Stickers</em> hangs?{" "}
+            <Link
+              href="/blog/save-sticker-someone-sent-imessage"
+              className="font-semibold text-blue-700 hover:underline"
+            >
+              Save a Friend&apos;s iMessage Sticker →
             </Link>
           </p>
         </aside>

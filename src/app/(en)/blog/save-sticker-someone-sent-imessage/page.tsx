@@ -9,11 +9,11 @@ import RelatedGuides from "@/app/_components/RelatedGuides";
 
 export const metadata: Metadata = buildArticleMetadata({
   path: "/blog/save-sticker-someone-sent-imessage",
-  title: "Save a Sticker Someone Sent You on iMessage (2026 Fix)",
+  title: "Save a Friend's iMessage Sticker (Even When Save Hangs)",
   description:
-    "Long-press Save works on Apple cutouts, but hangs on third-party stickers. Drag any friend's sticker straight into MemePouch in 10s — animation kept.",
+    "Apple's Save to Stickers hangs on third-party & animated stickers. Drag any friend's sticker straight into MemePouch in 10s — full frame, no cutout.",
   publishedTime: "2026-05-07",
-  modifiedTime: "2026-12-14",
+  modifiedTime: "2026-12-15",
   languages: {
     en: "/blog/save-sticker-someone-sent-imessage",
     "zh-Hans": "/blog/zh/save-imessage-sticker-friend",
@@ -31,7 +31,7 @@ export default function ArticlePage() {
     description:
       "How to save a sticker a friend sent in iMessage: native Apple cutouts save via Save to Stickers, while third-party, full-frame, and animated stickers hang and require dragging straight into MemePouch.",
     datePublished: "2026-05-07",
-    dateModified: "2026-12-14",
+    dateModified: "2026-12-15",
     author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -134,7 +134,7 @@ export default function ArticlePage() {
           My Friend Sent Me a Sticker on iMessage — How Do I Save It? (2026)
         </h1>
         <p className="text-xs sm:text-sm text-ink-soft mb-4">
-          <time dateTime="2026-12-14">Last updated 2026-12-14</time> · By Fino-Wind · iPhone &amp; iPad (iOS 16 – iOS 26) ·{" "}
+          <time dateTime="2026-12-15">Last updated 2026-12-15</time> · By Fino-Wind · iPhone &amp; iPad (iOS 16 – iOS 26) ·{" "}
           <Link
             href="/blog/zh/save-imessage-sticker-friend"
             hrefLang="zh-Hans"

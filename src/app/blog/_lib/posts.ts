@@ -271,10 +271,10 @@ export const POSTS: Post[] = [
   },
   {
     href: "/blog/save-sticker-someone-sent-imessage",
-    title: "Save a Sticker Someone Sent You on iMessage (2026 Fix)",
+    title: "Save a Friend's iMessage Sticker (Even When Save Hangs)",
     description:
-      "Apple's Save button works on native cutouts, but hangs on third-party or animated stickers. Drag any friend's sticker into MemePouch in 10 seconds.",
-    badge: "Updated · 2026-12-14",
+      "Apple's Save to Stickers hangs on third-party & animated stickers. Drag any friend's sticker straight into MemePouch in 10s — full frame, no cutout.",
+    badge: "Updated · 2026-12-15",
   },
   {
     href: "/blog/best-imessage-sticker-apps-compared",
