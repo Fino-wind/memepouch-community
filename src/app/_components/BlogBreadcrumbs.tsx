@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { buildBreadcrumbLd, type BreadcrumbItem } from "../_lib/schema";
+import { buildBreadcrumbLd, safeJsonLd, type BreadcrumbItem } from "../_lib/schema";
 
 export default function BlogBreadcrumbs({
   current,
@@ -24,7 +24,7 @@ export default function BlogBreadcrumbs({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(ld) }}
       />
       <nav
         aria-label="Breadcrumb"

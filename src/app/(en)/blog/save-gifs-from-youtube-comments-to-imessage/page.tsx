@@ -3,7 +3,7 @@ import { buildArticleMetadata } from "@/app/_lib/metadata";
 import Link from "next/link";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
@@ -26,7 +26,7 @@ export default function ArticlePage() {
       "YouTube has no native Save GIF button for comment GIFs or Shorts moments on iPhone, and YouTube Premium offline downloads stay locked inside YouTube. Here is how to capture any YouTube comment GIF or reaction moment as a 50 fps looping GIF for iMessage and Camera Roll.",
     datePublished: "2026-12-02",
     dateModified: "2026-12-02",
-    author: { "@id": ORG_ID },
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/img/video-trim-gif.webp"),
@@ -356,15 +356,15 @@ export default function ArticlePage() {
       </article>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }}
       />
 <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(HOWTO_LD) }}
       />
 <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }}
       />
 
     </div>

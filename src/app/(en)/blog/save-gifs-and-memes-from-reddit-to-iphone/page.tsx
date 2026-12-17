@@ -3,7 +3,7 @@ import { buildArticleMetadata } from "@/app/_lib/metadata";
 import Link from "next/link";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = buildArticleMetadata({
   description:
     "Reddit has no Save GIF button for comment GIFs and adds watermarks to saved memes. Save any Reddit GIF to Camera Roll or iMessage on iPhone — up to 50 fps.",
   publishedTime: "2026-12-02",
-  modifiedTime: "2026-12-02",
+  modifiedTime: "2026-12-17",
 });
 
 export default function ArticlePage() {
@@ -25,8 +25,8 @@ export default function ArticlePage() {
     description:
       "Reddit hosts post GIFs as v.redd.it MP4 streams, collapses comments when you long-press comment GIFs, and stamps attribution borders on saved images. Here is how to save any Reddit GIF or meme cleanly to iMessage and Camera Roll on iPhone.",
     datePublished: "2026-12-02",
-    dateModified: "2026-12-02",
-    author: { "@id": ORG_ID },
+    dateModified: "2026-12-17",
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/img/video-trim-gif.webp"),
@@ -41,7 +41,7 @@ export default function ArticlePage() {
       "Capture any Reddit post GIF or comment GIF on iPhone via screen recording (or screenshot preview for static memes), hand off to MemePouch, and save as a watermark-free 50 fps Smart Loop GIF for iMessage and Photos.",
     totalTime: "PT30S",
     tool: [
-      { "@type": "HowToTool", name: "iPhone running iOS 16 or later" },
+      { "@type": "HowToTool", name: "iPhone or iPad running iOS 16 / iPadOS 16 or later" },
       { "@type": "HowToTool", name: "Reddit iOS app" },
       { "@type": "HowToTool", name: "MemePouch (free to try)" },
     ],
@@ -128,12 +128,12 @@ export default function ArticlePage() {
           How to Save a GIF from Reddit on iPhone — Posts, Comments &amp; iMessage (2026)
         </h1>
         <p className="text-xs sm:text-sm text-ink-soft mb-4">
-          <time dateTime="2026-12-02">Last updated 2026-12-02</time> · iPhone (iOS 16 – iOS 26) · 3 min read
+          <time dateTime="2026-12-17">Last updated 2026-12-17</time> · By Fino-Wind · iPhone &amp; iPad (iOS 16 – iOS 26) · 3 min read
         </p>
 
         <AboveFoldCta
           label="Download MemePouch Free"
-          meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+          meta="iPhone & iPad · iOS 16+ · Free to try · Buy once or subscribe"
           location="blog_above_fold"
         />
 
@@ -161,6 +161,23 @@ export default function ArticlePage() {
               crop in the preview → <strong>Share → MemePouch</strong> → Done → Delete Screenshot.
             </li>
           </ul>
+          <p className="pt-3 border-t border-blue-100 text-xs sm:text-sm text-slate-600">
+            Already downloaded a{" "}
+            <code className="text-xs bg-blue-100 px-1 py-0.5 rounded">v.redd.it</code>{" "}
+            MP4 and want to convert it locally? Use our free browser{" "}
+            <Link href="/tools/compress-gif-for-imessage" className="font-semibold text-blue-700 hover:underline">
+              MP4-to-GIF Converter (zero uploads)
+            </Link>
+            . More guides:{" "}
+            <Link href="/blog/save-gif-from-x-twitter-to-iphone" className="font-semibold text-blue-700 hover:underline">
+              X GIFs
+            </Link>{" "}
+            and{" "}
+            <Link href="/blog/save-gifs-from-pinterest-to-iphone" className="font-semibold text-blue-700 hover:underline">
+              Pinterest GIFs
+            </Link>
+            .
+          </p>
         </aside>
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
@@ -351,15 +368,15 @@ export default function ArticlePage() {
       </article>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }}
       />
 <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(HOWTO_LD) }}
       />
 <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }}
       />
 
     </div>

@@ -3,7 +3,7 @@ import { buildArticleMetadata } from "@/app/_lib/metadata";
 import Link from "next/link";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
@@ -30,7 +30,7 @@ export default function SearchStickersOfflinePage() {
           "How MemePouch v2.22 lets you search static memes, in-image text, and multi-frame animated GIFs in your own natural words 100% offline inside your iMessage drawer — plus self-learning phrasing, custom tags, and batch tagging.",
         datePublished: "2026-11-25",
         dateModified: "2026-11-25",
-        author: { "@id": ORG_ID },
+        author: { "@id": FOUNDER_ID },
         publisher: { "@id": ORG_ID },
         about: [{ "@id": APP_ENTITY_ID }],
         image: siteUrl("/img/ai-search-imessage.webp"),
@@ -461,7 +461,7 @@ export default function SearchStickersOfflinePage() {
       </article>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA_GRAPH) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(SCHEMA_GRAPH) }}
       />
 
     </div>

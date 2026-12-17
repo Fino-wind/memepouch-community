@@ -4,7 +4,7 @@ import { buildArticleMetadata } from "@/app/_lib/metadata";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
 import RelatedGuides from "@/app/_components/RelatedGuides";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 
 export const metadata: Metadata = buildArticleMetadata({
@@ -26,7 +26,7 @@ export default function ArticlePage() {
       "An honest comparison of Sticker.ly and MemePouch for iPhone users who primarily chat in iMessage: privacy, ads, auto-cutout vs full-frame memes, drag-saving friends' stickers, and pricing models.",
     datePublished: "2026-12-03",
     dateModified: "2026-12-03",
-    author: { "@id": ORG_ID },
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/img/imessage-vault.webp"),
@@ -267,11 +267,11 @@ export default function ArticlePage() {
       </article>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }}
       />
 <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }}
       />
 
     </div>

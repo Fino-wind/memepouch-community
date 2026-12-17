@@ -10,11 +10,11 @@ import RelatedGuides from "@/app/_components/RelatedGuides";
 
 export const metadata: Metadata = buildArticleMetadata({
   path: "/blog/save-stickers-to-camera-roll",
-  title: "How to Save TikTok Stickers to Camera Roll (GIFs, 2026)",
+  title: "Save TikTok Stickers to Phone & Camera Roll (GIFs, 2026)",
   description:
-    "No Save button on TikTok? Save comment stickers as crisp photos or real 50 fps looping GIFs to your iPhone Camera Roll — full frame, zero watermark.",
+    "No Save button on TikTok? Save comment stickers to your iPhone or Camera Roll as crisp photos or real 50 fps looping GIFs — full frame, zero watermark.",
   publishedTime: "2026-06-10",
-  modifiedTime: "2026-12-14",
+  modifiedTime: "2026-12-17",
   languages: cashCowLanguages("save-stickers-to-camera-roll"),
 });
 
@@ -27,7 +27,7 @@ export default function ArticlePage() {
     description:
       "How to save static and animated TikTok, Instagram, and X stickers directly to your iPhone or iPad Camera Roll (Photos app) as crisp images or real looping GIFs.",
     datePublished: "2026-06-10",
-    dateModified: "2026-12-14",
+    dateModified: "2026-12-17",
     author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -124,7 +124,7 @@ export default function ArticlePage() {
           How to Save TikTok Stickers to Your Phone &amp; Camera Roll (Static &amp; GIF)
         </h1>
         <p className="text-xs sm:text-sm text-ink-soft mb-4">
-          <time dateTime="2026-12-14">Last updated 2026-12-14</time> · By Fino-Wind · iPhone &amp; iPad (iOS 16 – iOS 26)
+          <time dateTime="2026-12-17">Last updated 2026-12-17</time> · By Fino-Wind · iPhone &amp; iPad (iOS 16 – iOS 26)
         </p>
 
         <AboveFoldCta
@@ -332,9 +332,32 @@ export default function ArticlePage() {
           Works for Instagram, Discord &amp; X stickers too
         </h2>
         <p className="text-slate-700 leading-relaxed mb-6">
-          The exact same capture flow works for any app that hides a Save button — Instagram
-          comments, Discord servers, or X replies: screenshot static memes or screen-record moving
-          ones, tap <strong>Share → MemePouch</strong>, and long-press{" "}
+          The exact same capture flow works for any app that hides a Save button —{" "}
+          <Link href="/blog/save-stickers-and-gifs-from-instagram-to-imessage" className="text-pouch-deep underline">
+            Instagram comments
+          </Link>
+          ,{" "}
+          <Link href="/blog/save-discord-gifs-and-stickers-to-imessage" className="text-pouch-deep underline">
+            Discord servers
+          </Link>
+          ,{" "}
+          <Link href="/blog/save-gif-from-x-twitter-to-iphone" className="text-pouch-deep underline">
+            X replies
+          </Link>
+          ,{" "}
+          <Link href="/blog/save-gifs-and-memes-from-reddit-to-iphone" className="text-pouch-deep underline">
+            Reddit
+          </Link>
+          ,{" "}
+          <Link href="/blog/save-gifs-from-pinterest-to-iphone" className="text-pouch-deep underline">
+            Pinterest
+          </Link>
+          , or{" "}
+          <Link href="/blog/save-snapchat-stickers-and-gifs-to-imessage" className="text-pouch-deep underline">
+            Snapchat
+          </Link>
+          : screenshot static memes or screen-record moving ones, tap{" "}
+          <strong>Share → MemePouch</strong>, and long-press{" "}
           <strong>Save to Photos</strong> whenever you want a clean PNG or real looping{" "}
           <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.gif</code>{" "}in your Camera
           Roll. Want to send them straight inside chats instead? See{" "}

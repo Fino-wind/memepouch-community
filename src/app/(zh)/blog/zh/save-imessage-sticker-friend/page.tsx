@@ -3,7 +3,7 @@ import { buildArticleMetadata } from "@/app/_lib/metadata";
 import Link from "next/link";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
@@ -33,7 +33,7 @@ export default function ArticlePage() {
       "iOS 显示「保存到贴纸」按钮但点了卡住——这是 Apple 系统贴纸守护进程的已知问题。真正可用的方法是先点开 MemePouch 抽屉，把贴纸直接拖入抽屉网格。本文说明背后原理与操作步骤。",
     datePublished: "2026-05-15",
     dateModified: "2026-11-25",
-    author: { "@id": ORG_ID },
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: { "@id": APP_ENTITY_ID },
     image: siteUrl("/img/og-home.png"),
@@ -381,9 +381,9 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/zh/save-imessage-sticker-friend" />
       </article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(HOWTO_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }} />
 
     </div>
   );

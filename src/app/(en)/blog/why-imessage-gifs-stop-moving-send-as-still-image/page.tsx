@@ -120,14 +120,20 @@ export default function WhyIMessageGifsStopMovingPage() {
             10 MB, and falling back cleanly to iMessage&apos;s 10 MB attachment track so frames
             never freeze. Before changing apps, check two iOS switches (Low Quality Image Mode off,
             Auto-Play Animated Images on) or drop a broken file into our free local{" "}
-            <strong>500 KB / 10 MB GIF Checker</strong>{" "}below.
+            <strong>500 KB / 10 MB GIF Checker &amp; Compressor</strong>{" "}below.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/tools/imessage-sticker-checker"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-paper px-5 py-2.5 text-sm font-semibold text-ink hover:border-pouch transition whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center text-center rounded-full border border-line bg-paper px-5 py-2.5 text-sm font-semibold text-ink hover:border-pouch transition"
             >
               Inspect a Frozen GIF Locally (500 KB / 10 MB Tool) →
+            </Link>
+            <Link
+              href="/tools/compress-gif-for-imessage"
+              className="inline-flex items-center justify-center text-center rounded-full border border-line bg-paper px-5 py-2.5 text-sm font-semibold text-pouch-deep hover:border-pouch transition"
+            >
+              Compress GIF Under 10 MB in Browser →
             </Link>
           </div>
         </aside>

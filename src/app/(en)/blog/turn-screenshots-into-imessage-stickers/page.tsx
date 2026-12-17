@@ -10,11 +10,11 @@ import { cashCowLanguages } from "@/app/blog/_lib/i18n/hreflang";
 
 export const metadata: Metadata = buildArticleMetadata({
   path: "/blog/turn-screenshots-into-imessage-stickers",
-  title: "Turn iPhone Screenshots into iMessage Stickers (2026)",
+  title: "Make iPhone Stickers from Screenshots (Full Image, 2026)",
   description:
-    "Turn any iPhone or iPad screenshot into an iMessage sticker in 10s from the preview thumbnail — crop, Share → MemePouch, delete screenshot. Zero clutter.",
+    "Can you make stickers from screenshots on iPhone without Apple cutting off text? Crop in preview, Share → MemePouch, Delete Screenshot — full frame in 10s.",
   publishedTime: "2026-05-14",
-  modifiedTime: "2026-12-14",
+  modifiedTime: "2026-12-17",
   languages: cashCowLanguages("turn-screenshots-into-imessage-stickers"),
 });
 
@@ -23,11 +23,11 @@ export default function ArticlePage() {
     "@context": "https://schema.org",
     "@type": "Article",
     inLanguage: "en",
-    headline: "How to Turn iPhone Screenshots into iMessage Stickers in 10 Seconds (2026)",
+    headline: "How to Make iPhone Stickers from Screenshots (Full Image, 2026)",
     description:
-      "Turn any iPhone or iPad screenshot (chat quotes, reaction panels, TikTok or Instagram comments) into a crisp iMessage sticker right from the floating screenshot preview with zero Camera Roll clutter.",
+      "Turn any iPhone or iPad screenshot (chat quotes, reaction panels, TikTok or Instagram comments) into a crisp full-image iMessage sticker right from the floating screenshot preview with zero Camera Roll clutter.",
     datePublished: "2026-05-14",
-    dateModified: "2026-12-14",
+    dateModified: "2026-12-17",
     author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
@@ -113,10 +113,10 @@ export default function ArticlePage() {
 
       <article>
         <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900 leading-tight">
-          Turn iPhone Screenshots into iMessage Stickers in 10 Seconds
+          How to Make iPhone Stickers from Screenshots (Full Image, 10 Seconds)
         </h1>
         <p className="text-xs sm:text-sm text-ink-soft mb-4">
-          <time dateTime="2026-12-14">Last updated 2026-12-14</time> · By Fino-Wind · iPhone &amp; iPad (iOS 16 – iOS 26)
+          <time dateTime="2026-12-17">Last updated 2026-12-17</time> · By Fino-Wind · iPhone &amp; iPad (iOS 16 – iOS 26)
         </p>
 
         <AboveFoldCta

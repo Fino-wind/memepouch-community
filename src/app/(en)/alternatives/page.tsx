@@ -117,7 +117,7 @@ export default function AlternativesHubPage() {
         url: canonicalUrl,
         name: "MemePouch Alternatives & Comparisons (iPhone & iPad)",
         description:
-          "Side-by-side comparisons of MemePouch against ImgPlay, Ezgif, Top Stickers, Stickies.Store, Apple Stickers, Sticker.ly, GIFit, and GIPHY.",
+          "Side-by-side comparisons of MemePouch against ImgPlay, Ezgif, Top Stickers, Stickies.Store, Apple Stickers, StickerGrab, Sticker Maker Studio, Pixtide, PAPLO, Sticker.ly, GIFit, and GIPHY.",
         inLanguage: "en-US",
         about: { "@id": APP_ENTITY_ID },
         isPartOf: { "@id": WEBSITE_ID },

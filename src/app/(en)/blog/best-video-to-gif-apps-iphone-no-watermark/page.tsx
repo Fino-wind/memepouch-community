@@ -157,12 +157,27 @@ export default function BestVideoToGifAppsPage() {
             Photos, no Smart Loop, no iMessage drawer), <strong>GIFit</strong>{" "}(by Labi, LLC) is
             also free and watermark-free.
           </p>
-          <p className="text-sm text-slate-700 leading-relaxed">
+          <p className="text-sm text-slate-700 leading-relaxed mb-3">
             <strong>Quick pick:</strong> Choose <strong>MemePouch</strong>{" "}for 50 fps Smart Loop
             GIFs, Live Photos, and an offline searchable iMessage/WhatsApp library; choose{" "}
-            <strong>GIFit</strong> for one-off camera-roll exports with speed sliders; choose{" "}
-            <strong>ImgPlay</strong>{" "}(Pro) if you specifically want animated text overlays and
-            filters.
+            <Link href="/blog/gifit-alternative-iphone-imessage" className="font-bold text-blue-700 hover:underline">
+              GIFit
+            </Link>{" "}
+            for one-off camera-roll exports with speed sliders; choose{" "}
+            <Link href="/alternatives/imgplay" className="font-bold text-blue-700 hover:underline">
+              ImgPlay
+            </Link>{" "}
+            (Pro) if you specifically want animated text overlays and filters; or compare{" "}
+            <Link href="/alternatives/ezgif" className="font-bold text-blue-700 hover:underline">
+              Ezgif
+            </Link>{" "}
+            for desktop browser edits.
+          </p>
+          <p className="pt-3 border-t border-blue-100 text-xs sm:text-sm text-slate-600">
+            Need a quick zero-upload conversion right now? Try our free local{" "}
+            <Link href="/tools/compress-gif-for-imessage" className="font-semibold text-blue-700 hover:underline">
+              Browser GIF Compressor &amp; MP4→GIF Converter →
+            </Link>
           </p>
         </aside>
 

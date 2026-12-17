@@ -3,7 +3,7 @@ import { buildArticleMetadata } from "@/app/_lib/metadata";
 import Link from "next/link";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
@@ -26,7 +26,7 @@ export default function ArticlePage() {
       "Step-by-step guide to making custom iMessage stickers from photos, GIFs, and short videos with MemePouch, including how to drag stickers other people send you into your own library.",
     datePublished: "2026-05-06",
     dateModified: "2026-11-22",
-    author: { "@id": ORG_ID },
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/img/og-home.png"),
@@ -35,11 +35,6 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
-      />
-
       <BlogBreadcrumbs
         current="Turn Photos into iMessage Stickers"
         currentHref="/blog/turn-photos-into-imessage-stickers"
@@ -236,6 +231,10 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/turn-photos-into-imessage-stickers" />
       </article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }}
+      />
     </div>
   );
 }

@@ -45,7 +45,40 @@ TEMPLATE_BUG_RE = re.compile(r"\bundefined\b|\bNaN\b|\[object Object\]|\{\{[^}]*
 GLUED_PROSE_RE = re.compile(
     r"(?:Verdict:[A-Z]|202[0-9]MemePouch|MemePouch\([A-Za-z]|trialof|freefor|daystrial)"
 )
-GLUED_INLINE_HTML_RE = re.compile(r"</(?:strong|em|code)>([A-Za-z(])")
+GLUED_INLINE_HTML_RE = re.compile(r"</(?:strong|em|code|a)>([A-Za-z(])")
+JSON_LD_SCRIPT_RE = re.compile(
+    r'<script\b[^>]*\btype=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+    re.S | re.I,
+)
+ARTICLE_TYPES = frozenset({"Article", "BlogPosting", "TechArticle", "NewsArticle"})
+HEAVY_JSON_LD_TYPES = frozenset(
+    {
+        "Article",
+        "BlogPosting",
+        "TechArticle",
+        "NewsArticle",
+        "FAQPage",
+        "HowTo",
+        "WebApplication",
+        "SoftwareApplication",
+        "MobileApplication",
+        "CollectionPage",
+        "ItemList",
+        "VideoObject",
+    }
+)
+
+
+def iter_jsonld_nodes(obj: object):
+    """Yield every dict node recursively inside a JSON-LD object or array."""
+    if isinstance(obj, list):
+        for item in obj:
+            yield from iter_jsonld_nodes(item)
+    elif isinstance(obj, dict):
+        yield obj
+        for v in obj.values():
+            if isinstance(v, (dict, list)):
+                yield from iter_jsonld_nodes(v)
 SKIP_TAGS = frozenset({"script", "style", "svg", "noscript", "template"})
 INLINE_PROSE_TAGS = frozenset({"strong", "em", "code", "b", "i", "a"})
 
@@ -138,27 +171,52 @@ def audit_html_document(
     if not m_cl or m_cl.group(1) != exp_lang:
         errs.append(f"{rel_path}: content-language={m_cl.group(1) if m_cl else 'MISSING'} (expected {exp_lang})")
 
-    # 3. Localized size budget
-    if is_loc and size_kb >= max_localized_kb:
-        errs.append(f"{rel_path}: localized HTML {size_kb:.1f} KB >= {max_localized_kb:.0f} KB budget")
+    # 3. Non-homepage HTML size budget (< 100 KiB across all subpages, incl. localized)
+    if rel_path != "index.html" and size_kb >= max_localized_kb:
+        errs.append(f"{rel_path}: non-home HTML {size_kb:.1f} KiB >= {max_localized_kb:.0f} KiB budget")
 
-    # 4. <h1> byte offset
-    h1_pos = txt.find("<h1")
+    # 4. <h1> byte offset (skip <head> and <script> blocks when locating <h1>)
+    body_start = txt.find("<body")
+    search_from = body_start if body_start != -1 else 0
+    m_h1 = re.search(r"<h1(?:\s|>)", txt[search_from:], re.I)
+    h1_pos = (search_from + m_h1.start()) if m_h1 else -1
     if h1_pos != -1:
         h1_kb = len(txt[:h1_pos].encode("utf-8")) / 1024.0
         if h1_kb > max_h1_kb:
             errs.append(f"{rel_path}: <h1> at {h1_kb:.1f} KB > {max_h1_kb:.1f} KB limit")
 
     # 5. JSON-LD validity + root @graph after </main> + single-locale WebSite.inLanguage
+    #    + no heavy JSON-LD before <h1> + no duplicate BreadcrumbList
+    #    + every Article (incl. subclasses) author must point to #founder
     main_end = txt.find("</main>")
     found_root_graph = False
-    for idx, m in enumerate(re.finditer(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S)):
+    breadcrumb_blocks = 0
+    for idx, m in enumerate(JSON_LD_SCRIPT_RE.finditer(txt)):
         payload = m.group(1)
         try:
             obj = json.loads(payload)
         except json.JSONDecodeError as e:
             errs.append(f"{rel_path}: invalid JSON-LD block #{idx + 1}: {e}")
             continue
+
+        block_heavy_reported = False
+        for n in iter_jsonld_nodes(obj):
+            ntypes = n.get("@type")
+            type_set = set(ntypes) if isinstance(ntypes, list) else ({ntypes} if isinstance(ntypes, str) else set())
+            if "BreadcrumbList" in type_set:
+                breadcrumb_blocks += 1
+            if not block_heavy_reported and (type_set & HEAVY_JSON_LD_TYPES) and h1_pos != -1 and m.start() < h1_pos:
+                errs.append(f"{rel_path}: heavy JSON-LD ({sorted(type_set & HEAVY_JSON_LD_TYPES)[0]}) rendered BEFORE <h1>")
+                block_heavy_reported = True
+            if type_set & ARTICLE_TYPES:
+                raw_author = n.get("author")
+                authors = raw_author if isinstance(raw_author, list) else ([raw_author] if raw_author is not None else [])
+                has_founder = any(
+                    isinstance(a, dict) and str(a.get("@id", "")).endswith("#founder")
+                    for a in authors
+                )
+                if not authors or not has_founder:
+                    errs.append(f"{rel_path}: Article.author must reference #founder (got {raw_author!r})")
         if isinstance(obj, dict) and "@graph" in obj:
             ws_nodes = [n for n in obj["@graph"] if isinstance(n, dict) and n.get("@type") == "WebSite"]
             if ws_nodes:
@@ -168,6 +226,9 @@ def audit_html_document(
                 ws_lang = ws_nodes[0].get("inLanguage")
                 if ws_lang != exp_ws:
                     errs.append(f"{rel_path}: WebSite.inLanguage={ws_lang!r} (expected {exp_ws!r})")
+
+    if breadcrumb_blocks > 1:
+        errs.append(f"{rel_path}: duplicate BreadcrumbList JSON-LD blocks ({breadcrumb_blocks})")
 
     if not found_root_graph:
         errs.append(f"{rel_path}: missing root @graph WebSite JSON-LD")
@@ -213,9 +274,11 @@ def audit_html_document(
 def run_self_test() -> int:
     bad_html = (
         '<!doctype html><html lang="en"><head></head><body><main>'
-        '<script type="application/ld+json">{"@graph":[{"@type":"WebSite","inLanguage":["en","es"]}]}</script>'
-        '<h1>Title</h1><p>Verdict:For users with undefined value and 2026MemePouch.</p>'
+        '<script id="bc" type="application/ld+json">[{"@type":"BreadcrumbList","itemListElement":[]}]</script>'
+        '<script type="application/ld+json">{"@graph":[{"@type":"BlogPosting","author":[{"@type":"Organization","name":"MemePouch"}]},{"@type":"WebSite","inLanguage":["en","es"]}]}</script>'
+        '<h1>Title</h1><p>Verdict:For users with undefined value and 2026MemePouch <a href="/">Link</a>Glued.</p>'
         '<a href="/does-not-exist">Broken</a><a href="http://localhost:3000/og">Leak</a>'
+        '<script type="application/ld+json">{"@type":"WebPage","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[]}}</script>'
         "</main></body></html>"
     ).encode("utf-8")
     errs = audit_html_document("blog/ja/sample.html", bad_html, {"/", "/blog"})
@@ -224,10 +287,14 @@ def run_self_test() -> int:
         ("wrong <html lang>", any("<html lang>" in e for e in errs)),
         ("missing content-language", any("content-language" in e for e in errs)),
         ("root JSON-LD before </main>", any("BEFORE </main>" in e for e in errs)),
+        ("heavy JSON-LD (BlogPosting in @graph) before <h1>", any("BEFORE <h1>" in e for e in errs)),
+        ("duplicate BreadcrumbList (top array + nested WebPage)", any("duplicate BreadcrumbList" in e for e in errs)),
+        ("Article/BlogPosting author array without #founder", any("Article.author must reference #founder" in e for e in errs)),
         ("wrong WebSite.inLanguage", any("WebSite.inLanguage" in e for e in errs)),
         ("template bug undefined", any("undefined" in e for e in errs)),
         ("glued prose Verdict:For", any("Verdict:For" in e for e in errs)),
         ("glued prose 2026MemePouch", any("2026MemePouch" in e for e in errs)),
+        ("glued inline </a>Glued", any("glued inline tag" in e for e in errs)),
         ("broken internal link", any("/does-not-exist" in e for e in errs)),
     ]
     failed = [name for name, ok in checks if not ok]
@@ -236,7 +303,7 @@ def run_self_test() -> int:
     if failed:
         print(f"FAIL self-test missed: {failed}", file=sys.stderr)
         return 1
-    print("PASS  check_rendered_html.py self-test caught all 9 bad HTML probes.")
+    print(f"PASS  check_rendered_html.py self-test caught all {len(checks)} bad HTML probes.")
     return 0
 
 

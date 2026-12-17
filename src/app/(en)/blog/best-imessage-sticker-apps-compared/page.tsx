@@ -112,10 +112,23 @@ export default function ArticlePage() {
             <strong>$29.99 one-time Lifetime unlock</strong>{" "}(zero weekly subscription traps),{" "}
             <strong>MemePouch</strong>{" "}is the top overall pick — running natively on iPhone and
             iPad (Split View, Slide Over, Stage Manager) with private iCloud sync. For free quick
-            cutouts of pets or selfies, Apple&apos;s built-in Photos long-press{" "}
-            <strong>Add Sticker</strong>{" "}needs no extra app; for browsing public creator packs or
-            freehand text borders, <strong>Stickies.Store</strong> or{" "}
-            <strong>Sticker Maker Studio</strong> fit that workflow better.
+            cutouts of pets or selfies,{" "}
+            <Link href="/alternatives/apple-stickers" className="font-bold text-blue-700 hover:underline">
+              Apple&apos;s built-in Photos Add Sticker
+            </Link>{" "}
+            needs no extra app; for browsing public creator packs or freehand text borders,{" "}
+            <Link href="/alternatives/stickies-store" className="font-bold text-blue-700 hover:underline">
+              Stickies.Store
+            </Link>{" "}
+            or{" "}
+            <Link href="/alternatives/sticker-maker-studio" className="font-bold text-blue-700 hover:underline">
+              Sticker Maker Studio
+            </Link>{" "}
+            fit that workflow better (or browse{" "}
+            <Link href="/alternatives" className="font-bold text-blue-700 hover:underline">
+              all 12 comparisons
+            </Link>
+            ).
           </p>
           <div className="overflow-x-auto rounded-xl border border-blue-100 bg-white">
             <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[640px]">
@@ -163,7 +176,11 @@ export default function ArticlePage() {
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-3 font-semibold text-slate-800">Sticker.ly</td>
+                  <td className="py-2.5 px-3 font-semibold text-slate-800">
+                    <Link href="/blog/sticker-ly-alternative-for-imessage" className="text-blue-700 hover:underline">
+                      Sticker.ly
+                    </Link>
+                  </td>
                   <td className="py-2.5 px-3 text-slate-700">iPhone / WhatsApp-focused</td>
                   <td className="py-2.5 px-3 text-slate-700">Ad-supported / recurring PLUS subscription</td>
                   <td className="py-2.5 px-3 text-slate-700">Public creator feed &amp; WhatsApp packs</td>

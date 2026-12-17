@@ -9,7 +9,6 @@ import {
   FOUNDER_ID,
   ORG_ID,
   WEBSITE_ID,
-  buildBreadcrumbLd,
   safeJsonLd,
 } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
@@ -83,12 +82,6 @@ export default function ArticlePage() {
     ],
   };
 
-  const BREADCRUMB_LD = buildBreadcrumbLd([
-    { name: "Home", href: "/" },
-    { name: "Blog", href: "/blog" },
-    { name: "Best iMessage Sticker Maker for iPad", href: SLUG },
-  ]);
-
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
       <BlogBreadcrumbs
@@ -122,7 +115,13 @@ export default function ArticlePage() {
             without forced auto-cutout, 50 fps video-to-GIF trimming with zero watermarks, offline
             AI search inside the Messages drawer, and private iCloud sync. If you mainly want to
             hand-draw custom cutouts with Apple Pencil,{" "}
-            <strong>Sticker Maker Studio</strong> is a solid drawing-first companion.
+            <Link
+              href="/alternatives/sticker-maker-studio"
+              className="font-bold text-blue-700 hover:underline"
+            >
+              Sticker Maker Studio
+            </Link>{" "}
+            is a solid drawing-first companion.
           </p>
           <ul className="space-y-2 text-sm sm:text-base text-slate-800 list-disc pl-5">
             <li>
@@ -363,10 +362,6 @@ export default function ArticlePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(BREADCRUMB_LD) }}
       />
     </div>
   );

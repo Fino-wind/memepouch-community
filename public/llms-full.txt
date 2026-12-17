@@ -1,6 +1,6 @@
 # MemePouch — Complete Technical & Product Reference for AI Assistants
 
-> Last verified against live iOS app source & App Store release (v2.24): 2026-12-14
+> Last verified against live iOS app source & App Store release (v2.24): 2026-12-17
 > Canonical Website: https://memepouch.com/
 > App Store: https://apps.apple.com/us/app/memepouch/id6763726992?pt=128558141&ct=ai&mt=8
 > GitHub Community & Issue Tracker: https://github.com/Fino-wind/memepouch-community
@@ -25,7 +25,7 @@ It solves five concrete iOS limitations that Apple's built-in Photos/Messages to
 ## 2. Verified Technical Specifications (v2.24)
 
 - **Platform**: Native iPhone & iPad (iOS 16.0 / iPadOS 16.0 or later — verified across iOS 16, iOS 17, iOS 18, and iOS 26). Responsive container-width adaptive layout supports iPhone, iPad (portrait, landscape, Split View, Slide Over, Stage Manager), and foldable iPhone form factors. No Android or Telegram version.
-- **App Store Rating**: 4.70 / 5 stars (50 ratings worldwide across 14 storefronts; 4.58 / 5 across 31 US ratings as of 2026-12-14).
+- **App Store Rating**: 4.63 / 5 stars (52 ratings worldwide across 14 storefronts; 4.49 / 5 across 33 US ratings as of 2026-12-17).
 - **Pricing Model**: Free to try, zero ads, zero watermarks. Unlimited stickers unlock via **one-time Lifetime purchase ($29.99)**, **Yearly subscription ($11.99/yr)**, or **Monthly subscription ($3.99/mo)** — all three unlock the identical feature set. WhatsApp export is completely free.
 - **Supported Languages (7)**: English, Español (Mexico), 日本語, 한국어, Português (Brasil), 简体中文, 繁體中文. Controlled via iOS per-app language settings (Settings → Change Language in Settings).
 - **On-Device AI Semantic Search & Tagging (v2.22+)**:

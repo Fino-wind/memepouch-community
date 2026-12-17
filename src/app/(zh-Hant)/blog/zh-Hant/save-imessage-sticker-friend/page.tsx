@@ -3,7 +3,7 @@ import { buildArticleMetadata } from "@/app/_lib/metadata";
 import Link from "next/link";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
@@ -33,7 +33,7 @@ export default function ArticlePage() {
       "iOS 顯示「儲存至貼圖」按鈕但點了卡住——這是 Apple 系統貼圖常駐程序的已知問題。真正可用的方法是先點開 MemePouch 抽屜，把貼圖直接拖入抽屜網格。本文說明背後原理與操作步驟。",
     datePublished: "2026-05-15",
     dateModified: "2026-11-25",
-    author: { "@id": ORG_ID },
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: { "@id": APP_ENTITY_ID },
     image: siteUrl("/img/og-home.png"),
@@ -359,9 +359,9 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/zh-Hant/save-imessage-sticker-friend" />
       </article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(HOWTO_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }} />
 
     </div>
   );

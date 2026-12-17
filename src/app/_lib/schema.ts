@@ -37,11 +37,13 @@ export const FOUNDER_SAME_AS = [
   FOUNDER_YOUTUBE_URL,
 ] as const;
 
-// Global App Store aggregate across 14 storefronts via `mp reviews` (4.70 avg / 50 ratings; US: 4.58 / 31).
+// Global App Store aggregate across 14 storefronts via `mp reviews --snapshot` (4.63 avg / 52 ratings; US: 4.49 / 33).
 export const APP_RATING = {
-  value: "4.70",
-  count: 50,
-  verifiedDate: "2026-12-14",
+  value: "4.63",
+  count: 52,
+  usValue: "4.49",
+  usCount: 33,
+  verifiedDate: "2026-12-17",
 } as const;
 
 export function safeJsonLd(obj: unknown): string {

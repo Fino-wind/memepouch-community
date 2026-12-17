@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { buildArticleMetadata } from "@/app/_lib/metadata";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
@@ -25,7 +25,7 @@ export default function ArticlePage() {
       "How MemePouch's optional 'Auto-delete originals after import' setting works — what it deletes, what it doesn't, how recovery via Photos Recently Deleted works, and the iCloud / shared library edge cases.",
     datePublished: "2026-05-20",
     dateModified: "2026-11-22",
-    author: { "@id": ORG_ID },
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/img/og-home.png"),
@@ -238,9 +238,9 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/auto-delete-photos-after-sticker-import" />
       </article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(HOWTO_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }} />
 
     </div>
   );

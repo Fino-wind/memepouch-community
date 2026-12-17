@@ -9,7 +9,6 @@ import {
   FOUNDER_ID,
   ORG_ID,
   WEBSITE_ID,
-  buildBreadcrumbLd,
   safeJsonLd,
 } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
@@ -118,12 +117,6 @@ export default function ArticlePage() {
       },
     ],
   };
-
-  const BREADCRUMB_LD = buildBreadcrumbLd([
-    { name: "Home", href: "/" },
-    { name: "Blog", href: "/blog" },
-    { name: "Save Snapchat Stickers & GIFs to iMessage", href: SLUG },
-  ]);
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
@@ -366,10 +359,6 @@ export default function ArticlePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(BREADCRUMB_LD) }}
       />
     </div>
   );

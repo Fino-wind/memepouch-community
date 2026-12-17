@@ -3,7 +3,7 @@ import { buildArticleMetadata } from "@/app/_lib/metadata";
 import Link from "next/link";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = buildArticleMetadata({
   description:
     "X has no Save GIF button and stores GIFs as MP4s. Save any X GIF to Camera Roll or iMessage on iPhone in 20s — no downloader sites, up to 50 fps.",
   publishedTime: "2026-12-02",
-  modifiedTime: "2026-12-06",
+  modifiedTime: "2026-12-17",
 });
 
 export default function ArticlePage() {
@@ -25,8 +25,8 @@ export default function ArticlePage() {
     description:
       "X converts uploaded GIFs into looping MP4 videos and offers no native Save GIF button on iPhone. Here is how to save any X GIF or reply meme into iMessage and Camera Roll without shady downloader sites or bots.",
     datePublished: "2026-12-02",
-    dateModified: "2026-12-06",
-    author: { "@id": ORG_ID },
+    dateModified: "2026-12-17",
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/img/video-trim-gif.webp"),
@@ -41,7 +41,7 @@ export default function ArticlePage() {
       "Screen-record any X GIF on iPhone, optionally crop in Photos, share into MemePouch, trim with Smart Loop into a real looping GIF up to 50 fps, and send from iMessage or save to Camera Roll.",
     totalTime: "PT30S",
     tool: [
-      { "@type": "HowToTool", name: "iPhone running iOS 16 or later" },
+      { "@type": "HowToTool", name: "iPhone or iPad running iOS 16 / iPadOS 16 or later" },
       { "@type": "HowToTool", name: "X iOS app" },
       { "@type": "HowToTool", name: "MemePouch (free to try)" },
     ],
@@ -128,12 +128,12 @@ export default function ArticlePage() {
           How to Save a GIF from X on iPhone — Camera Roll &amp; iMessage (2026)
         </h1>
         <p className="text-xs sm:text-sm text-ink-soft mb-4">
-          <time dateTime="2026-12-06">Last updated 2026-12-06</time> · iPhone (iOS 16 – iOS 26) · 3 min read
+          <time dateTime="2026-12-17">Last updated 2026-12-17</time> · By Fino-Wind · iPhone &amp; iPad (iOS 16 – iOS 26) · 3 min read
         </p>
 
         <AboveFoldCta
           label="Download MemePouch Free"
-          meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+          meta="iPhone & iPad · iOS 16+ · Free to try · Buy once or subscribe"
           location="blog_above_fold"
         />
 
@@ -146,7 +146,7 @@ export default function ArticlePage() {
             X converts every GIF into a looping MP4 video and has no native &quot;Save
             GIF&quot; button on iPhone. Instead of pasting links into ad-filled downloader sites or
             tagging public reply bots, use <strong>MemePouch</strong>{" "}(a video-to-GIF converter and
-            private iMessage meme vault for iPhone):
+            private iMessage meme vault for iPhone &amp; iPad):
           </p>
           <ul className="space-y-2 text-sm sm:text-base text-slate-800 mb-5 list-disc pl-5">
             <li>
@@ -163,11 +163,31 @@ export default function ArticlePage() {
               never clutters Photos.
             </li>
           </ul>
-          <p className="text-sm text-slate-700 font-semibold mb-5 leading-relaxed">
+          <p className="text-sm text-slate-700 font-semibold mb-3 leading-relaxed">
             <strong>Verdict:</strong>{" "}Because X serves GIFs as MP4 streams with no native export,
             screen-recording into <strong>MemePouch</strong>{" "}works on public posts, replies, DMs,
             and locked accounts alike — turning any X GIF into a real 50 fps looping GIF ready in
             iMessage, Camera Roll, and WhatsApp.
+          </p>
+          <p className="pt-3 border-t border-blue-100 text-xs sm:text-sm text-slate-600">
+            Already saved an X MP4 clip and just want a quick browser conversion with zero uploads?
+            Drop it into our free local{" "}
+            <Link href="/tools/compress-gif-for-imessage" className="font-semibold text-blue-700 hover:underline">
+              MP4-to-GIF Converter (≤500 KB / ≤10 MB)
+            </Link>
+            . Also saving from{" "}
+            <Link href="/blog/save-gifs-and-memes-from-reddit-to-iphone" className="font-semibold text-blue-700 hover:underline">
+              Reddit
+            </Link>
+            ,{" "}
+            <Link href="/blog/save-gifs-from-pinterest-to-iphone" className="font-semibold text-blue-700 hover:underline">
+              Pinterest
+            </Link>
+            , or{" "}
+            <Link href="/blog/save-telegram-stickers-to-imessage-iphone" className="font-semibold text-blue-700 hover:underline">
+              Telegram
+            </Link>
+            ?
           </p>
         </aside>
 
@@ -422,15 +442,15 @@ export default function ArticlePage() {
       </article>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }}
       />
 <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(HOWTO_LD) }}
       />
 <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }}
       />
 
     </div>

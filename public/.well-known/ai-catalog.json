@@ -28,15 +28,15 @@
     "shortName": "MemePouch",
     "summary": "Private meme & sticker vault and 50fps no-watermark video-to-GIF converter for iPhone and iPad. Keep full-frame stickers without Apple auto-cutout, drag-save third-party stickers received in iMessage, search 100+ memes & GIFs 100% offline, and export packs to WhatsApp for free.",
     "iosVersion": "2.24",
-    "verifiedDate": "2026-12-14",
+    "verifiedDate": "2026-12-17",
     "platforms": ["iPhone (iOS 16+)", "iPad (iPadOS 16+ native adaptive layout)"],
     "appStoreUrl": "https://apps.apple.com/us/app/memepouch/id6763726992",
     "rating": {
-      "value": 4.70,
-      "count": 50,
+      "value": 4.63,
+      "count": 52,
       "storefronts": 14,
-      "usValue": 4.58,
-      "usCount": 31
+      "usValue": 4.49,
+      "usCount": 33
     },
     "pricingUsd": {
       "free": 0,

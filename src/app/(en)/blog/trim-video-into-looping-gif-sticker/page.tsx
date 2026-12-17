@@ -3,7 +3,7 @@ import { buildArticleMetadata } from "@/app/_lib/metadata";
 import { cashCowLanguages } from "@/app/blog/_lib/i18n/hreflang";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
@@ -27,7 +27,7 @@ export default function ArticlePage() {
       "Walkthrough of MemePouch's video trim view, Smart loop endpoint detection (dHash), Boomerang fallback, and the encoder cascade that keeps the file under iMessage's 10 MB limit at up to 50 fps.",
     datePublished: "2026-05-20",
     dateModified: "2026-11-25",
-    author: { "@id": ORG_ID },
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/img/video-trim-gif.webp"),
@@ -39,37 +39,27 @@ export default function ArticlePage() {
     "@type": "HowTo",
     name: "Trim a video into a looping GIF sticker for iMessage",
     description:
-      "Use MemePouch's trim view + Smart loop detection to turn a video or screen recording into a seamless GIF sticker.",
+      "Use MemePouch's trim view and Smart Loop to turn any video or screen recording into a smooth GIF sticker.",
     totalTime: "PT3M",
     tool: [
-      { "@type": "HowToTool", name: "iPhone running iOS 16 or later" },
+      { "@type": "HowToTool", name: "iPhone or iPad (iOS 16+)" },
       { "@type": "HowToTool", name: "MemePouch (free to try)" },
     ],
     step: [
       {
         "@type": "HowToStep",
         name: "Import the video",
-        text: "Open MemePouch and tap 'Turn a video into a GIF'. Pick the clip from Photos. A screen recording, a downloaded video, or any short clip works.",
+        text: "Open MemePouch, tap 'Turn a video into a GIF', and pick any screen recording or video clip from Photos.",
       },
       {
         "@type": "HowToStep",
         name: "Drag the trim handles",
-        text: "Two sliders mark Start and End. Drag them to select up to 10 seconds. The preview seeks as you drag so you see exactly where each handle lands.",
+        text: "Drag Start and End handles to select up to 10 seconds with live frame seeking, or tap 'Use whole clip' for short clips.",
       },
       {
         "@type": "HowToStep",
-        name: "Or use the whole clip in one tap",
-        text: "If the clip is already short enough, tap 'Use whole clip' to expand the trim to the full length (capped at 10 seconds) in one tap. The button only appears when the trim isn't already full.",
-      },
-      {
-        "@type": "HowToStep",
-        name: "Pick a loop mode",
-        text: "Smart loop is the default — MemePouch finds the cleanest seam for you using perceptual frame matching. Boomerang plays forward-then-reversed for clips with no natural loop. Off plays as-is.",
-      },
-      {
-        "@type": "HowToStep",
-        name: "Save as GIF sticker",
-        text: "Tap Create GIF Sticker. The encoder tries seven recipes (50 → 10 fps, 600 → 200 px max dim) and ships the first one that fits iMessage's 10 MB attachment limit.",
+        name: "Pick a loop mode and save",
+        text: "Keep Smart Loop (default dHash seam matching), Boomerang, or Off, then tap Create GIF Sticker. The 7-step encoder auto-sizes from 50 fps / 600 px down to 10 fps / 200 px to fit iMessage's 10 MB limit.",
       },
     ],
   };
@@ -385,9 +375,9 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/trim-video-into-looping-gif-sticker" />
       </article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }} />
-<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(HOWTO_LD) }} />
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }} />
 
     </div>
   );

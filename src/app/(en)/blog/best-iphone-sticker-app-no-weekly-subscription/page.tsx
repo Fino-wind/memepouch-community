@@ -9,7 +9,6 @@ import {
   FOUNDER_ID,
   ORG_ID,
   WEBSITE_ID,
-  buildBreadcrumbLd,
   safeJsonLd,
 } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
@@ -83,12 +82,6 @@ export default function ArticlePage() {
     ],
   };
 
-  const BREADCRUMB_LD = buildBreadcrumbLd([
-    { name: "Home", href: "/" },
-    { name: "Blog", href: "/blog" },
-    { name: "Sticker App Without Weekly Subscriptions", href: SLUG },
-  ]);
-
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
       <BlogBreadcrumbs
@@ -136,7 +129,19 @@ export default function ArticlePage() {
             </li>
             <li>
               <strong>One unlock covers iPhone &amp; iPad:</strong>{" "}Synced privately through your
-              own Apple ID.
+              own Apple ID. See side-by-side pricing breakdowns against{" "}
+              <Link href="/alternatives/topstickers" className="text-blue-700 font-semibold hover:underline">
+                Top Stickers
+              </Link>
+              ,{" "}
+              <Link href="/alternatives/pixtide" className="text-blue-700 font-semibold hover:underline">
+                Pixtide ($39.99 Lifetime)
+              </Link>
+              , and{" "}
+              <Link href="/alternatives/paplo" className="text-blue-700 font-semibold hover:underline">
+                PAPLO
+              </Link>
+              .
             </li>
           </ul>
         </aside>
@@ -345,10 +350,6 @@ export default function ArticlePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(BREADCRUMB_LD) }}
       />
     </div>
   );

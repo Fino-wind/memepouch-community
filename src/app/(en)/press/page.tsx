@@ -39,8 +39,7 @@ const FACT_ROWS: ReadonlyArray<{ label: string; value: string }> = [
   },
   {
     label: "Latest release",
-    value:
-      "v2.24 (live on the App Store; verified 2026-12-14). Universal iPhone & iPad app.",
+    value: `v2.24 (live on the App Store; verified ${APP_RATING.verifiedDate}). Universal iPhone & iPad app.`,
   },
   {
     label: "Platforms & layout",
@@ -49,7 +48,7 @@ const FACT_ROWS: ReadonlyArray<{ label: string; value: string }> = [
   },
   {
     label: "App Store rating",
-    value: `${APP_RATING.value} / 5 stars across ${APP_RATING.count} global ratings in 14 storefronts (US: 4.58 / 31 ratings as of ${APP_RATING.verifiedDate}).`,
+    value: `${APP_RATING.value} / 5 stars across ${APP_RATING.count} global ratings in 14 storefronts (US: ${APP_RATING.usValue} / ${APP_RATING.usCount} ratings as of ${APP_RATING.verifiedDate}).`,
   },
   {
     label: "Pricing model",
@@ -169,7 +168,7 @@ export default function PressPage() {
 
       <AboveFoldCta
         label="Download MemePouch Free"
-        meta="v2.24 · Native iPhone & iPad · 4.70★ (50 ratings)"
+        meta={`v2.24 · Native iPhone & iPad · ${APP_RATING.value}★ (${APP_RATING.count} ratings)`}
         location="press_cta"
       />
 

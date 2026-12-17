@@ -94,14 +94,14 @@ export const POSTS: Post[] = [
     title: "How to Save a GIF from X on iPhone (2026)",
     description:
       "X converts every GIF to a looping MP4 with no Save GIF button. Screen-record once, share to MemePouch for a 50 fps Smart Loop GIF in iMessage or Camera Roll — no downloader sites or bots.",
-    badge: "New · 2026-12-02",
+    badge: "Updated · 2026-12-17",
   },
   {
     href: "/blog/save-stickers-and-gifs-from-instagram-to-imessage",
-    title: "How to Save Instagram Stickers & GIFs on iPhone (2026)",
+    title: "Save & Download Instagram Comment Stickers & GIFs (2026)",
     description:
-      "Save Instagram Reels comment stickers & DM GIFs to iMessage or Camera Roll in 10s — full frame with no Apple auto-cutout and 50 fps Smart Loop GIFs.",
-    badge: "New · 2026-12-02",
+      "Instagram has no Download button for Reels comment stickers or DM GIFs. Save static memes & 50 fps looping GIFs to iPhone Camera Roll or iMessage in 10s.",
+    badge: "Updated · 2026-12-17",
   },
   {
     href: "/blog/save-gifs-from-youtube-comments-to-imessage",
@@ -115,7 +115,7 @@ export const POSTS: Post[] = [
     title: "How to Save a GIF from Reddit on iPhone (2026)",
     description:
       "Reddit hosts post GIFs as v.redd.it MP4s and has no Save button for comment GIFs. Save any Reddit GIF or meme cleanly to iMessage & Camera Roll — up to 50 fps, no watermark.",
-    badge: "New · 2026-12-02",
+    badge: "Updated · 2026-12-17",
   },
   {
     href: "/blog/save-discord-gifs-and-stickers-to-imessage",
@@ -129,7 +129,7 @@ export const POSTS: Post[] = [
     title: "How to Save a GIF from Pinterest on iPhone (2026)",
     description:
       "Pinterest turns animated GIF Pins into frozen photos or video Pins. Save real 50 fps looping Pinterest GIFs to Camera Roll & iMessage on iPhone — no downloader sites.",
-    badge: "New · 2026-12-02",
+    badge: "Updated · 2026-12-17",
   },
   {
     href: "/blog/how-to-save-transparent-stickers-in-imessage",
@@ -147,10 +147,10 @@ export const POSTS: Post[] = [
   },
   {
     href: "/blog/fix-stickers-missing-in-imessage-drawer-bug",
-    title: "All iMessage Stickers Disappeared? 3-Step Fix (iOS 26)",
+    title: "Stickers Disappeared on iPhone? Get Them Back (iOS 26)",
     description:
-      "Stickers vanished or blank iMessage drawer after an iOS update? Run the 3-step com.apple.stickers reset and back up memes in an isolated vault.",
-    badge: "Updated · 2026-12-14",
+      "How to get disappeared iMessage stickers back on iPhone & iPad (iOS 18–26): 3-step Apple cache reset to recover your tray + an isolated backup vault.",
+    badge: "Updated · 2026-12-17",
   },
   {
     href: "/blog/make-whatsapp-stickers-iphone",
@@ -222,10 +222,10 @@ export const POSTS: Post[] = [
   },
   {
     href: "/blog/save-stickers-to-camera-roll",
-    title: "How to Save TikTok Stickers to Camera Roll (GIFs, 2026)",
+    title: "Save TikTok Stickers to Phone & Camera Roll (GIFs, 2026)",
     description:
-      "No Save button on TikTok? Save comment stickers as crisp photos or real looping .GIF files in your iPhone Photos Camera Roll in 10s — full frame, no watermark.",
-    badge: "Updated · 2026-12-14",
+      "No Save button on TikTok? Save comment stickers to your iPhone or Camera Roll as crisp photos or real 50 fps looping GIFs — full frame, zero watermark.",
+    badge: "Updated · 2026-12-17",
   },
   {
     href: "/blog/import-stickers-five-ways",
@@ -292,10 +292,10 @@ export const POSTS: Post[] = [
   },
   {
     href: "/blog/turn-screenshots-into-imessage-stickers",
-    title: "Turn iPhone Screenshots into iMessage Stickers (2026)",
+    title: "Make iPhone Stickers from Screenshots (Full Image, 2026)",
     description:
-      "Screenshot anything on screen, crop in iOS preview, Share → MemePouch, and Delete Screenshot — crisp full-frame iMessage stickers in 10s with zero photo clutter.",
-    badge: "Updated · 2026-12-14",
+      "Can you make stickers from screenshots on iPhone without Apple cutting off text? Crop in preview, Share → MemePouch, Delete Screenshot — full frame in 10s.",
+    badge: "Updated · 2026-12-17",
   },
   {
     href: "/blog/make-gif-stickers-for-imessage",

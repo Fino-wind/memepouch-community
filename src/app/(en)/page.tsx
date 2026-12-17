@@ -700,6 +700,9 @@ export default function Home() {
           <Link href="/alternatives" className="font-semibold text-pouch-deep hover:underline transition-colors">
             Compare alternatives →
           </Link>
+          <Link href="/tools/compress-gif-for-imessage" className="font-semibold text-pouch-deep hover:underline transition-colors">
+            Free GIF Compressor &amp; MP4→GIF →
+          </Link>
           <Link href="/press" className="font-semibold text-ink-soft hover:text-ink transition-colors">
             Fact sheet &amp; specs →
           </Link>

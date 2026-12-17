@@ -3,17 +3,17 @@ import { buildArticleMetadata } from "@/app/_lib/metadata";
 import Link from "next/link";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
 export const metadata: Metadata = buildArticleMetadata({
   path: "/blog/save-stickers-and-gifs-from-instagram-to-imessage",
-  title: "How to Save Instagram Stickers & GIFs on iPhone (2026)",
+  title: "Save & Download Instagram Comment Stickers & GIFs (2026)",
   description:
-    "Save Instagram Reels comment stickers & DM GIFs to iMessage or Camera Roll in 10s — full frame with no Apple auto-cutout and 50 fps Smart Loop GIFs.",
+    "Instagram has no Download button for Reels comment stickers or DM GIFs. Save static memes & 50 fps looping GIFs to iPhone Camera Roll or iMessage in 10s.",
   publishedTime: "2026-12-02",
-  modifiedTime: "2026-12-02",
+  modifiedTime: "2026-12-17",
 });
 
 export default function ArticlePage() {
@@ -21,12 +21,12 @@ export default function ArticlePage() {
     "@context": "https://schema.org",
     "@type": "Article",
     inLanguage: "en",
-    headline: "How to Save Stickers & GIFs from Instagram Comments to iMessage (2026)",
+    headline: "How to Save & Download Stickers & GIFs from Instagram Comments (2026)",
     description:
       "Instagram has no button to export Reels comment stickers or DM GIFs to iMessage or Camera Roll. Learn the 10-second screenshot flow for full-frame static stickers and the 50 fps screen-record workflow for looping GIFs with MemePouch.",
     datePublished: "2026-12-02",
-    dateModified: "2026-12-02",
-    author: { "@id": ORG_ID },
+    dateModified: "2026-12-17",
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/img/screenshot-crop-vault.webp"),
@@ -41,7 +41,7 @@ export default function ArticlePage() {
       "Import static Instagram comment stickers directly from iOS screenshot preview without cluttering Photos, or turn moving Instagram GIFs into 50 fps Smart Loop iMessage stickers with MemePouch.",
     totalTime: "PT30S",
     tool: [
-      { "@type": "HowToTool", name: "iPhone running iOS 16 or later" },
+      { "@type": "HowToTool", name: "iPhone or iPad running iOS 16 / iPadOS 16 or later" },
       { "@type": "HowToTool", name: "Instagram iOS app" },
       { "@type": "HowToTool", name: "MemePouch (free to try)" },
     ],
@@ -125,15 +125,15 @@ export default function ArticlePage() {
 
       <article>
         <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-2.5 text-slate-900 leading-tight">
-          How to Save Stickers &amp; GIFs from Instagram Comments to iMessage (2026)
+          How to Save &amp; Download Stickers &amp; GIFs from Instagram Comments (2026)
         </h1>
         <p className="text-xs sm:text-sm text-ink-soft mb-4">
-          <time dateTime="2026-12-02">Last updated 2026-12-02</time> · iPhone (iOS 16 – iOS 26) · 3 min read
+          <time dateTime="2026-12-17">Last updated 2026-12-17</time> · By Fino-Wind · iPhone &amp; iPad (iOS 16 – iOS 26) · 3 min read
         </p>
 
         <AboveFoldCta
           label="Download MemePouch Free"
-          meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+          meta="iPhone & iPad · iOS 16+ · Free to try · Buy once or subscribe"
           location="blog_above_fold"
         />
 
@@ -146,7 +146,7 @@ export default function ArticlePage() {
             Instagram locks comment stickers and DM GIFs inside its own app — there is no native
             export to iPhone Photos or iMessage. The fastest way to pull them into your personal
             collection is with <strong>MemePouch</strong>{" "}(a private iMessage sticker vault and
-            video-to-GIF converter for iPhone):
+            video-to-GIF converter for iPhone &amp; iPad):
           </p>
           <ul className="space-y-2 text-sm sm:text-base text-slate-800 mb-5 list-disc pl-5">
             <li>
@@ -162,6 +162,25 @@ export default function ArticlePage() {
               <strong>Save to Photos</strong> for a real Camera Roll GIF.
             </li>
           </ul>
+          <p className="pt-3 border-t border-blue-100 text-xs sm:text-sm text-slate-600">
+            Already recorded a clip and want a quick browser conversion? Try our free local{" "}
+            <Link href="/tools/compress-gif-for-imessage" className="font-semibold text-blue-700 hover:underline">
+              MP4-to-GIF &amp; 10 MB Compressor
+            </Link>{" "}
+            or see guides for{" "}
+            <Link href="/blog/save-snapchat-stickers-and-gifs-to-imessage" className="font-semibold text-blue-700 hover:underline">
+              Snapchat
+            </Link>
+            ,{" "}
+            <Link href="/blog/save-gif-from-x-twitter-to-iphone" className="font-semibold text-blue-700 hover:underline">
+              X
+            </Link>
+            , and{" "}
+            <Link href="/blog/save-gifs-from-pinterest-to-iphone" className="font-semibold text-blue-700 hover:underline">
+              Pinterest
+            </Link>
+            .
+          </p>
         </aside>
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
@@ -393,15 +412,15 @@ export default function ArticlePage() {
       </article>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }}
       />
 <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(HOWTO_LD) }}
       />
 <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }}
       />
 
     </div>

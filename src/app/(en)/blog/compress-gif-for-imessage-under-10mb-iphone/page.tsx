@@ -9,7 +9,6 @@ import {
   FOUNDER_ID,
   ORG_ID,
   WEBSITE_ID,
-  buildBreadcrumbLd,
   safeJsonLd,
 } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
@@ -118,12 +117,6 @@ export default function ArticlePage() {
     ],
   };
 
-  const BREADCRUMB_LD = buildBreadcrumbLd([
-    { name: "Home", href: "/" },
-    { name: "Blog", href: "/blog" },
-    { name: "Compress a GIF for iMessage Under 10 MB", href: SLUG },
-  ]);
-
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
       <BlogBreadcrumbs
@@ -168,10 +161,16 @@ export default function ArticlePage() {
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link
-              href="/tools/imessage-sticker-checker"
-              className="inline-flex items-center justify-center rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition"
+              href="/tools/compress-gif-for-imessage"
+              className="inline-flex items-center justify-center text-center rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition"
             >
-              Open Free GIF &amp; Sticker Checker →
+              Compress GIF Under 10 MB Locally →
+            </Link>
+            <Link
+              href="/tools/imessage-sticker-checker"
+              className="inline-flex items-center justify-center text-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 hover:border-slate-500 transition"
+            >
+              Check GIF Size &amp; FPS →
             </Link>
           </div>
         </aside>
@@ -356,10 +355,6 @@ export default function ArticlePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(BREADCRUMB_LD) }}
       />
     </div>
   );

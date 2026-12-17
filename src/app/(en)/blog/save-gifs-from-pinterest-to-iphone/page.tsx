@@ -3,7 +3,7 @@ import { buildArticleMetadata } from "@/app/_lib/metadata";
 import Link from "next/link";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = buildArticleMetadata({
   description:
     "Pinterest's Download button turns animated GIF Pins into still photos or disappears. Save real looping Pinterest GIFs to Camera Roll & iMessage on iPhone.",
   publishedTime: "2026-12-02",
-  modifiedTime: "2026-12-02",
+  modifiedTime: "2026-12-17",
 });
 
 export default function ArticlePage() {
@@ -25,8 +25,8 @@ export default function ArticlePage() {
     description:
       "Pinterest converts many animated GIF Pins into video Pins where Download image disappears or saves a frozen frame. Here is how to save any Pinterest GIF or reaction meme to iPhone Camera Roll and iMessage with MemePouch.",
     datePublished: "2026-12-02",
-    dateModified: "2026-12-02",
-    author: { "@id": ORG_ID },
+    dateModified: "2026-12-17",
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: [{ "@id": APP_ENTITY_ID }],
     image: siteUrl("/img/video-trim-gif.webp"),
@@ -41,7 +41,7 @@ export default function ArticlePage() {
       "Screen-record any moving Pinterest Pin on iPhone, crop in Photos, share into MemePouch, trim with Smart Loop up to 50 fps, and use in iMessage or save a real .gif to Camera Roll.",
     totalTime: "PT30S",
     tool: [
-      { "@type": "HowToTool", name: "iPhone running iOS 16 or later" },
+      { "@type": "HowToTool", name: "iPhone or iPad running iOS 16 / iPadOS 16 or later" },
       { "@type": "HowToTool", name: "Pinterest iOS app" },
       { "@type": "HowToTool", name: "MemePouch (free to try)" },
     ],
@@ -120,12 +120,12 @@ export default function ArticlePage() {
           How to Save a GIF from Pinterest to iPhone Camera Roll &amp; iMessage (2026)
         </h1>
         <p className="text-xs sm:text-sm text-ink-soft mb-4">
-          <time dateTime="2026-12-02">Last updated 2026-12-02</time> · iPhone (iOS 16 – iOS 26) · 3 min read
+          <time dateTime="2026-12-17">Last updated 2026-12-17</time> · By Fino-Wind · iPhone &amp; iPad (iOS 16 – iOS 26) · 3 min read
         </p>
 
         <AboveFoldCta
           label="Download MemePouch Free"
-          meta="iPhone · iOS 16+ · Free to try · Buy once or subscribe"
+          meta="iPhone & iPad · iOS 16+ · Free to try · Buy once or subscribe"
           location="blog_above_fold"
         />
 
@@ -137,7 +137,7 @@ export default function ArticlePage() {
             Pinterest&apos;s built-in &quot;Download image&quot; option disappears on video Pins or
             saves animated Pins as frozen still frames. To save a real looping Pinterest GIF to your
             iPhone Camera Roll and iMessage keyboard, use <strong>MemePouch</strong>{" "}(a video-to-GIF
-            converter and private sticker vault for iPhone):
+            converter and private sticker vault for iPhone &amp; iPad):
           </p>
           <ul className="space-y-2 text-sm sm:text-base text-slate-800 mb-5 list-disc pl-5">
             <li>
@@ -153,6 +153,22 @@ export default function ArticlePage() {
               auto-cutout, zero Photos clutter).
             </li>
           </ul>
+          <p className="pt-3 border-t border-blue-100 text-xs sm:text-sm text-slate-600">
+            Have a recorded Pinterest video Pin you want to turn into a looping GIF in Safari? Use
+            our free local{" "}
+            <Link href="/tools/compress-gif-for-imessage" className="font-semibold text-blue-700 hover:underline">
+              Browser MP4-to-GIF Compressor (zero uploads)
+            </Link>
+            . See also:{" "}
+            <Link href="/blog/save-gif-from-x-twitter-to-iphone" className="font-semibold text-blue-700 hover:underline">
+              X GIFs
+            </Link>{" "}
+            and{" "}
+            <Link href="/blog/save-gifs-and-memes-from-reddit-to-iphone" className="font-semibold text-blue-700 hover:underline">
+              Reddit GIFs
+            </Link>
+            .
+          </p>
         </aside>
 
         <p className="text-lg text-slate-700 mb-6 leading-relaxed">
@@ -312,15 +328,15 @@ export default function ArticlePage() {
       </article>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }}
       />
 <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOWTO_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(HOWTO_LD) }}
       />
 <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }}
       />
 
     </div>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { buildArticleMetadata } from "@/app/_lib/metadata";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import BlogBreadcrumbs from "@/app/_components/BlogBreadcrumbs";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, FOUNDER_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { APP_STORE_URL, siteUrl } from "@/app/site";
 import RelatedGuides from "@/app/_components/RelatedGuides";
 
@@ -31,7 +31,7 @@ export default function ArticlePage() {
       "用 MemePouch 把照片、迷因、GIF 做成 WhatsApp 貼圖包——選 3-30 張、按加入、在 WhatsApp 確認。GIF 會變成動態貼圖。",
     datePublished: "2026-07-11",
     dateModified: "2026-11-22",
-    author: { "@id": ORG_ID },
+    author: { "@id": FOUNDER_ID },
     publisher: { "@id": ORG_ID },
     about: { "@id": APP_ENTITY_ID },
     image: siteUrl("/img/og-home.png"),
@@ -80,9 +80,6 @@ export default function ArticlePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24" lang="zh-Hant">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE_LD) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }} />
-
       <article>
         <BlogBreadcrumbs
           current="iPhone 怎麼自製 WhatsApp 貼圖"
@@ -166,6 +163,8 @@ export default function ArticlePage() {
 
         <RelatedGuides href="/blog/zh-Hant/make-whatsapp-stickers-iphone" />
       </article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }} />
     </div>
   );
 }

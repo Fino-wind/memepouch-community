@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AboveFoldCta from "@/app/_components/AboveFoldCta";
 import { buildPageMetadata } from "@/app/_lib/metadata";
-import { APP_ENTITY_ID, ORG_ID } from "@/app/_lib/schema";
+import { APP_ENTITY_ID, ORG_ID, safeJsonLd } from "@/app/_lib/schema";
 import { siteUrl } from "@/app/site";
 import StickerCheckerClient from "./StickerCheckerClient";
 
@@ -65,15 +65,6 @@ const FAQ_LD = {
 export default function StickerCheckerPage() {
   return (
     <div className="max-w-3xl mx-auto px-6 pt-20 sm:pt-24 pb-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(TOOL_LD) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD) }}
-      />
-
       <nav aria-label="Breadcrumb" className="mb-3 text-xs text-ink-faint">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>
@@ -170,6 +161,14 @@ export default function StickerCheckerPage() {
           </li>
         </ul>
       </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(TOOL_LD) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_LD) }}
+      />
     </div>
   );
 }
