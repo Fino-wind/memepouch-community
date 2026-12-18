@@ -52,7 +52,7 @@ export default function ArticlePage() {
         name: "Does MemePouch run natively on iPad or in a stretched iPhone window?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "MemePouch v2.24 runs natively on iPadOS 16 or later with an adaptive multi-column layout for full screen, Split View, Slide Over, and Stage Manager — not a scaled letterboxed window.",
+          text: "MemePouch v2.25 runs natively on iPadOS 16 or later with an adaptive multi-column layout for full screen, Split View, Slide Over, and Stage Manager — not a scaled letterboxed window.",
         },
       },
       {
@@ -349,7 +349,7 @@ export default function ArticlePage() {
 
         <p className="text-xs text-ink-soft mt-6">
           Disclosure: I am the independent developer behind MemePouch. All feature and pricing
-          details above reflect live v2.24 on the App Store as of December 2026.
+          details above reflect live v2.25 on the App Store as of December 2026.
         </p>
 
         <RelatedGuides href={SLUG} />

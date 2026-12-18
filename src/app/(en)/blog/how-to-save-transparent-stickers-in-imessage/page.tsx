@@ -101,7 +101,7 @@ export default function TransparentStickersPage() {
         name: "Does this work for animated GIF stickers with transparent backgrounds?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes. MemePouch preserves transparency on both static PNG/WebP files and transparent looping GIFs, transmitting animated stickers through its high-bandwidth 10MB attachment route for uncompressed visual clarity.",
+          text: "Yes. MemePouch preserves alpha transparency on static PNG/WebP stickers and animated GIF/APNG/WebP/HEICS stickers alike — hardware-encoding ≤200-frame transparent animations into ≤500 KB .heics MSStickers on iOS 18+ (peelable onto chat bubbles once prepared) and automatically falling back to unmodified ≤10 MB attachments on iOS 16/17 or for heavier clips.",
         },
       },
     ],

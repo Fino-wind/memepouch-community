@@ -37,13 +37,19 @@ export const FOUNDER_SAME_AS = [
   FOUNDER_YOUTUBE_URL,
 ] as const;
 
+// Live App Store release metadata (decoupled from rating snapshots).
+export const APP_RELEASE = {
+  version: "2.25",
+  verifiedDate: "2026-12-18",
+} as const;
+
 // Global App Store aggregate across 14 storefronts via `mp reviews --snapshot` (4.63 avg / 52 ratings; US: 4.49 / 33).
 export const APP_RATING = {
   value: "4.63",
   count: 52,
   usValue: "4.49",
   usCount: 33,
-  verifiedDate: "2026-12-17",
+  verifiedDate: "2026-12-18",
 } as const;
 
 export function safeJsonLd(obj: unknown): string {
@@ -118,7 +124,7 @@ export function buildRootGraphJsonLd(inLanguage = "en-US") {
           "Video to GIF Converter, iMessage Sticker Manager",
         operatingSystem:
           "iOS 16 or later, iPadOS 16 or later (iOS 16, iOS 17, iOS 18, iOS 26)",
-        softwareVersion: "2.24",
+        softwareVersion: APP_RELEASE.version,
         url: `${SITE_URL}/`,
         downloadUrl: APP_STORE_URL,
         installUrl: APP_STORE_URL,
@@ -207,7 +213,8 @@ export function buildRootGraphJsonLd(inLanguage = "en-US") {
           "On-device AI semantic search in your own words for static memes, animated GIFs, and in-image text (100% offline)",
           "Self-learning search phrasing plus custom tags and batch tagging inside the app and iMessage drawer",
           "Video and screen recording to GIF converter up to 50 fps and 600 px, no watermark",
-          "Full-FPS native animated iMessage stickers on iOS 18+ (hardware HEICS MSSticker) with automatic 10 MB attachment fallback",
+          "Live streaming animated sticker previews right inside the iMessage drawer (iOS 16+, Reduce Motion aware)",
+          "Full-FPS native animated iMessage stickers on iOS 18+ (hardware .heics MSSticker ≤500 KB / ≤200 frames, peel-and-stick onto chat bubbles with aspect-fit framing once prepared) with automatic 10 MB attachment fallback",
           "Screenshot anything on your screen — TikTok comments, social posts, movie frames, chats — crop in iOS preview and Share → MemePouch with zero camera roll clutter",
           "Smart Loop perceptual dHash seam matching and Boomerang fallback",
           "Whole-image iMessage stickers with no auto-cutout or background removal",

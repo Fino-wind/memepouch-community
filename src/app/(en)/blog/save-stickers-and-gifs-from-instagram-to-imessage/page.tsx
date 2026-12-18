@@ -373,10 +373,13 @@ export default function ArticlePage() {
               Can I peel and stick saved Instagram stickers onto iMessage bubbles?
             </h3>
             <p className="text-slate-700 leading-relaxed">
-              Static stickers imported into MemePouch use Apple&apos;s native{" "}
-              <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code>{" "}route, so
-              you can drag and stick them directly onto any iMessage bubble. Animated GIFs send as
-              high-quality looping attachments up to 10 MB.
+              Yes — static stickers (iOS 16+) and prepared animated{" "}
+              <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.heics</code>{" "}stickers on
+              iOS 18+ (≤500 KB, ≤200 frames) use Apple&apos;s native{" "}
+              <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code>{" "}route so
+              you can drag and stick them directly onto any iMessage bubble (and preview them live
+              inside the drawer). Heavier GIFs or iOS 16/17 automatically fall back to unmodified
+              looping attachments up to 10 MB.
             </p>
           </div>
           <div>

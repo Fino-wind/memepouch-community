@@ -205,7 +205,7 @@ export default function AppleStickersAlternativePage() {
         },
         {
           q: "Will my full-frame memes stay animated in iMessage?",
-          a: "Yes. Static stickers peel and stick directly onto chat bubbles via MSSticker (≤500 KB). When you tap an animated GIF, APNG, WebP, or HEICS sticker on iOS 18+, MemePouch hardware-encodes a full-FPS .heics MSSticker (≤500 KB) for crisp native sticker sizing, and automatically falls back to Messages' unmodified 10 MB attachment pipeline on iOS 16/17 or whenever a clip exceeds 200 frames or 500 KB.",
+          a: "Yes. Visible animated stickers play live right inside the iMessage drawer. Static stickers peel and stick onto chat bubbles via MSSticker (≤500 KB), and on iOS 18+, animated GIF, APNG, WebP, and HEICS stickers hardware-encode to full-FPS .heics MSSticker (≤500 KB, ≤200 frames) for crisp native sizing and aspect-fit peel-and-stick onto chat bubbles once prepared — automatically falling back to Messages' unmodified 10 MB attachment pipeline on iOS 16/17 or heavier clips.",
         },
       ]}
     />

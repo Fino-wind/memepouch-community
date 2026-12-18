@@ -58,7 +58,7 @@ export default function VideoToGifStickerPage() {
       {
         "@type": "HowToStep",
         name: "Automatic quantization and compression",
-        text: "MemePouch optimizes the color palette and frame rate with its high-bandwidth 10MB attachment route, bypassing Apple's rigid 500KB sticker ceiling while ensuring smooth continuous looping up to 50fps.",
+        text: "MemePouch encodes your looping GIF up to 50 fps under 10 MB, previews it live inside the iMessage drawer, and on iOS 18+ hardware-encodes ≤200-frame clips into ≤500 KB transparent .heics MSStickers (with automatic ≤10 MB attachment fallback for heavier clips or iOS 16/17).",
       },
       {
         "@type": "HowToStep",
@@ -85,7 +85,7 @@ export default function VideoToGifStickerPage() {
         name: "Why do custom GIF stickers fail or freeze in iMessage?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Apple's native MSSticker bubble format imposes a strict 500KB cap; exceeding it triggers an immediate MSStickerErrorDomain crash and fails to send. MemePouch bypasses this limitation entirely by leveraging a dedicated 10MB conversation attachment pipeline, allowing crisp, high-framerate animated GIFs up to 50fps and 600px without freezing.",
+          text: "Apple's native MSSticker format enforces a strict 500 KB cap; pushing an oversized raw GIF through it fails or freezes on frame 1. On iOS 18+, MemePouch hardware-encodes ≤200-frame animations into ≤500 KB transparent .heics MSStickers (crisp native sizing plus bubble peel-and-stick once prepared) and automatically falls back to unmodified ≤10 MB attachments on iOS 16/17 or for heavier clips so animations never freeze.",
         },
       },
       {
@@ -170,8 +170,14 @@ export default function VideoToGifStickerPage() {
           </li>
         </ul>
         <p className="text-slate-700 leading-relaxed mb-6">
-          MemePouch solves this by transmitting animations through a dedicated <strong>10MB attachment route</strong>{" "}(<code>conversation.insertAttachment</code>).
-          This bypasses the fragile 500KB MSSticker barrier, unlocking high-framerate playback up to 50fps with uncompressed retina resolution.
+          MemePouch solves this with a dual-track pipeline: on <strong>iOS 18+</strong>, clips up to
+          200 source frames hardware-encode into ≤500 KB transparent{" "}
+          <code>.heics</code>{" "}native <code>MSSticker</code>{" "}files — playing live right inside
+          your iMessage drawer and peeling straight onto chat bubbles once prepared. Whenever an
+          animation exceeds 200 frames, stays over 500 KB as <code>.heics</code>, or runs on iOS
+          16/17, MemePouch seamlessly falls back to Apple&apos;s unmodified{" "}
+          <strong>10 MB attachment route</strong>{" "}(<code>conversation.insertAttachment</code>)
+          so full motion up to 50 fps never freezes.
         </p>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">

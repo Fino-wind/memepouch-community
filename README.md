@@ -18,7 +18,7 @@
 - **Live Photo → GIF in one tap.** Save it instantly, or open the trim editor first if you want to fine-tune the loop.
 - **Import from anywhere.** Photos picker (up to 30 at once), the iOS Share Sheet (from Safari, Files, WhatsApp, and more), paste from clipboard, or drag-and-drop. Share a video from Photos and MemePouch opens the trim editor for you.
 - **Filter by Images or GIFs.** A quick toggle at the top of your library — in the app *and* in the iMessage drawer — so you can pull up a GIF reaction without scrolling.
-- **Preview before you send.** Long-press any GIF in your library for a full-screen animated preview.
+- **Live animated previews & peel-and-stick in iMessage (v2.25).** Visible animated stickers play smoothly right inside the iMessage drawer so you can spot the exact reaction at a glance. On iOS 18+, both static stickers and prepared animated `.heics` stickers (≤500 KB / ≤200 frames) peel and stick right onto chat bubbles with crisp aspect-fit framing; heavier clips automatically send via iMessage's 10 MB full-quality attachment path. Long-press any GIF in the main app for a full-screen animated preview too.
 - **Smart sorting.** Your library quietly floats the stickers you use most to the top, and keeps a freshly imported one up front for 24 hours. No settings to fiddle with.
 - **Pin to Top.** Long-press a sticker and pin your go-to reactions to the very front; drag the pinned ones into the exact order you want.
 - **Group them your way.** Make your own categories — cats, reactions, one per group chat — and long-press a sticker to file it. The tabs show up in the iMessage drawer too. Delete a category and the stickers stay.

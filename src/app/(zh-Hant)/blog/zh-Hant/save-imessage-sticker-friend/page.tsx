@@ -108,7 +108,7 @@ export default function ArticlePage() {
         name: "存好之後,我要怎麼把這張貼圖傳給別人?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "在任何 iMessage 聊天裡,點輸入欄左邊的 App 圖示,選 MemePouch,點你要傳的貼圖。MemePouch 會自動收回鍵盤回到聊天畫面,貼圖已經放在輸入欄了——點傳送就行。靜態貼圖還能像 Apple 系統貼圖一樣,長按拖到對方的訊息泡泡上「貼」過去;GIF 貼圖則作為高畫質附件單獨傳出去。",
+          text: "在任何 iMessage 聊天裡,點輸入欄左邊的 App 圖示,選 MemePouch（抽屜內直接流暢播放動圖預覽）,點一下即可傳出去並自動收回鍵盤。靜態貼圖（iOS 16+）與 iOS 18+ 上預熱就緒的動態 .heics 貼圖（≤500 KB / ≤200 幀）還能直接長按拖到對方訊息泡泡上「貼」過去;超限重動圖或 iOS 16/17 會自動作為 ≤10 MB 高畫質附件單獨傳出去。",
         },
       },
       {
@@ -254,9 +254,9 @@ export default function ArticlePage() {
           MemePouch 幫你省了這一步。
         </p>
         <p className="text-slate-700 leading-relaxed mb-12">
-          靜態貼圖還能像 Apple 系統貼圖一樣,長按拖到對方訊息泡泡上「貼」過去;
-          GIF 動態貼圖則作為高畫質附件單獨傳出去——
-          畫質比 Apple 系統貼圖路徑(被 500 KB 大小限制)好太多。
+          抽屜裡的動態貼圖還會直接流暢播放預覽，一眼就能挑中想要的反應。靜態貼圖與 iOS 18+ 上準備就緒的動態{" "}
+          <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.heics</code>{" "}貼圖都能長按拖到對方訊息泡泡上「貼」過去；
+          超過 500 KB / 200 幀的重動圖或 iOS 16/17 則自動回落為 ≤10 MB 高畫質附件傳送，絕不掉幀。
         </p>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
@@ -325,7 +325,7 @@ export default function ArticlePage() {
           <div>
             <h3 className="text-lg font-semibold text-slate-900 mb-2">這個 App 能用在 WhatsApp / LINE / Telegram 嗎?</h3>
             <p className="text-slate-700 leading-relaxed">
-              iMessage 是主戰場（貼圖住在 iMessage 抽屜裡，支援靜態貼訊息、GIF 走附件路徑），同時內建免費的{" "}
+              iMessage 是主戰場（貼圖住在 iMessage 抽屜裡，支援動圖即時預覽、靜態與 iOS 18+ 預熱就緒的動態 .heics 貼圖均能撕貼泡泡，超限自動走 ≤10 MB 附件），同時內建免費的{" "}
               <Link href="/blog/zh-Hant/make-whatsapp-stickers-iphone" className="text-blue-600 hover:underline">
                 WhatsApp 貼圖包匯出
               </Link>

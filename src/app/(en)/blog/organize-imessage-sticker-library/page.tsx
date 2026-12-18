@@ -244,20 +244,21 @@ export default function ArticlePage() {
         scopes the grid to animated stickers and you can pick without scrolling past static ones.
       </p>
       <p className="text-slate-700 leading-relaxed">
-        Animated stickers also carry a small <strong>GIF</strong>{" "}badge in the bottom-right of
-        each card — a visual confirm that the sticker will animate when sent, not just sit as a
-        still frame.
+        Animated stickers also play smoothly right inside the iMessage drawer (iOS 16+, Reduce
+        Motion aware) and carry a small <strong>GIF</strong>{" "}badge in the bottom-right of each
+        card — so you can spot the exact moving reaction at a glance before tapping or peeling it
+        onto a bubble.
       </p>
 
       <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900 not-prose">
         Preview before you send
       </h2>
       <p className="text-slate-700 leading-relaxed">
-        Tap the play button on a GIF card to open a full-screen looping preview powered by a
-        custom <code className="text-sm bg-slate-100 px-1 rounded">CGImageSource</code>-based
-        renderer. Use it to check that the loop seam is clean — Smart loop usually nails it, but
-        for the rare clip where the seam shows, you can spot it before sending instead of after.
-        Tap anywhere to dismiss.
+        Besides live streaming animated previews right inside the iMessage drawer, you can tap the
+        play button on any GIF card in the main app to open a full-screen looping preview powered
+        by a custom <code className="text-sm bg-slate-100 px-1 rounded">CGImageSource</code>-based
+        renderer. Use it to check that the loop seam is clean before sending. Tap anywhere to
+        dismiss.
       </p>
 
       <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900 not-prose">

@@ -108,7 +108,7 @@ export default function ArticlePage() {
         name: "保存好之后,我怎么把这张贴纸发给别人?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "在任意 iMessage 聊天里,点输入框左边的「应用」图标,选 MemePouch,然后点你要发的贴纸。MemePouch 会自动收起键盘回到聊天界面,贴纸已经放在输入框里——你点发送就行。静态贴纸还能像 Apple 系统贴纸一样,长按拖到对方消息气泡上「贴」过去;GIF 贴纸则作为高清附件单独发出去。",
+          text: "在任意 iMessage 聊天里,点输入框左边的「应用」图标,选 MemePouch（抽屉内直接流畅播放动图预览）,点一下即可发出去并自动收起键盘。静态贴纸（iOS 16+）与 iOS 18+ 上预热就绪的动态 .heics 贴纸（≤500 KB / ≤200 帧）还能直接长按拖到对方消息气泡上「贴」过去;超限重动图或 iOS 16/17 会自动作为 ≤10 MB 高清附件单独发出去。",
         },
       },
       {
@@ -257,9 +257,9 @@ export default function ArticlePage() {
           MemePouch 帮你省了这一步。
         </p>
         <p className="text-slate-700 leading-relaxed mb-12">
-          静态贴纸还能像 Apple 系统贴纸一样,长按拖到对方消息气泡上「贴」过去;
-          GIF 动态贴纸则作为高清附件单独发出去——
-          画质比 Apple 系统贴纸路径(被 500 KB 大小限制)好得多。
+          抽屉里的动态贴纸还会直接流畅播放预览，一眼就能挑中想要的反应。静态贴纸与 iOS 18+ 上准备就绪的动态{" "}
+          <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.heics</code>{" "}贴纸都能长按拖到对方消息气泡上「贴」过去；
+          超过 500 KB / 200 帧的重动图或 iOS 16/17 则自动回落为 ≤10 MB 高清附件发送，绝不卡帧。
         </p>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
@@ -347,7 +347,7 @@ export default function ArticlePage() {
           <div>
             <h3 className="text-lg font-semibold text-slate-900 mb-2">这个 App 能用在 WhatsApp / 微信 / Telegram 吗?</h3>
             <p className="text-slate-700 leading-relaxed">
-              iMessage 是主战场（贴纸住在 iMessage 抽屉里，支持静态贴消息泡泡、GIF 走附件路径），同时内置免费的{" "}
+              iMessage 是主战场（贴纸住在 iMessage 抽屉里，支持动图实时预览、静态与 iOS 18+ 预热就绪的动态 .heics 贴纸均能撕贴气泡，超限自动走 ≤10 MB 附件），同时内置免费的{" "}
               <Link href="/blog/zh/make-whatsapp-stickers-iphone" className="text-blue-600 hover:underline">
                 WhatsApp 贴纸包导出
               </Link>

@@ -228,18 +228,30 @@ export default function StickerCheckerClient() {
         }
         const over10mb = file.size > GIF_LIMIT_BYTES;
         const over500kb = file.size > STATIC_LIMIT_BYTES;
+        const isSingleFrame = parsed.frameCount <= 1;
+        const over200Frames = parsed.frameCount > 200;
         const tips: string[] = [];
 
         if (over10mb) {
           tips.push(
-            `At ${formatBytes(file.size)}, this GIF exceeds iMessage's 10 MB attachment ceiling and will likely fail or compress badly. MemePouch automatically encodes down a 7-tier ladder (50 → 10 fps, 600 → 200 px) to fit cleanly under 10 MB.`,
+            `At ${formatBytes(file.size)}, this GIF exceeds iMessage's 10 MB attachment ceiling and will be rejected on direct GIF import. Compress it under 10 MB first with our free browser GIF compressor, or re-create it from the original video in MemePouch (7-tier 50 → 10 fps ladder auto-fits under 10 MB).`,
+          );
+        } else if (isSingleFrame) {
+          tips.push(
+            "Single-frame GIF detected — MemePouch keeps .gif files unmodified and routes 1-frame GIFs via iMessage's ≤10 MB attachment path instead of .heics or static MSSticker. Save or import as PNG/JPEG if you want bubble peel-and-stick.",
+          );
+        } else if (over200Frames) {
+          tips.push(
+            `At ${parsed.frameCount} frames (over the 200-frame ceiling for hardware .heics MSStickers), MemePouch skips .heics encoding and sends this GIF unmodified via iMessage's ≤10 MB attachment path (full animation preserved, tap-to-send rather than bubble peel).`,
           );
         } else if (over500kb) {
           tips.push(
-            "Over 500 KB, Apple's MSSticker API rejects animated stickers for bubble-peeling — MemePouch automatically routes animated GIFs through iMessage's 10 MB full-quality attachment pipe instead.",
+            `Raw GIF is ${formatBytes(file.size)} (>500 KB) with ${parsed.frameCount} frames (≤200). On iOS 18+, MemePouch hardware-encodes it into a ≤500 KB transparent .heics MSSticker so it can peel onto chat bubbles once prepared; if the encoded .heics still exceeds 500 KB (or on iOS 16/17), it automatically falls back to iMessage's ≤10 MB attachment path.`,
           );
         } else {
-          tips.push("Fits comfortably under both iMessage's 500 KB and 10 MB thresholds.");
+          tips.push(
+            `Fits under Apple's 500 KB and 200-frame envelope (${parsed.frameCount} frames) — on iOS 18+, MemePouch delivers a native .heics MSSticker with bubble peel-and-stick once prepared (and ≤10 MB attachment fallback on iOS 16/17).`,
+          );
         }
 
         if (parsed.frameCount > 1 && parsed.avgFps > 0 && parsed.avgFps < 15) {
@@ -253,6 +265,36 @@ export default function StickerCheckerClient() {
           );
         }
 
+        const sizeMessage = over10mb
+          ? `Too large for iMessage (${formatBytes(file.size)} > 10 MB limit)`
+          : isSingleFrame
+            ? `Single-frame GIF (${formatBytes(file.size)} / 10 MB max · sends inline; use PNG/JPEG for bubble peel)`
+            : over200Frames
+              ? `Ready for 10 MB attachment path (${formatBytes(file.size)}, ${parsed.frameCount} frames > 200-frame .heics cap)`
+              : over500kb
+                ? `Ready for iMessage (${formatBytes(file.size)} / 10 MB max · eligible for iOS 18+ .heics)`
+                : `Ready for iMessage (${formatBytes(file.size)} — under 500 KB & 200-frame limits)`;
+
+        const routeLabel = over10mb
+          ? "Compress Under 10 MB First (or Re-encode from Original Video)"
+          : isSingleFrame
+            ? "10 MB Attachment Path (Single-Frame GIF)"
+            : over200Frames
+              ? "10 MB Animated Attachment Path (>200 Frames)"
+              : over500kb
+                ? "iOS 18+ .heics MSSticker (≤ 500 KB) / 10 MB Fallback"
+                : "Native Animated MSSticker (.heics ≤ 500 KB on iOS 18+)";
+
+        const routeDetail = over10mb
+          ? "Files over 10 MB cannot send directly through iMessage's attachment limit or import as raw GIFs in MemePouch. Shrink this GIF under 10 MB with our free local browser compressor, or import the original video into MemePouch so the 7-tier encoder auto-fits under 10 MB."
+          : isSingleFrame
+            ? "Only 1 frame detected inside a .gif container. MemePouch preserves raw GIF bytes and routes single-frame GIFs through iMessage's ≤10 MB attachment path (tap-to-send inline); convert to PNG or JPEG if you want a ≤500 KB static MSSticker that peels onto chat bubbles."
+            : over200Frames
+              ? `Because ${parsed.frameCount} frames exceeds the 200-frame hardware .heics limit, MemePouch routes this file directly through iMessage's unmodified ≤10 MB attachment path (keeps full motion cleanly inline; tap-to-send only).`
+              : over500kb
+                ? "On iOS 18+, MemePouch tries hardware-encoding ≤200-frame GIFs into a ≤500 KB transparent .heics MSSticker for native sizing and peel-and-stick once prepared; if the encoded .heics still exceeds 500 KB (or on iOS 16/17), it falls back cleanly to iMessage's unmodified ≤10 MB attachment path (tap-to-send)."
+                : "Under both 500 KB and 200 frames — on iOS 18+, MemePouch hardware-encodes to transparent .heics MSSticker for crisp native sizing and aspect-fit bubble peel-and-stick once prepared (with automatic 10 MB attachment fallback on iOS 16/17).";
+
         setReport({
           fileName: file.name,
           mimeType: file.type || "image/gif",
@@ -264,13 +306,10 @@ export default function StickerCheckerClient() {
           avgFps: parsed.avgFps,
           durationSec: parsed.durationSec,
           loopsForever: parsed.loopsForever,
-          sizeVerdict: over10mb ? "fail" : over500kb ? "pass" : "pass",
-          sizeMessage: over10mb
-            ? `Too large for iMessage (${formatBytes(file.size)} > 10 MB limit)`
-            : `Ready for iMessage GIF attachment (${formatBytes(file.size)} / 10 MB max)`,
-          routeLabel: "Animated Attachment Path (≤ 10 MB)",
-          routeDetail:
-            "Animated GIFs bypass Apple's 500 KB MSSticker cap by sending as full-frame attachments in iMessage (cannot peel onto bubbles, keeps full animation).",
+          sizeVerdict: over10mb ? "fail" : "pass",
+          sizeMessage,
+          routeLabel,
+          routeDetail,
           tips,
         });
         return;

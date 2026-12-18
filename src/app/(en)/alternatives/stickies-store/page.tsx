@@ -81,7 +81,7 @@ export default function StickiesStoreAlternativePage() {
           dimension: "iMessage animation delivery",
           competitor: "Animated MSSticker packs with peel-and-place support",
           memepouch:
-            "Native hardware HEICS animated stickers on iOS 18+ plus automatic 10 MB attachment fallback & auto-collapse",
+            "Live animated drawer previews (iOS 16+) + hardware .heics MSSticker on iOS 18+ (≤500 KB / ≤200 frames, peel-and-place once prepared) + automatic 10 MB attachment fallback & auto-collapse",
         },
         {
           dimension: "Privacy & storage",
@@ -199,7 +199,7 @@ export default function StickiesStoreAlternativePage() {
         },
         {
           q: "Does MemePouch support peel-and-place stickers in iMessage?",
-          a: "Yes for static stickers — inside the iMessage drawer you can long-press and peel-and-place any static sticker directly onto a message bubble, or tap to send. For animated GIFs and moving stickers, tap once in the drawer to send via full-FPS hardware .heics MSSticker on iOS 18+ (≤500 KB) with automatic 10 MB attachment fallback.",
+          a: "Yes — for both static and animated stickers. Inside the iMessage drawer you can preview moving stickers live, tap to send, or long-press to peel and place static stickers (iOS 16+) and prepared animated .heics stickers on iOS 18+ (≤500 KB / ≤200 frames) right onto chat bubbles with aspect-fit framing. Heavier animations or iOS 16/17 automatically fall back to Messages' 10 MB attachment path.",
         },
         {
           q: "Can I export my MemePouch stickers to WhatsApp too?",

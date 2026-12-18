@@ -86,7 +86,7 @@ export default function PaploAlternativePage() {
           dimension: "iMessage animated delivery",
           competitor: "Standard sticker & motion GIF export",
           memepouch:
-            "Tap-to-send full-FPS hardware HEICS on iOS 18+ (≤500 KB) + automatic 10 MB attachment fallback; static stickers peel-and-stick",
+            "Live animated drawer previews + full-FPS hardware HEICS on iOS 18+ (≤500 KB, peel-and-stick onto bubbles once prepared) + automatic 10 MB fallback",
         },
         {
           dimension: "iPad multitasking & sync",
@@ -204,7 +204,7 @@ export default function PaploAlternativePage() {
         },
         {
           q: "Does MemePouch work on iPad as well as iPhone?",
-          a: "Yes. MemePouch v2.24 runs natively on both iPhone and iPad with Split View, Slide Over, and Stage Manager support, syncing stickers, categories, pinned order, and 30-day Recently Deleted via your own private Apple iCloud.",
+          a: "Yes. MemePouch v2.25 runs natively on both iPhone and iPad with Split View, Slide Over, and Stage Manager support, syncing stickers, categories, pinned order, and 30-day Recently Deleted via your own private Apple iCloud.",
         },
         {
           q: "Can I use MemePouch stickers in WhatsApp too?",

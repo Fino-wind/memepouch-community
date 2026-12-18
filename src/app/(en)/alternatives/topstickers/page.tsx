@@ -204,7 +204,7 @@ export default function TopStickersAlternativePage() {
         },
         {
           q: "Does MemePouch work on both iPhone and iPad?",
-          a: "Yes. MemePouch v2.24 runs natively on iPhone and iPad (iOS 16+ / iPadOS 16+) with Split View, Slide Over, Stage Manager support, and automatic sync through your private iCloud.",
+          a: "Yes. MemePouch v2.25 runs natively on iPhone and iPad (iOS 16+ / iPadOS 16+) with Split View, Slide Over, Stage Manager support, and automatic sync through your private iCloud.",
         },
       ]}
     />

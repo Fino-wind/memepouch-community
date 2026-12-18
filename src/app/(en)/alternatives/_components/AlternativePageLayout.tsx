@@ -188,7 +188,7 @@ export function AlternativePageLayout(props: AlternativePageProps) {
         description: pageDescription,
         inLanguage: "en-US",
         datePublished: "2026-12-14",
-        dateModified: "2026-12-14",
+        dateModified: "2026-12-18",
         about: { "@id": APP_ENTITY_ID },
         isPartOf: { "@id": WEBSITE_ID },
         publisher: { "@id": ORG_ID },
@@ -248,9 +248,9 @@ export function AlternativePageLayout(props: AlternativePageProps) {
           </h1>
 
           <p className="text-xs sm:text-sm text-ink-faint mb-4">
-            <time dateTime="2026-12-14">Verified 2026-12-14</time> · iPhone &amp; iPad
-            (iOS 16 – iOS 26) · MemePouch v2.24 ({APP_RATING.value}★ / {APP_RATING.count}{" "}
-            global App Store ratings)
+            <time dateTime="2026-12-18">Updated 2026-12-18</time> · MemePouch v2.25 (
+            {APP_RATING.value}★ / {APP_RATING.count} global ratings, iOS 16 – iOS 26) ·{" "}
+            {competitorName} details checked 2026-12-14
           </p>
 
           <AboveFoldCta
@@ -313,7 +313,7 @@ export function AlternativePageLayout(props: AlternativePageProps) {
                       {competitorName}
                     </th>
                     <th scope="col" className="font-bold text-pouch-deep min-w-[14.5rem]">
-                      MemePouch (v2.24)
+                      MemePouch (v2.25)
                     </th>
                   </tr>
                 </thead>
@@ -528,7 +528,7 @@ export function AlternativePageLayout(props: AlternativePageProps) {
 
             <p className="mt-8 border-t border-line pt-5 text-xs leading-relaxed text-ink-faint">
               <strong className="font-semibold text-ink-soft">Disclosure:</strong>{" "}
-              I build MemePouch (App Store ID 6763726992, v2.24, native iPhone &amp; iPad,{" "}
+              I build MemePouch (App Store ID 6763726992, v2.25, native iPhone &amp; iPad,{" "}
               {APP_RATING.value}★ across {APP_RATING.count} global ratings).{" "}
               {competitorFullName} details verified on 2026-12-14:{" "}
               {competitorCheckedNote}. Pricing and features on third-party apps can vary

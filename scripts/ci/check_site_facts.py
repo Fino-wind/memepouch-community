@@ -66,8 +66,10 @@ BANNED = {
     # v2.24 起已原生支持 iPhone & iPad（TARGETED_DEVICE_FAMILY=1,2），禁再写仅 iPhone / 兼容模式
     r"iPhone[- ]only|iPhone\s+compatibility\s+mode|designed\s+for\s+portrait\s+iPhone": "v2.24 起已原生适配 iPhone 与 iPad（TARGETED_DEVICE_FAMILY=1,2），禁止再写仅限 iPhone 或兼容模式",
     r"iPhone\s*専用|아이폰\s*전용|iPhone\s*전용|iPhone\s*专属|iPhone\s*專屬": "v2.24 起已原生适配 iPhone & iPad，多语种页禁用「仅 iPhone/iPhone 专属」过时说法",
-    # #167 动图抽屉撕贴尚未上线（v2.24 仅静图支持抽屉长按撕贴，动图点发走 iOS 18+ .heics MSSticker / 10 MB 回落）
-    r"(?:HEICS\s+native\s+animated\s+stickers\s+with\s+peel|peel-and-place\s+static\s+and\s+native\s+HEICS\s+animated)": "v2.24 仅静态贴纸支持抽屉长按撕贴（#167 未上线），动图是点发走 iOS 18+ .heics MSSticker + 10 MB 回落",
+    # v2.25 起（#167/#176 已全量上线）iOS 18+ 预热就绪的动态 .heics（≤500 KB / ≤200 帧）已支持抽屉预览与撕贴，
+    # 精准锚定「无条件宣称所有 GIF 不能撕贴 / 不走 MSSticker / 仅静图可贴动图只走附件」，不误伤合规的 10 MB 超限回落说明
+    r"GIFs?(?:\s+stickers?)?\s+(?:don(?:'|’|&apos;)t|doesn(?:'|’|&apos;)t|can(?:'|’|&apos;)t|cannot)\s+(?:peelable-stick|peel|attach|stick)\s+(?:to|onto)|not\s+(?:as\s+)?MSSticker\s+objects|attachments?\s+instead\s+of\s+(?:MSStickers?|bubble\s+stickers?)|not\s+stuck\s+onto\s+someone(?:'|’|&apos;)s\s+existing": "v2.25 起 iOS 18+ 动图（≤200 帧编为 ≤500 KB .heics）已支持抽屉预览与预热就绪后撕贴到气泡，禁再写无条件「GIF 不能撕贴 / 不走 MSSticker」",
+    r"失去「黏在(?:消息|訊息)泡泡上」的能力|支持静态贴(?:消息)?泡泡[、,，]\s*GIF\s*走附件|支援靜態貼(?:訊息|泡泡)[、,，]\s*GIF\s*走附件": "v2.25 起 iOS 18+ 动图（≤500 KB / ≤200 帧 .heics）已支持撕贴到气泡，仅超限或 iOS 16/17 回落 10 MB 附件",
     # 中文站防过时断言
     r"没有\s*订阅|沒有\s*訂閱|无\s*订阅|無\s*訂閱": "2.15 起已同时支持订阅与买断，不要写无订阅",
     r"没有\s*分析追踪|沒有\s*分析追蹤": "PostHog 匿名使用分析在运行；只可写无第三方广告追踪",
@@ -97,7 +99,7 @@ def scan_text_files() -> list[tuple[Path, str]]:
     out = []
     for p in sorted(SITE.glob("src/**/*.tsx")) + sorted(SITE.glob("src/**/*.ts")):
         out.append((p, strip_comments(p.read_text(encoding="utf-8"))))
-    for rel in ("README.md", "public/llms.txt", "public/llms-full.txt"):
+    for rel in ("README.md", "public/llms.txt", "public/llms-full.txt", "public/.well-known/ai-catalog.json"):
         extra = SITE / rel
         if extra.exists():
             out.append((extra, extra.read_text(encoding="utf-8")))
@@ -255,6 +257,34 @@ def check_metadata_hygiene() -> list[str]:
     return bad
 
 
+# ── 7. 跨文件发布版本号一致性（schema.ts / ai-catalog / llms / press）──────
+def check_version_sync() -> list[str]:
+    schema_p = SITE / "src/app/_lib/schema.ts"
+    if not schema_p.exists():
+        return []
+    m_rel = re.search(r'APP_RELEASE\s*=\s*\{[^}]*version:\s*"(\d+\.\d+)"', schema_p.read_text(encoding="utf-8"), re.S)
+    if not m_rel:
+        return ["src/app/_lib/schema.ts 缺少 APP_RELEASE.version"]
+    expected = m_rel.group(1)
+    bad = []
+    checks = [
+        ("public/.well-known/ai-catalog.json", r'"iosVersion":\s*"(\d+\.\d+)"'),
+        ("public/llms.txt", r"Latest Release:\s*v(\d+\.\d+)"),
+        ("public/llms-full.txt", r"App Store release \(v(\d+\.\d+)\)"),
+        ("src/app/(en)/press/page.tsx", r"Verified Product Facts \(v(\d+\.\d+)\)"),
+    ]
+    for rel, pat in checks:
+        p = SITE / rel
+        if not p.exists():
+            continue
+        m = re.search(pat, p.read_text(encoding="utf-8"))
+        if not m:
+            bad.append(f"{rel} 未找到版本号声明")
+        elif m.group(1) != expected:
+            bad.append(f"{rel} 写着 v{m.group(1)}，与 schema.ts APP_RELEASE.version (v{expected}) 不一致")
+    return bad
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--self-test", action="store_true",
@@ -272,8 +302,15 @@ def main() -> int:
             ("英文过时断言（仅 iMessage）", "MemePouch keeps the whole image, works only in iMessage."),
             ("过时平台断言（iPad 兼容模式）", "Runs on iPad in iPhone compatibility mode."),
             ("过时多语种平台断言（iPhone 专属）", "iPhone専用 · iOS 16以降"),
-            ("未上线动图撕贴断言（#167）", "MemePouch delivers full-FPS hardware HEICS native animated stickers with peel-and-place support."),
+            ("过时动图不能撕贴（JSX &apos; 折行）", "Trade-off: GIFs don&apos;t\n        peelable-stick to message bubbles like MSSticker objects do."),
+            ("过时动图不走 MSSticker 断言", "No — GIF stickers send as attachments, not as MSSticker objects."),
+            ("中文过时动图不能黏泡泡断言", "代价是失去「黏在消息泡泡上」的能力。"),
+            ("中文过时静贴动附件二分断言", "支持静态贴消息泡泡、GIF 走附件路径。"),
             ("旧 fps 档位", "<li><strong>15 fps</strong>, max 300 px on the longest edge</li>"),
+        ]
+        safe_probes = [
+            ("合规 10 MB 超限回落英文说明", "Heavier clips (>500 KB or >200 frames) fall back to 10 MB attachments and cannot peel onto bubbles."),
+            ("合规 iOS 16/17 回落中文说明", "在 iOS 16/17 或超限时自动回落 10 MB 附件，不能黏在别人的消息上。"),
         ]
         failed = []
         for name, text in probes:
@@ -284,10 +321,15 @@ def main() -> int:
             print(f"  {'✅' if hit else '❌ 没抓到'}  {name}")
             if not hit:
                 failed.append(name)
+        for name, text in safe_probes:
+            hit = check_banned([(SITE / "safe.tsx", text)])
+            print(f"  {'✅' if not hit else '❌ 误报'}  {name}")
+            if hit:
+                failed.append(name)
         if failed:
-            print(f"\nFAIL  {len(failed)} 条已知坏输入没被抓到 —— 这些检查是空转的。", file=sys.stderr)
+            print(f"\nFAIL  {len(failed)} 条自测探针失败 —— 守卫存在漏抓或误报。", file=sys.stderr)
             return 1
-        print("\nPASS  已知坏输入全部被正确拒绝。")
+        print("\nPASS  全部坏输入被正确拒绝，且合规回落文案零误报。")
         return 0
 
     files = scan_text_files()
@@ -298,6 +340,7 @@ def main() -> int:
     problems.append(("死链", dead))
     problems.append(("缺图", missing))
     problems.append(("SEO/OG 元信息", check_metadata_hygiene()))
+    problems.append(("版本一致性", check_version_sync()))
 
     specs = app_specs()
     skipped = []
@@ -309,7 +352,7 @@ def main() -> int:
 
     total = sum(len(v) for _, v in problems)
     if total == 0:
-        checked = "排他断言 / 死链 / 缺图 / SEO-OG" + ("" if skipped else " / 规格数字 / 语种数")
+        checked = "排他断言 / 死链 / 缺图 / SEO-OG / 版本一致性" + ("" if skipped else " / 规格数字 / 语种数")
         print(f"PASS  {checked} 全部对得上。")
         for s in skipped:
             print(f"      跳过：{s}")

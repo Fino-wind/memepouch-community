@@ -118,10 +118,12 @@ export default function ArticlePage() {
           <li>
             <strong>From a video:</strong>{" "}tap &quot;Turn a video into a GIF&quot;, pick a clip
             from your library, trim up to 10 seconds, and MemePouch saves it as an animated GIF
-            sticker. GIF stickers ship as full-quality Messages attachments (no 500 KB cap) — you
-            get sharper, longer clips than Apple&apos;s MSSticker route allows. Trade-off: GIF
-            stickers send as their own message bubble, not stuck onto someone&apos;s existing
-            bubble like a static sticker.
+            sticker that previews live inside the iMessage drawer. On iOS 18+, clips up to 200
+            frames hardware-encode into ≤500 KB native{" "}
+            <code className="text-sm bg-slate-100 px-1 rounded">.heics</code>{" "}MSStickers so you
+            can tap to send or peel and stick them onto chat bubbles once prepared; heavier clips
+            or iOS 16/17 automatically fall back to unmodified ≤10 MB Messages attachments
+            (tap-to-send inline).
           </li>
           <li>
             <strong>From the clipboard:</strong>{" "}copy an image in Safari, Twitter/X, or any
@@ -176,10 +178,13 @@ export default function ArticlePage() {
         <p className="text-slate-700 leading-relaxed mb-6">
           Apple&apos;s MSSticker spec caps static stickers (PNG / JPEG) at <strong>500 KB</strong>{" "}
           — MemePouch auto-compresses by progressively reducing dimensions and JPEG quality until
-          the file fits. For GIFs, MemePouch ships them as Messages attachments instead of
-          MSStickers, so they&apos;re not subject to the 500 KB cap and can be up to{" "}
-          <strong>10 MB</strong> and <strong>10 seconds</strong>. Shorter clips (around 3 seconds)
-          still feel snappiest in chat and loop most naturally, but longer is supported.
+          the file fits. For animated GIFs (up to <strong>10 MB</strong> and{" "}
+          <strong>10 seconds</strong>), MemePouch on iOS 18+ hardware-encodes ≤200-frame clips into
+          ≤500 KB transparent <code className="text-sm bg-slate-100 px-1 rounded">.heics</code>{" "}
+          MSStickers for native sticker sizing and bubble peel-and-stick once prepared, and
+          automatically falls back to unmodified ≤10 MB Messages attachments on iOS 16/17 or for
+          heavier clips. Shorter clips (around 3 seconds) still feel snappiest in chat and loop
+          most naturally, but longer is supported.
         </p>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">

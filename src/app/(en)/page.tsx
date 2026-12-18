@@ -34,6 +34,10 @@ const HOME_FAQ = [
     a: "Yes — pick or screen-record any clip, share it to MemePouch, trim up to 10 seconds, and MemePouch encodes it at up to 50 fps with Smart Loop seam matching and zero watermark.",
   },
   {
+    q: "Can animated GIF stickers preview in the iMessage drawer and peel onto chat bubbles?",
+    a: "Yes. Visible animated stickers play smoothly right inside the iMessage drawer (iOS 16+), and on iOS 18+ clips up to 200 frames that fit Apple's ≤500 KB .heics MSSticker cap can be long-pressed to peel and stick straight onto any chat bubble once prepared. Heavier animations or iOS 16/17 fall back seamlessly to iMessage's ≤10 MB full-quality attachment path.",
+  },
+  {
     q: "Can I use my MemePouch stickers in WhatsApp too?",
     a: "Yes. Export any 3 to 30 stickers from your library to WhatsApp as a static or animated WebP sticker pack for free — the same library works in both iMessage and WhatsApp.",
   },
@@ -139,7 +143,7 @@ export default function Home() {
           <div className="text-center lg:text-left">
             <p className="rise inline-flex items-center gap-2 rounded-full border border-line bg-cream px-3.5 py-1 text-xs sm:text-sm font-semibold text-ink-soft mb-3.5 shadow-sm max-w-full" style={{ "--rise-delay": "0s" } as React.CSSProperties}>
               <span className="w-2 h-2 rounded-full bg-mint shrink-0" />
-              <span>New in v2.24 · Native iPad &amp; offline AI search</span>
+              <span>New in v2.25 · Animated peel &amp; live previews</span>
             </p>
 
             <h1 className="rise text-[2.1rem] sm:text-5xl lg:text-[3.1rem] xl:text-6xl font-bold tracking-tight text-ink mb-3.5 text-balance leading-[1.06]" style={{ "--rise-delay": "0.08s" } as React.CSSProperties}>
@@ -189,7 +193,7 @@ export default function Home() {
             <div aria-hidden="true" className="absolute -inset-10 rounded-full bg-sun/25 blur-3xl" />
             <PhoneFrame
               src="/img/app-home.webp"
-              alt="MemePouch v2.24 home screen — offline AI sticker search bar, Turn a video into a GIF, Import from Photos, Live Photo to GIF, Paste an image, AI Index, and WhatsApp export"
+              alt="MemePouch v2.25 home screen — offline AI sticker search bar, Turn a video into a GIF, Import from Photos, Live Photo to GIF, Paste an image, AI Index, and WhatsApp export"
               className="rotate-2 hover:rotate-0 transition-transform"
               priority
             />

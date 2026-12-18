@@ -108,7 +108,7 @@ export default function ArticlePage() {
         name: "Will the Live Photo sticker animate when I send it in iMessage?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes — Live Photo GIFs in MemePouch send as full-quality iMessage attachments (the same 10 MB attachment path video GIFs use), so the animation plays inline in the chat just like any other GIF. They don't peelable-stick to message bubbles like MSSticker objects do; that's the trade-off for keeping the full motion.",
+          text: "Yes — Live Photo GIFs in MemePouch play live inside the iMessage drawer. On iOS 18+, clips that fit Apple's ≤500 KB / ≤200-frame .heics MSSticker limit send at crisp native sticker size and can even peel onto chat bubbles once prepared; heavier clips or iOS 16/17 fall back seamlessly to iMessage's 10 MB full-quality attachment path.",
         },
       },
     ],
@@ -242,11 +242,14 @@ export default function ArticlePage() {
           line. MemePouch&apos;s 10 MB attachment route preserves much higher fidelity.
         </li>
         <li>
-          <strong>Native sticker drawer attach vs attachment send.</strong>{" "}Apple&apos;s Live
-          Stickers can peel onto message bubbles like a regular MSSticker. MemePouch&apos;s
-          GIF stickers send as their own bubble (attachment route) because the 500 KB MSSticker
-          cap can&apos;t hold a sharp 2-second motion video. Trade-offs of the architecture,
-          not a missing feature.
+          <strong>Native peel-and-stick + 10 MB full-motion fallback.</strong>{" "}On iOS 18+,
+          MemePouch hardware-encodes ≤200-frame Live Photo GIFs into ≤500 KB native transparent{" "}
+          <code className="text-sm bg-slate-100 px-1 rounded">.heics</code>{" "}MSStickers so you
+          can preview them live in the drawer and peel them onto chat bubbles too (with crisp
+          aspect-fit framing once prepared). When a clip exceeds 200 frames, cannot fit under 500 KB
+          as <code className="text-sm bg-slate-100 px-1 rounded">.heics</code>, or runs on iOS
+          16/17, MemePouch automatically falls back to the 10 MB attachment route so full motion
+          never freezes.
         </li>
       </ul>
 

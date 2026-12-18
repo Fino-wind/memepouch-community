@@ -103,7 +103,7 @@ export default function ArticlePage() {
             name: "Will a whole-image sticker still peel and stick onto iMessage bubbles?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes for static stickers — MemePouch sends them as real MSSticker objects (auto-compressed ≤500 KB), so you can peel and stick them onto any bubble. Animated GIFs use hardware-encoded .heics on iOS 18+ or iMessage's 10 MB attachment path.",
+              text: "Yes — both static stickers (iOS 16+) and prepared animated .heics stickers on iOS 18+ (≤500 KB, ≤200 frames) send as real MSSticker objects that you can peel and stick onto any iMessage bubble with aspect-fit framing. Heavier animations or iOS 16/17 automatically use iMessage's 10 MB attachment path.",
             },
           },
           {
@@ -291,9 +291,13 @@ export default function ArticlePage() {
               Will a full-frame sticker still stick onto someone&apos;s message bubble?
             </h3>
             <p className="text-slate-700 leading-relaxed">
-              Yes — static stickers in MemePouch are real{" "}
+              Yes — both static stickers (iOS 16+) and prepared animated{" "}
+              <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.heics</code>{" "}stickers on
+              iOS 18+ (≤500 KB, ≤200 frames) are real{" "}
               <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code>{" "}objects
-              you can peel, rotate, and drop onto any bubble.
+              you can peel, rotate, and drop onto any bubble with aspect-fit framing. Heavier
+              animations or iOS 16/17 fall back automatically to iMessage&apos;s 10 MB attachment
+              path.
             </p>
           </div>
           <div>

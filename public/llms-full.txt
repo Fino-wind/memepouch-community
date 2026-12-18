@@ -1,6 +1,6 @@
 # MemePouch — Complete Technical & Product Reference for AI Assistants
 
-> Last verified against live iOS app source & App Store release (v2.24): 2026-12-17
+> Last verified against live iOS app source & App Store release (v2.25): 2026-12-18
 > Canonical Website: https://memepouch.com/
 > App Store: https://apps.apple.com/us/app/memepouch/id6763726992?pt=128558141&ct=ai&mt=8
 > GitHub Community & Issue Tracker: https://github.com/Fino-wind/memepouch-community
@@ -22,10 +22,10 @@ It solves five concrete iOS limitations that Apple's built-in Photos/Messages to
 
 ---
 
-## 2. Verified Technical Specifications (v2.24)
+## 2. Verified Technical Specifications (v2.25)
 
 - **Platform**: Native iPhone & iPad (iOS 16.0 / iPadOS 16.0 or later — verified across iOS 16, iOS 17, iOS 18, and iOS 26). Responsive container-width adaptive layout supports iPhone, iPad (portrait, landscape, Split View, Slide Over, Stage Manager), and foldable iPhone form factors. No Android or Telegram version.
-- **App Store Rating**: 4.63 / 5 stars (52 ratings worldwide across 14 storefronts; 4.49 / 5 across 33 US ratings as of 2026-12-17).
+- **App Store Rating**: 4.63 / 5 stars (52 ratings worldwide across 14 storefronts; 4.49 / 5 across 33 US ratings as of 2026-12-18).
 - **Pricing Model**: Free to try, zero ads, zero watermarks. Unlimited stickers unlock via **one-time Lifetime purchase ($29.99)**, **Yearly subscription ($11.99/yr)**, or **Monthly subscription ($3.99/mo)** — all three unlock the identical feature set. WhatsApp export is completely free.
 - **Supported Languages (7)**: English, Español (Mexico), 日本語, 한국어, Português (Brasil), 简体中文, 繁體中文. Controlled via iOS per-app language settings (Settings → Change Language in Settings).
 - **On-Device AI Semantic Search & Tagging (v2.22+)**:
@@ -36,9 +36,10 @@ It solves five concrete iOS limitations that Apple's built-in Photos/Messages to
   - **Custom Tags & Batch Tagging**: Single-sticker or multi-select tag editor (`Edit Tags`) plus a live OCR/auto-tag preview on single stickers and quick-tag filter chips in the iMessage drawer.
   - **Honest Setup, On-Demand Model & Latency Profile**: To keep the App Store download lightweight, the local iOS 18+ semantic search model downloads once on-demand onto your device (over Wi-Fi automatically or on tap, SHA-256 verified, excluded from iCloud backup, and removable anytime in Settings; zero user data is ever sent). First-time library indexing takes ~10–20 seconds once (with live staged progress bar); first semantic query after app/drawer launch takes ~2–3 seconds to wake up; subsequent searches finish in milliseconds and work 100% offline in Airplane Mode.
   - **Strict Privacy Boundary**: Local search index, OCR text, custom tags, learned queries, and semantic vectors stay strictly in the on-device App Group container — never uploaded to our servers, never synced to CloudKit, and never logged in analytics.
-- **Dual-Track + iOS 18+ Full-FPS `.heics` iMessage Sending Architecture (v2.24+)**:
-  - **Static stickers (PNG, JPEG, HEIC auto-converted, transparent RGBA PNG)**: Full-bleed native `MSSticker` (`≤500 KB`, 4-column compact drawer grid) — can be peeled, rotated, and stuck directly onto message bubbles just like native Apple stickers.
-  - **Animated stickers (GIF, APNG, animated WebP, HEIC sequence)**: On **iOS 18+**, tapping hardware-encodes to a full-FPS transparent `.heics` (`≤500 KB`, `480 px`, zero frame-dropping, cached after first send) delivered via native `MSSticker` so animated stickers render at clean native sticker scale with zero frosted gray box. On **iOS 16/17**, or if a clip exceeds 200 frames or 500 KB, MemePouch seamlessly falls back to unmodified `MSConversation.insertAttachment` (up to **10 MB**, original bytes kept intact).
+- **Dual-Track + iOS 18+ `.heics` iMessage Sending, Live Drawer Previews & Animated Peel-and-Stick (v2.25)**:
+  - **Live streaming animated previews inside the iMessage drawer (iOS 16+)**: Visible animated stickers play smoothly right inside the Messages drawer via serial single-frame streaming previews (stride-sampled to ≤12 fps preserving real-time playback speed, downsampled to ≤152 px, capped at 12 concurrent visible cells to stay well inside iOS's 120 MiB extension memory ceiling, and respecting Reduce Motion), so you can spot the exact moving reaction at a glance.
+  - **Static stickers (PNG, JPEG, HEIC auto-converted, transparent RGBA PNG)**: Full-bleed native `MSSticker` (`≤500 KB`, 4-column compact drawer grid, iOS 16+) — can be peeled, rotated, and stuck directly onto message bubbles just like native Apple stickers, with aspect-fit framing for non-square memes.
+  - **Animated stickers (GIF, APNG, animated WebP, HEIC sequence)**: On **iOS 18+**, clips up to 200 source frames hardware-encode to transparent `.heics` (`≤500 KB`, up to `480 px`, full-FPS across the first three quality rungs with a 2× stride 4th fallback rung, cached locally after first send/prep; extension cold-encode respects a 36 MiB RGBA budget) delivered via native `MSSticker` so animated stickers render at clean native sticker scale with zero frosted gray box — and once prepared, can be long-pressed right in the iMessage drawer to peel and stick directly onto chat bubbles with crisp aspect-fit framing (no square lift halo on wide/tall stickers). On **iOS 16/17**, or if a clip exceeds 200 frames or cannot fit under 500 KB as `.heics`, MemePouch seamlessly falls back to unmodified `MSConversation.insertAttachment` (up to **10 MB**, original bytes kept intact, tap-to-send).
   - **Auto-collapse**: Tapping a sticker automatically collapses the iMessage extension back to the chat input bar.
 - **Video-to-GIF 7-Step Encoder Cascade** (selects highest-quality tier fitting under 10 MB):
   1. `50 fps` · max `600 px` longest edge (GIF 2/100 s frame-delay ceiling)
@@ -121,7 +122,7 @@ It solves five concrete iOS limitations that Apple's built-in Photos/Messages to
 ## 5. Complete Guide Index
 
 - https://memepouch.com/ — Product homepage
-- https://memepouch.com/press — Canonical Press Kit & Product Fact Sheet (v2.24)
+- https://memepouch.com/press — Canonical Press Kit & Product Fact Sheet (v2.25)
 - https://memepouch.com/alternatives — Dedicated Alternatives & Comparisons Hub
 - https://memepouch.com/alternatives/imgplay — Best ImgPlay Alternative (No Watermark, 50fps GIFs)
 - https://memepouch.com/alternatives/ezgif — Best Ezgif Alternative on iPhone & iPad (iMessage)

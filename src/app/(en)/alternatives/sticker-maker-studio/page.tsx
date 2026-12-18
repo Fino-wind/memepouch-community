@@ -29,7 +29,7 @@ export default function StickerMakerStudioAlternativePage() {
             For iPad and iPhone users who want an ad-free, native Split View &amp; Stage
             Manager meme vault with automatic iCloud sync between devices, full-frame
             screenshots without manual cutout tracing, 50 fps Smart Loop GIFs, and 100%
-            offline AI search inside iMessage, <strong>MemePouch</strong> (v2.24) is the
+            offline AI search inside iMessage, <strong>MemePouch</strong> (v2.25) is the
             purpose-built Sticker Maker Studio alternative.
           </p>
           <p className="text-ink-soft">
@@ -191,7 +191,7 @@ export default function StickerMakerStudioAlternativePage() {
       faqs={[
         {
           q: "Does MemePouch run natively on iPad or just as a stretched phone screen?",
-          a: "MemePouch v2.24 is a universal native iPhone and iPad app (iOS 16+ / iPadOS 16+). Its adaptive multi-column interface supports portrait, landscape, Split View, Slide Over, and Stage Manager.",
+          a: "MemePouch v2.25 is a universal native iPhone and iPad app (iOS 16+ / iPadOS 16+). Its adaptive multi-column interface supports portrait, landscape, Split View, Slide Over, and Stage Manager.",
         },
         {
           q: "Do my stickers sync automatically between my iPhone and iPad?",

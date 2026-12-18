@@ -42,7 +42,7 @@ export default function ArticlePage() {
     inLanguage: "zh-Hans",
     name: "做一张保留整张原图、不被自动去背的 iMessage 贴纸",
     description:
-      "用 MemePouch 把整张照片、GIF 或 Live Photo 导入成 iMessage 贴纸，不会经过 Apple Vision 框架的主体侦测去背。静态贴纸可以贴在消息泡泡上像 Apple 系统贴纸一样，但保留完整画面。",
+      "用 MemePouch 把整张照片、GIF 或 Live Photo 导入成 iMessage 贴纸，不会经过 Apple Vision 的主体去背。静态（iOS 16+）与 iOS 18+ 动图均能贴到消息泡泡，同时保留完整画面。",
     totalTime: "PT30S",
     supply: [
       { "@type": "HowToSupply", name: "iPhone（iOS 16 或以上）" },
@@ -66,7 +66,7 @@ export default function ArticlePage() {
         "@type": "HowToStep",
         position: 3,
         name: "从 iMessage 抽屉发送",
-        text: "在任何聊天里点 iMessage 抽屉的 MemePouch 图标，你的贴纸会出现在网格里。点一下就传出去，或长按拖到对方消息泡泡上「黏」上去（跟系统贴纸一样）。GIF 会以完整画质的附件方式发送。",
+        text: "在任何聊天点 iMessage 抽屉的 MemePouch，动图直接播放预览。静态（iOS 16+）与 iOS 18+ 预热就绪的动图（≤500 KB / ≤200 帧）均支持长按黏到消息泡泡，超限自动走 10 MB 附件。",
       },
     ],
   };
@@ -105,7 +105,7 @@ export default function ArticlePage() {
         name: "整张原图的贴纸还能像 Apple 贴纸那样黏在消息泡泡上吗？",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "可以。透过 MemePouch 的 iMessage 扩充功能传出去的静态贴纸是真正的 MSSticker 对象，你可以长按然后拖到别人的消息泡泡上，跟 Apple 去背贴纸完全一样的操作。GIF 贴纸则是透过 Messages 附件流程发送——它们会以自己独立的消息泡泡传出去，不能黏在别人的消息上（这是不被 500 KB 限制的代价）。",
+          text: "可以。静态贴纸（iOS 16+）与 iOS 18+ 预热就绪的 .heics 动图（≤500 KB / ≤200 帧）均为原生 MSSticker，均支持长按撕贴到气泡；仅超限或 iOS 16/17 回落 ≤10 MB 附件。",
         },
       },
       {
@@ -197,7 +197,7 @@ export default function ArticlePage() {
           </p>
           <p className="text-lg sm:text-xl font-medium text-slate-900 leading-snug mb-6">
             iOS 的「加入贴纸」一定会自动去背，没办法关。要保留整张原图，就用第三方贴纸包
-            App（例如 <strong>MemePouch</strong>）导入——静态贴纸照样能黏消息泡泡，GIF 则以完整附件发送。
+            App（例如 <strong>MemePouch</strong>）导入——静图（iOS 16+）与 iOS 18+ 预热就绪的动图（≤500 KB / ≤200 帧）均能黏气泡，超限走 10 MB 附件。
           </p>
         </aside>
 
@@ -279,9 +279,8 @@ export default function ArticlePage() {
             MemePouch 会自动压缩超过大小的照片来符合限制；以一般迷因分辨率来说，肉眼可见的画质损失很少。
           </li>
           <li>
-            <strong>GIF 贴纸走 Messages 附件流程</strong>——
-            意思是不被 500 KB 限制（最大约 10 MB），但会以自己的消息泡泡传出去，而不是黏在对方消息上。
-            这个取舍是刻意的：你得到完整画质的动态贴纸，代价是失去「黏在消息泡泡上」的能力。
+            <strong>动态 GIF 贴纸走 iOS 18+ .heics + 10 MB 双轨</strong>——
+            抽屉实时播放预览（iOS 16+）；iOS 18+ 上 ≤200 帧编码为 ≤500 KB <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.heics</code>，预热就绪后可长按黏气泡，超限或 iOS 16/17 自动回落 ≤10 MB 附件。
           </li>
         </ul>
 
@@ -321,7 +320,7 @@ export default function ArticlePage() {
               <tr>
                 <td className="px-3 py-2 border-b border-slate-200 font-medium">黏消息泡泡</td>
                 <td className="px-3 py-2 border-b border-slate-200">可以</td>
-                <td className="px-3 py-2 border-b border-slate-200">静态贴纸可以；GIF 以附件发送</td>
+                <td className="px-3 py-2 border-b border-slate-200">静图与 iOS 18+ 动图均可；超限走 10 MB 附件</td>
               </tr>
               <tr>
                 <td className="px-3 py-2 border-b border-slate-200 font-medium">静态大小上限</td>
@@ -419,10 +418,9 @@ export default function ArticlePage() {
               整张原图的贴纸还能黏在消息泡泡上吗？
             </h3>
             <p className="text-slate-700 leading-relaxed">
-              静态贴纸——可以。它们是真正的 <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code>{" "}
-              对象，可以长按拖到对方消息上，跟 Apple 去背贴纸完全一样。
-              动态 GIF 贴纸则走 Messages 附件流程，会以自己的消息泡泡传出去，而不是黏在别人的消息上——
-              这是换取「不被 500 KB 限制」的代价。
+              都可以。静态（iOS 16+）与 iOS 18+ 预热就绪的{" "}
+              <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.heics</code>{" "}动图（≤500 KB / ≤200 帧）均走原生{" "}
+              <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code>，都能撕贴到气泡；超限或 iOS 16/17 回落 ≤10 MB 附件。
             </p>
           </div>
           <div>

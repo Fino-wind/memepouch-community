@@ -93,7 +93,7 @@ export default function ArticlePage() {
         name: "Will the GIF stick onto a message bubble like an Apple sticker?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "No — GIF stickers in MemePouch send as full-quality iMessage attachments, not as MSSticker objects. The trade-off: GIFs send at much higher quality than Apple's 500 KB sticker cap allows, but they don't attach to message bubbles. Static stickers (PNG/JPEG) still do attach to bubbles.",
+          text: "Yes on iOS 18+ — MemePouch hardware-encodes animated clips up to 200 frames into ≤500 KB transparent .heics MSStickers, so once prepared you can peel and stick them onto chat bubbles with aspect-fit framing (and preview them live right inside the iMessage drawer on iOS 16+). Clips over 200 frames, animations that exceed 500 KB as .heics, or iOS 16/17 devices automatically fall back to iMessage's ≤10 MB full-quality attachment path (tap-to-send inline). Static stickers (PNG/JPEG) always attach to bubbles on iOS 16+.",
         },
       },
       {
@@ -156,9 +156,11 @@ export default function ArticlePage() {
         </p>
         <p className="text-lg text-slate-700 mb-10 leading-relaxed">
           <strong>MemePouch makes this a 30-second job.</strong>{" "}Pick a source, trim up to 10
-          seconds, save. The GIF goes straight into your iMessage sticker library and sends as a
-          high-quality attachment to any chat. It&apos;s free to try; a one-time
-          unlock or subscription gets unlimited stickers.
+          seconds, save. The GIF plays live right inside your iMessage sticker drawer, sends as a
+          crisp native <code className="text-sm bg-slate-100 px-1 rounded">.heics</code>{" "}sticker
+          on iOS 18+ (peelable onto bubbles once prepared), and falls back seamlessly to a ≤10 MB
+          attachment for heavier clips. It&apos;s free to try; a one-time unlock or subscription
+          gets unlimited stickers.
         </p>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">Step-by-step</h2>
@@ -212,26 +214,31 @@ export default function ArticlePage() {
         </p>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
-          Why GIF stickers send as attachments instead of bubble stickers
+          How MemePouch sends animated stickers: iOS 18+ .heics peel-and-stick + 10 MB fallback
         </h2>
         <p className="text-slate-700 leading-relaxed mb-4">
           Apple&apos;s MSSticker API — the one that lets a sticker attach onto someone&apos;s message
-          bubble — caps each sticker file at <strong>500 KB</strong>. A 3-second, 480-pixel GIF
-          with reasonable framerate easily blows past 500 KB. To stay under the cap, you have to
-          drop resolution or framerate dramatically, and the result is a smeary, jerky GIF — not
-          worth sending.
+          bubble — caps each sticker file at <strong>500 KB</strong>. Raw 3-second GIFs easily blow
+          past 500 KB, which is why most sticker apps either smear them into blurry slideshows or
+          freeze them on frame 1.
         </p>
         <p className="text-slate-700 leading-relaxed mb-4">
-          MemePouch makes the opposite trade. GIF stickers send through Apple&apos;s
-          <code className="text-sm bg-slate-100 px-1 rounded mx-1">insertAttachment</code>{" "}path
-          instead, which doesn&apos;t have the 500 KB cap. The GIF lands in the conversation at the
-          quality you actually want. The price: it sends as its own bubble in the chat — it
-          doesn&apos;t stick onto someone&apos;s existing message bubble like a static sticker can. For
-          GIFs, the quality is worth the trade.
+          On <strong>iOS 18+</strong>, MemePouch hardware-encodes animated clips (up to 200 source
+          frames) into compact, transparent{" "}
+          <code className="text-sm bg-slate-100 px-1 rounded">.heics</code>{" "}native{" "}
+          <code className="text-sm bg-slate-100 px-1 rounded">MSSticker</code>{" "}files under 500 KB
+          — so they play smoothly right inside your iMessage drawer, send at crisp sticker scale
+          with zero frosted box, and once prepared can be long-pressed to peel and stick directly
+          onto chat bubbles with aspect-fit framing.
         </p>
         <p className="text-slate-700 leading-relaxed mb-6">
-          Static stickers (PNG/JPEG) still use MSSticker, so they can still attach to bubbles. You
-          get the right behavior for each kind automatically.
+          If an animation exceeds 200 frames, cannot fit under 500 KB as{" "}
+          <code className="text-sm bg-slate-100 px-1 rounded">.heics</code>, or you&apos;re on iOS
+          16/17, MemePouch automatically falls back to Apple&apos;s unmodified{" "}
+          <code className="text-sm bg-slate-100 px-1 rounded">insertAttachment</code>{" "}path (up to
+          10 MB, tap-to-send inline) so full motion never breaks. Static stickers (PNG/JPEG) always
+          use <code className="text-sm bg-slate-100 px-1 rounded">MSSticker</code>{" "}and peel onto
+          bubbles on iOS 16+.
         </p>
 
         <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900">
@@ -289,9 +296,12 @@ export default function ArticlePage() {
               Will the GIF stick onto a message bubble like an Apple sticker?
             </h3>
             <p className="text-slate-700 leading-relaxed">
-              No — GIFs send as full-quality attachments, not as MSSticker objects. Static
-              stickers do attach to bubbles. The trade is conscious: GIFs send sharp instead of
-              smeared down by aggressive compression.
+              Yes on iOS 18+ — clips up to 200 frames hardware-encode into ≤500 KB transparent{" "}
+              <code className="text-sm bg-slate-100 px-1 rounded">.heics</code>{" "}MSStickers that
+              peel and stick onto chat bubbles once prepared (and preview live right inside the
+              drawer on iOS 16+). Heavier clips (&gt;200 frames or &gt;500 KB encoded) and iOS 16/17
+              devices fall back automatically to ≤10 MB attachments (tap-to-send inline). Static
+              stickers always attach to bubbles on iOS 16+.
             </p>
           </div>
           <div>

@@ -287,14 +287,16 @@ export default function ArticlePage() {
           Sending it back — instant auto-collapse &amp; bubble peel
         </h2>
         <p className="text-slate-700 leading-relaxed mb-6">
-          Once saved in MemePouch, tapping any sticker inside the iMessage drawer{" "}
+          Once saved in MemePouch, animated stickers play smoothly right inside the iMessage
+          drawer, and tapping any sticker{" "}
           <strong>auto-collapses the drawer back to your chat</strong>{" "}with the sticker ready to
           send. Static stickers peel and stick onto bubbles via{" "}
-          <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code>; animated
-          stickers use hardware-encoded{" "}
-          <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.heics</code>{" "}on iOS 18+ (with
-          automatic 10 MB attachment fallback) so every frame stays smooth. Need the file in Photos
-          too? Long-press it in MemePouch and tap <strong>Save to Photos</strong>.
+          <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">MSSticker</code>, and on iOS
+          18+ animated stickers hardware-encode to{" "}
+          <code className="text-sm bg-slate-100 px-1 py-0.5 rounded">.heics</code>{" "}so prepared
+          moving stickers can peel and stick onto bubbles too (with automatic 10 MB attachment
+          fallback for heavier clips or iOS 16/17). Need the file in Photos too? Long-press it in
+          MemePouch and tap <strong>Save to Photos</strong>.
         </p>
 
         <h2 className="text-2xl font-semibold mt-10 mb-4 text-slate-900">

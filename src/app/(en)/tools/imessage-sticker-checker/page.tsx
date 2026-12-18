@@ -40,7 +40,7 @@ const FAQ_LD = {
       name: "What is the maximum file size for an iMessage sticker?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Apple's MSSticker API enforces a strict 500 KB maximum file size for static and peelable iMessage stickers, with recommended dimensions of 300×300 px (small), 408×408 px (regular), or 618×618 px (large). Animated GIFs above 500 KB must be sent through iMessage's attachment path (up to 10 MB) to preserve smooth frame rates.",
+        text: "Apple's MSSticker API enforces a strict 500 KB maximum file size for peelable iMessage stickers (static PNG/JPEG/WebP on iOS 16+, and hardware-encoded .heics animated stickers up to 200 frames on iOS 18+). Heavier animated GIFs (>200 frames or >500 KB encoded) and iOS 16/17 devices fall back to iMessage's attachment path (up to 10 MB) to preserve full motion.",
       },
     },
     {
@@ -82,7 +82,8 @@ export default function StickerCheckerPage() {
       </h1>
       <p className="text-sm sm:text-base text-slate-600 mb-4 leading-relaxed">
         Instantly inspect any image, GIF, or clip against Apple&apos;s real iMessage constraints —{" "}
-        <strong>500 KB static MSSticker limit</strong>, <strong>10 MB animated attachment cap</strong>,
+        <strong>500 KB MSSticker limit</strong> (static &amp; iOS 18+ animated{" "}
+        <code>.heics</code>), <strong>10 MB animated attachment fallback</strong>,
         exact <strong>50 fps GIF ceiling</strong>, and PNG transparency. 100% local in your browser.
       </p>
 
@@ -103,29 +104,34 @@ export default function StickerCheckerPage() {
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50">
                 <th className="py-3 px-4 font-semibold text-slate-900">Constraint</th>
-                <th className="py-3 px-4 font-semibold text-slate-900">Static Sticker (MSSticker)</th>
-                <th className="py-3 px-4 font-semibold text-slate-900">Animated GIF Attachment</th>
+                <th className="py-3 px-4 font-semibold text-slate-900">Static MSSticker (iOS 16+)</th>
+                <th className="py-3 px-4 font-semibold text-slate-900">Animated .heics MSSticker (iOS 18+)</th>
+                <th className="py-3 px-4 font-semibold text-slate-900">10 MB Attachment Fallback</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               <tr>
                 <td className="py-3 px-4 font-medium text-slate-900">File size cap</td>
                 <td className="py-3 px-4 text-slate-700">≤ 500 KB (strict Apple limit)</td>
-                <td className="py-3 px-4 text-slate-700">≤ 10 MB (full-quality attachment)</td>
+                <td className="py-3 px-4 text-slate-700">≤ 500 KB encoded (≤ 200 source frames)</td>
+                <td className="py-3 px-4 text-slate-700">≤ 10 MB unmodified original bytes</td>
               </tr>
               <tr>
                 <td className="py-3 px-4 font-medium text-slate-900">Peel onto chat bubbles</td>
-                <td className="py-3 px-4 text-slate-700">Yes</td>
-                <td className="py-3 px-4 text-slate-700">No (sends cleanly inline)</td>
+                <td className="py-3 px-4 text-slate-700">Yes (iOS 16+)</td>
+                <td className="py-3 px-4 text-slate-700">Yes once prepared (aspect-fit framing)</td>
+                <td className="py-3 px-4 text-slate-700">Tap-to-send inline (heavier clips / iOS 16–17)</td>
               </tr>
               <tr>
                 <td className="py-3 px-4 font-medium text-slate-900">Max smooth frame rate</td>
                 <td className="py-3 px-4 text-slate-700">Single frame (PNG / JPEG / WebP)</td>
+                <td className="py-3 px-4 text-slate-700">Full-FPS across first 3 rungs (2× stride 4th rung)</td>
                 <td className="py-3 px-4 text-slate-700">50 fps (20 ms GIF89a ceiling)</td>
               </tr>
               <tr>
                 <td className="py-3 px-4 font-medium text-slate-900">Recommended size</td>
                 <td className="py-3 px-4 text-slate-700">300 – 618 px</td>
+                <td className="py-3 px-4 text-slate-700">Up to 480 px longest edge</td>
                 <td className="py-3 px-4 text-slate-700">Up to 600 px longest edge</td>
               </tr>
             </tbody>

@@ -69,8 +69,12 @@ const QA = [
     a: "PNG (including 32-bit RGBA transparency), JPEG, GIF, APNG, animated WebP, HEICS, and HEIC (auto-converted on import).",
   },
   {
+    q: "Can animated GIF stickers peel onto iMessage bubbles and play in the drawer?",
+    a: "Yes. Visible animated stickers play smoothly right inside the iMessage drawer so you can spot the exact reaction at a glance. On iOS 18+, animated GIF, APNG, WebP, and HEICS stickers that fit Apple's ≤500 KB / ≤200-frame native .heics MSSticker limit can be long-pressed and peeled straight onto any chat bubble (with clean aspect-fit framing once prepared); heavier clips or iOS 16/17 automatically send as unmodified ≤10 MB animated attachments.",
+  },
+  {
     q: "How big can a sticker file be?",
-    a: "Static stickers route via Apple's MSSticker API (≤500 KB, peel-and-stick). On iOS 18+, animated stickers hardware-encode to full-FPS .heics MSSticker (≤500 KB) on tap for clean native sizing; on iOS 16/17 or >200 frames / >500 KB, MemePouch falls back seamlessly to ≤10 MB iMessage attachments.",
+    a: "Static stickers route via Apple's MSSticker API (≤500 KB, peel-and-stick). On iOS 18+, animated stickers up to 200 frames hardware-encode into ≤500 KB .heics MSSticker for crisp native sizing and aspect-fit peel-and-stick onto chat bubbles once prepared; on iOS 16/17 or heavier clips (>200 frames or >500 KB encoded), MemePouch falls back seamlessly to ≤10 MB iMessage attachments.",
   },
   {
     q: "Can I import multiple photos at once?",

@@ -97,7 +97,7 @@ export default function PixtideAlternativePage() {
           dimension: "Export destinations",
           competitor: "iMessage, WhatsApp, and Telegram packs",
           memepouch:
-            "Native iMessage drawer (static peel-and-stick + tap-to-send HEICS/10 MB) + free WhatsApp packs + Save to Photos",
+            "Native iMessage drawer (live animated previews + static & iOS 18+ .heics peel-and-stick + 10 MB fallback) + free WhatsApp packs + Save to Photos",
         },
       ]}
       tradeoffBand={{
@@ -189,7 +189,7 @@ export default function PixtideAlternativePage() {
         },
         {
           lead: "Test offline AI search & .heics delivery",
-          body: "Search your vault by mood or caption offline in the iMessage drawer — tap to send full-FPS hardware HEICS on iOS 18+ or peel-and-stick static stickers.",
+          body: "Search your vault by mood or caption offline in the iMessage drawer with live animated previews — tap to send or peel-and-stick static (iOS 16+) and prepared iOS 18+ .heics animated stickers (≤500 KB / ≤200 frames) onto chat bubbles.",
         },
       ]}
       faqs={[
@@ -199,7 +199,7 @@ export default function PixtideAlternativePage() {
         },
         {
           q: "Can MemePouch send full-FPS animated stickers in iMessage?",
-          a: "Yes. On iOS 18+, tapping an animated sticker in MemePouch hardware-encodes a full-FPS native .heics MSSticker (≤500 KB), with automatic fallback to Messages' 10 MB animated attachment pipeline whenever needed. Static stickers also support long-press peel-and-stick onto chat bubbles.",
+          a: "Yes. Visible animated stickers play live right inside the iMessage drawer. On iOS 18+, MemePouch hardware-encodes full-FPS native .heics MSSticker (≤500 KB, ≤200 frames) that you can tap to send or peel and stick onto chat bubbles once prepared, with automatic fallback to Messages' 10 MB animated attachment pipeline whenever needed.",
         },
         {
           q: "Does MemePouch remove video backgrounds like Pixtide?",

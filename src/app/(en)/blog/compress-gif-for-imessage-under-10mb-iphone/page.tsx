@@ -73,7 +73,7 @@ export default function ArticlePage() {
       {
         "@type": "HowToStep",
         name: "Send smoothly in iMessage (iOS 18+ full-FPS HEICS or 10 MB fallback)",
-        text: "On iOS 18+, MemePouch hardware-encodes animated stickers into compact full-FPS HEICS stickers under Apple's 500 KB native sticker cap when you tap to send, and automatically falls back to the 10 MB animated attachment if a clip is over 200 frames or over 500 KB.",
+        text: "Visible animated stickers play live right inside the iMessage drawer (iOS 16+). On iOS 18+, MemePouch hardware-encodes ≤200-frame animated stickers into ≤500 KB .heics MSStickers for crisp native sizing and aspect-fit peel-and-stick onto chat bubbles once prepared, automatically falling back to the unmodified 10 MB animated attachment when a clip exceeds 200 frames or 500 KB as .heics (or on iOS 16/17).",
       },
     ],
   };
@@ -129,7 +129,7 @@ export default function ArticlePage() {
           How to Compress a GIF for iMessage Under 10 MB on iPhone (2026)
         </h1>
         <p className="text-xs sm:text-sm text-ink-soft mb-4">
-          <time dateTime="2026-12-14">Last updated 2026-12-14</time> · iPhone &amp; iPad
+          <time dateTime="2026-12-18">Last updated 2026-12-18</time> · iPhone &amp; iPad
           (iOS 16 – 26) · 4 min read · By Fino-Wind
         </p>
 
@@ -199,8 +199,8 @@ export default function ArticlePage() {
               <tr>
                 <td className="py-3 px-4 font-semibold text-slate-900">Native Animated Sticker (iOS 18+ HEICS)</td>
                 <td className="py-3 px-4">500 KB</td>
-                <td className="py-3 px-4">Crisp full-FPS animated stickers with transparent background &amp; zero gray border</td>
-                <td className="py-3 px-4">Hardware-encodes full-FPS .heics on tap (&le;200 frames, &le;500 KB)</td>
+                <td className="py-3 px-4">Crisp animated stickers with transparent background, live drawer preview &amp; bubble peel-and-stick (once prepared)</td>
+                <td className="py-3 px-4">Hardware-encodes ≤200-frame clips to ≤500 KB .heics MSSticker (aspect-fit bubble peel once cached)</td>
               </tr>
               <tr>
                 <td className="py-3 px-4 font-semibold text-slate-900">Animated Attachment Fallback</td>
@@ -244,11 +244,12 @@ export default function ArticlePage() {
           </li>
         </ul>
         <p className="text-slate-700 leading-relaxed mb-8">
-          Even better: on iOS 18+, when you tap that saved GIF in the MemePouch iMessage drawer,
-          MemePouch hardware-encodes it into a compact full-FPS animated HEICS sticker under
-          Apple&apos;s 500 KB native sticker cap — so it sends with full motion and zero gray
-          border, and automatically uses the 10 MB original attachment if the clip is too long for
-          500 KB. (Deep dive:{" "}
+          Even better: visible animated stickers now play live right inside the MemePouch iMessage
+          drawer (iOS 16+), and on iOS 18+ MemePouch hardware-encodes ≤200-frame animations into a
+          compact animated HEICS sticker under Apple&apos;s 500 KB native cap — so it sends with
+          zero gray border, peels cleanly onto chat bubbles once prepared, and automatically uses
+          the 10 MB original attachment if the clip exceeds 200 frames or 500 KB as HEICS. (Deep
+          dive:{" "}
           <Link
             href="/blog/why-imessage-gifs-stop-moving-send-as-still-image"
             className="text-pouch-deep underline"
@@ -338,7 +339,7 @@ export default function ArticlePage() {
 
         <p className="text-xs text-ink-soft mt-6">
           Disclosure: I am the independent developer behind MemePouch. All encoding limits and iOS
-          18+ HEICS details above reflect live v2.24 on the App Store as of December 2026.
+          18+ HEICS details above reflect live v2.25 on the App Store as of December 2026.
         </p>
 
         <RelatedGuides href={SLUG} />

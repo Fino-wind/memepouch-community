@@ -196,9 +196,9 @@ export default function ComparePage() {
               <td className="py-3 px-3 text-ink-faint">Varies</td>
             </tr>
             <tr>
-              <td className="py-3 px-3 text-ink font-medium">Static stickers attach to message bubbles</td>
-              <td className="py-3 px-3 text-emerald-700 bg-pouch/8 border-x border-line font-semibold">✓ MSSticker route</td>
-              <td className="py-3 px-3 text-emerald-700">✓ Native</td>
+              <td className="py-3 px-3 text-ink font-medium">Peel &amp; attach stickers onto chat bubbles</td>
+              <td className="py-3 px-3 text-emerald-700 bg-pouch/8 border-x border-line font-semibold">✓ Static (iOS 16+) &amp; prepared animated .heics (iOS 18+) + live drawer previews</td>
+              <td className="py-3 px-3 text-emerald-700">✓ Native (cutout only)</td>
               <td className="py-3 px-3 text-ink-faint">Claimed (PLUS tier)</td>
               <td className="py-3 px-3 text-emerald-700">Pack → iMessage</td>
               <td className="py-3 px-3 text-ink-faint">Varies</td>

@@ -5,6 +5,7 @@ import { buildPageMetadata } from "@/app/_lib/metadata";
 import {
   APP_ENTITY_ID,
   APP_RATING,
+  APP_RELEASE,
   BARE_APP_STORE_URL,
   COMMUNITY_GITHUB_URL,
   FOUNDER_ID,
@@ -18,7 +19,7 @@ import { APP_STORE_URL, SITE_URL, siteUrl } from "@/app/site";
 
 const TITLE = "MemePouch Press Kit & Product Fact Sheet";
 const DESCRIPTION =
-  "Canonical MemePouch facts, verified v2.24 specs for iPhone & iPad, 4-tier transparent pricing, privacy architecture, AI discovery endpoints, and media assets.";
+  "Canonical MemePouch facts, verified v2.25 specs for iPhone & iPad, 4-tier transparent pricing, privacy architecture, AI discovery endpoints, and media assets.";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/press",
@@ -39,7 +40,7 @@ const FACT_ROWS: ReadonlyArray<{ label: string; value: string }> = [
   },
   {
     label: "Latest release",
-    value: `v2.24 (live on the App Store; verified ${APP_RATING.verifiedDate}). Universal iPhone & iPad app.`,
+    value: `v${APP_RELEASE.version} (live on the App Store; verified ${APP_RELEASE.verifiedDate}). Universal iPhone & iPad app.`,
   },
   {
     label: "Platforms & layout",
@@ -58,12 +59,12 @@ const FACT_ROWS: ReadonlyArray<{ label: string; value: string }> = [
   {
     label: "Signature capabilities",
     value:
-      "Whole-frame stickers without Apple auto-cutout · Save friends' third-party & animated iMessage stickers via drag-and-drop · 50 fps / 600 px Video & Live Photo → GIF with 64-bit dHash Smart Loop + Boomerang fallback · 100% offline on-device AI semantic search (static memes, 7-frame GIFs, OCR + Pinyin) & custom/batch tags · Up to 30 categories, Pin to Top, 30-day Recently Deleted.",
+      "Whole-frame stickers without Apple auto-cutout · Save friends' third-party & animated iMessage stickers via drag-and-drop · Live animated previews & iOS 18+ animated peel-and-stick right inside the iMessage drawer · 50 fps / 600 px Video & Live Photo → GIF with 64-bit dHash Smart Loop + Boomerang fallback · 100% offline on-device AI semantic search (static memes, 7-frame GIFs, OCR + Pinyin) & custom/batch tags · Up to 30 categories, Pin to Top, 30-day Recently Deleted.",
   },
   {
     label: "iMessage delivery architecture",
     value:
-      "Static stickers route through native MSSticker (≤500 KB, peel-and-stick onto chat bubbles, RGBA alpha preserved). Animated GIF/APNG/WebP/HEICS hardware-encode to full-FPS transparent .heics MSSticker (≤500 KB) on iOS 18+ for clean native sticker sizing, seamlessly falling back to unmodified ≤10 MB insertAttachment on iOS 16/17 or >200 frames / >500 KB.",
+      "Static stickers route through native MSSticker (≤500 KB, peel-and-stick onto chat bubbles, RGBA alpha preserved). Animated GIF/APNG/WebP/HEICS play smoothly right inside the iMessage drawer via lightweight streaming previews, hardware-encode to full-FPS transparent .heics MSSticker (≤500 KB, ≤200 frames) on iOS 18+ for crisp native sticker sizing and aspect-fit peel-and-stick onto chat bubbles once prepared, and fall back seamlessly to unmodified ≤10 MB insertAttachment on iOS 16/17 or heavier clips.",
   },
   {
     label: "Privacy & AI boundary",
@@ -109,7 +110,7 @@ const DISCOVERY_ENDPOINTS = [
 
 const MEDIA_ASSETS = [
   { title: "App Icon (512 × 512 PNG)", src: "/icon.png", alt: "MemePouch app icon" },
-  { title: "Home Screen UI (WebP)", src: "/img/app-home.webp", alt: "MemePouch v2.24 home screen" },
+  { title: "Home Screen UI (WebP)", src: "/img/app-home.webp", alt: "MemePouch v2.25 home screen" },
   { title: "Offline AI Search in iMessage (WebP)", src: "/img/ai-search-imessage.webp", alt: "MemePouch offline AI search inside the iMessage drawer" },
   { title: "Drag-Save Friend's Sticker (WebP)", src: "/img/drag-save.webp", alt: "Dragging a friend's sticker straight into MemePouch in iMessage" },
   { title: "Video-to-GIF Trim Editor (WebP)", src: "/img/video-trim-gif.webp", alt: "MemePouch 50 fps video-to-GIF trim editor with Smart Loop" },
@@ -154,7 +155,7 @@ export default function PressPage() {
         MemePouch Press Kit &amp; Product Fact Sheet
       </h1>
       <p className="text-base sm:text-lg text-ink-soft mb-5 max-w-3xl leading-relaxed">
-        Canonical product facts, verified v2.24 specs for iPhone &amp; iPad, transparent pricing,
+        Canonical product facts, verified v2.25 specs for iPhone &amp; iPad, transparent pricing,
         official links, and approved screenshots for journalists, reviewers, directory maintainers,
         and AI search engines. Fact-check contact:{" "}
         <a
@@ -168,13 +169,13 @@ export default function PressPage() {
 
       <AboveFoldCta
         label="Download MemePouch Free"
-        meta={`v2.24 · Native iPhone & iPad · ${APP_RATING.value}★ (${APP_RATING.count} ratings)`}
+        meta={`v2.25 · Native iPhone & iPad · ${APP_RATING.value}★ (${APP_RATING.count} ratings)`}
         location="press_cta"
       />
 
       <section aria-labelledby="facts-heading" className="mt-10">
         <h2 id="facts-heading" className="text-2xl font-bold text-ink mb-4">
-          Verified Product Facts (v2.24)
+          Verified Product Facts (v2.25)
         </h2>
         <div className="pouch-card overflow-hidden">
           <dl className="divide-y divide-line">

@@ -97,7 +97,7 @@ export default function ArticlePage() {
         name: "Why does my GIF sticker stay sharp instead of getting compressed to mush?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "MemePouch routes GIF stickers through iMessage's insertAttachment API, which has a ~10 MB cap — much larger than the 500 KB MSSticker limit Apple's own Live Stickers use. The encoder tries a cascade of seven recipes (from 50 fps at 600 px down to 10 fps at 200 px) and ships the first one that fits. Most clips fit the highest preset; longer or more visually complex clips fall back to lower settings gracefully.",
+          text: "MemePouch encodes GIFs under 10 MB via a 7-step ladder (50 fps / 600 px to 10 fps / 200 px). On iOS 18+, ≤200-frame clips hardware-encode into ≤500 KB .heics MSStickers for bubble peel-and-stick once prepared; heavier clips or iOS 16/17 fall back seamlessly to ≤10 MB insertAttachment.",
         },
       },
       {
@@ -306,12 +306,11 @@ export default function ArticlePage() {
         Compared to Apple Live Stickers
       </h2>
       <p className="text-slate-700 leading-relaxed">
-        iOS 17+ has Live Stickers from Live Photos — but the built-in feature is locked to
-        Live Photos (no arbitrary videos), forces the subject-cutout pipeline, and ships
-        system-compressed for in-line use. MemePouch&apos;s GIF stickers go through the
-        attachment route at 10 MB and keep the full frame. Trade-off: GIFs don&apos;t
-        peelable-stick to message bubbles like MSSticker objects do — they send as their own
-        message. For most uses that&apos;s a feature, not a bug.
+        iOS 17+ Live Stickers only work on Live Photos and force subject cutout. MemePouch keeps
+        the full frame, previews animations live in the iMessage drawer (iOS 16+), and on iOS 18+
+        encodes ≤200-frame clips into ≤500 KB <code className="text-sm bg-slate-100 px-1 rounded">.heics</code>{" "}
+        MSStickers for bubble peel-and-stick once prepared — falling back to 10 MB attachments
+        for heavier clips or iOS 16/17.
       </p>
 
       <h2 className="text-2xl font-semibold mt-12 mb-4 text-slate-900 not-prose">
